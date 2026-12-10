@@ -1,0 +1,17 @@
+# Pre-rendered videos, stills, and reference clips (not needed for live WebGL site)
+outputs/
+RespectionClips/
+
+# Removed non-Harvard/Boston scenes (kept out of repository)
+js/sceneStreet.js
+js/sceneTokyo.js
+js/sceneTimesSquare.js
+js/sceneStation.js
+js/scenePark.js
+js/screenClips.js
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

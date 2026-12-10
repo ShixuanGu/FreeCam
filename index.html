@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G00SE Photography — Harvard &amp; Boston 4D Perspective Studio</title>
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <div id="viewport-wrap">
+    <canvas id="frame"></canvas>
+  </div>
+
+  <!-- Left Translucent Camera Parameters Panel (live physical extrinsics & intrinsics bars) -->
+  <div id="hud" class="hud">
+    <div class="hud-title">
+      <span>Camera Parameters</span>
+      <span id="hud-focal-pill" class="hud-pill">1031 mm</span>
+    </div>
+    <div class="hud-bars">
+      <div class="hud-bar-row">
+        <span class="hud-k">Cam X</span>
+        <div class="hud-track bipolar"><div id="bar-camx" class="hud-fill c-violet"></div></div>
+        <span id="hud-camx" class="hud-v">0.0 m</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Cam Y</span>
+        <div class="hud-track"><div id="bar-camy" class="hud-fill c-mint"></div></div>
+        <span id="hud-camy" class="hud-v">3.6 m</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Cam Z</span>
+        <div class="hud-track"><div id="bar-camz" class="hud-fill c-blue"></div></div>
+        <span id="hud-camz" class="hud-v">745 m</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">HFOV</span>
+        <div class="hud-track"><div id="bar-fov" class="hud-fill"></div></div>
+        <span id="hud-fov" class="hud-v">2.00°</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Focal</span>
+        <div class="hud-track"><div id="bar-focal" class="hud-fill c-amber"></div></div>
+        <span id="hud-focal" class="hud-v">1031mm</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Width W</span>
+        <div class="hud-track"><div id="bar-w" class="hud-fill c-teal"></div></div>
+        <span id="hud-w" class="hud-v">26.5 m</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Shift P9</span>
+        <div class="hud-track bipolar"><div id="bar-shift" class="hud-fill c-amber"></div></div>
+        <span id="hud-shift" class="hud-v">0.46</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Yaw</span>
+        <div class="hud-track bipolar"><div id="bar-yaw" class="hud-fill c-violet"></div></div>
+        <span id="hud-yaw" class="hud-v">0°</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Elev</span>
+        <div class="hud-track"><div id="bar-el" class="hud-fill c-mint"></div></div>
+        <span id="hud-el" class="hud-v">0°</span>
+      </div>
+    </div>
+    <div class="hud-hint">
+      Drag: Orbit · Shift+Drag: Pan · Wheel: Zoom · Alt+Wheel: Dolly FOV · B: Full BEV · V: Visualizer · Tab: Panel
+    </div>
+  </div>
+
+  <!-- Full-Asset BEV Overlay Toolbar (visible only in BEV Mode) -->
+  <div id="bev-toolbar" class="bev-toolbar">
+    <span class="viz-label">BEV Full-Asset Map</span>
+    <button class="viz-chip active" data-bev="top">Top 90°</button>
+    <button class="viz-chip" data-bev="aerial">54° Aerial</button>
+    <button class="viz-chip" data-bev="fit">Fit Entire Asset</button>
+    <span class="bev-hint">Drag: Pan · Wheel: Zoom · Right/Alt+Drag: Tilt &amp; Rotate</span>
+  </div>
+
+  <!-- Camera Visualizer Overlay Controls (visible only in Split Visualizer Mode) -->
+  <div id="viz-toolbar" class="viz-toolbar">
+    <span class="viz-label">3D Camera Motion Observer</span>
+    <button class="viz-chip active" data-obs="iso">3/4 Iso</button>
+    <button class="viz-chip" data-obs="top">Top Plan</button>
+    <button class="viz-chip" data-obs="side">Side Profile</button>
+    <button id="btn-viz-scale" class="viz-chip" title="Toggle compressed telephoto rail vs true 1:1 meters">Rail: Compressed</button>
+  </div>
+
+  <!-- Live Parameter Change Curves Graph (bottom of left Observer pane in Visualizer Mode) -->
+  <div id="viz-curves-panel" class="viz-curves-panel">
+    <div class="viz-curves-header">
+      <span>Parameter Motion Curves (click/drag to scrub)</span>
+      <span id="viz-curves-readout" class="viz-curves-readout">D = 759 m · HFOV = 2.00°</span>
+    </div>
+    <canvas id="curves-canvas"></canvas>
+  </div>
+
+  <!-- Right Side Live Camera Output Panel (visible in Split Visualizer Mode) -->
+  <section id="side-render-panel" class="side-render-panel">
+    <div class="side-panel-header">
+      <span class="side-panel-title">Rendered Camera View</span>
+      <span class="hud-pill">LIVE WEBGL</span>
+    </div>
+    <div class="side-media-wrap">
+      <canvas id="side-render-canvas" width="960" height="540"></canvas>
+    </div>
+    <div class="side-telemetry">
+      <div class="tel-item"><span class="tel-k">Position</span><span id="tel-pos" class="tel-v">(0.0, 3.6, 745.0) m</span></div>
+      <div class="tel-item"><span class="tel-k">Focus Plane</span><span id="tel-focus" class="tel-v">zf = -14.0 m · W = 26.5 m</span></div>
+      <div class="tel-item"><span class="tel-k">Lens / Dist</span><span id="tel-lens" class="tel-v">2.00° (1031 mm) · D = 759 m</span></div>
+      <div class="tel-item"><span class="tel-k">Tilt-Shift</span><span id="tel-shift" class="tel-v">H = -0.46 · P[9] = 0.46</span></div>
+    </div>
+    <div class="side-legend">
+      <span><i class="dot orange"></i>Camera &amp; Frustum</span>
+      <span><i class="dot cyan"></i>Locked Focus Plane (W)</span>
+      <span><i class="dot amber"></i>Trajectory Path</span>
+    </div>
+  </section>
+
+  <!-- Top-Right Action Bar -->
+  <div class="topbar-floating">
+    <button id="btn-bev" class="icon-btn accent-outline" title="Bird's-Eye View of the entire asset map (B)">⊞ Full BEV</button>
+    <button id="btn-visualizer" class="icon-btn accent-outline" title="Visualize 3D camera motion &amp; rendered view side-by-side (V)">◎ Camera Visualizer</button>
+    <button id="btn-record" class="icon-btn" title="Record live WebM clip from viewport">● Record WebM</button>
+    <button id="btn-copy-shot" class="icon-btn" title="Copy current camera parameters as JSON">Copy Shot</button>
+    <button id="btn-toggle-sidebar" class="icon-btn" title="Show/Hide Inspector (Tab)">Controls ▸</button>
+  </div>
+
+  <!-- Right Studio Inspector Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-scroll">
+
+      <!-- Environment Switcher (Harvard & Boston Maps — Featuring Harvard Yard) -->
+      <div class="section">
+        <div class="section-header">
+          <span>Harvard &amp; Boston Maps</span>
+          <span class="hud-pill">Featured</span>
+        </div>
+        <div class="seg-group" style="grid-template-columns:1fr;margin-bottom:6px;">
+          <button class="seg-btn active" data-env="harvard_yard" style="font-weight:700;padding:8px 10px;">★ Harvard Yard (Full Campus &amp; T-Rex Illusion)</button>
+        </div>
+        <div class="seg-group cols-3">
+          <button class="seg-btn" data-env="harvard_square">Harvard Sq</button>
+          <button class="seg-btn" data-env="charles_bridges">Harvard Bridges</button>
+          <button class="seg-btn" data-env="boston_charles">Boston River</button>
+        </div>
+        <div id="region-wrap" style="display:none;margin-top:6px;">
+          <div class="section-header" style="margin-bottom:5px;"><span>Region Illusion Shot</span></div>
+          <div id="region-chips" class="shot-chips"></div>
+        </div>
+      </div>
+
+      <!-- Visual Style & Atmosphere -->
+      <div class="section">
+        <div class="section-header"><span>Look &amp; Atmosphere</span></div>
+        <div class="seg-group">
+          <button id="btn-style-ink" class="seg-btn active">Ink Illustration</button>
+          <button id="btn-style-real" class="seg-btn">Realistic 3D</button>
+        </div>
+        <div class="seg-group">
+          <button id="btn-time-day" class="seg-btn active alt">Daytime</button>
+          <button id="btn-time-night" class="seg-btn alt">Rainy Night</button>
+        </div>
+        <div id="day-sky-row" class="seg-group cols-3">
+          <button class="seg-btn active" data-sky="0">Vermilion</button>
+          <button class="seg-btn" data-sky="1">Anime Blue</button>
+          <button class="seg-btn" data-sky="2">Golden</button>
+        </div>
+      </div>
+
+      <!-- Optical Illusion Presets -->
+      <div class="section">
+        <div class="section-header">
+          <span>Illusion Presets</span>
+          <button id="btn-manual-mode" class="chip-btn">Manual Control</button>
+        </div>
+        <div id="preset-list" class="preset-list"></div>
+      </div>
+
+      <!-- Quick Camera Bookmarks -->
+      <div class="section">
+        <div class="section-header"><span>Jump to Architectural Shot</span></div>
+        <div class="shot-chips">
+          <button class="chip-btn" data-shot="flat">Flat 2°</button>
+          <button class="chip-btn" data-shot="worm">Worm 88°</button>
+          <button class="chip-btn" data-shot="corRT">Corner R Flat</button>
+          <button class="chip-btn" data-shot="corRW">Corner R 3D</button>
+          <button class="chip-btn" data-shot="diag">High Diag</button>
+          <button class="chip-btn" data-shot="corLT">Corner L Flat</button>
+          <button class="chip-btn" data-shot="corLW">Corner L 3D</button>
+          <button class="chip-btn" data-shot="low">Low Street</button>
+        </div>
+      </div>
+
+      <!-- Live Optical Camera Parameters -->
+      <div class="section">
+        <div class="section-header">
+          <span>Camera Parameters</span>
+          <span style="font-size:10px;color:#7b859c;">drag any slider → manual</span>
+        </div>
+
+        <div class="seg-group">
+          <button id="btn-wheel-zoom" class="seg-btn active alt">Wheel: Zoom (W)</button>
+          <button id="btn-wheel-dolly" class="seg-btn alt">Wheel: Dolly (FOV)</button>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Horizontal FOV (Dolly Zoom)</span><span id="val-fov" class="slider-val">2.0°</span></div>
+          <input id="sl-fov" type="range" min="0" max="1000" value="250" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Zoom / Framed Width W</span><span id="val-W" class="slider-val">26.5 m</span></div>
+          <input id="sl-W" type="range" min="0" max="1000" value="620" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Focus Plane zf</span><span id="val-zf" class="slider-val">-14.0 m</span></div>
+          <input id="sl-zf" type="range" min="-60" max="24" step="0.2" value="-14" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Lens Shift H (Horizon)</span><span id="val-H" class="slider-val">-0.46</span></div>
+          <input id="sl-H" type="range" min="-1.4" max="1.9" step="0.01" value="-0.46" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Orbit Yaw</span><span id="val-yaw" class="slider-val">0.0°</span></div>
+          <input id="sl-yaw" type="range" min="-65" max="65" step="0.5" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Arch. Elevation el (No Tilt)</span><span id="val-el" class="slider-val">0.0°</span></div>
+          <input id="sl-el" type="range" min="-8" max="42" step="0.5" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Camera Lateral x</span><span id="val-x" class="slider-val">0.0 m</span></div>
+          <input id="sl-x" type="range" min="-14" max="14" step="0.1" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Camera Height y</span><span id="val-y" class="slider-val">3.6 m</span></div>
+          <input id="sl-y" type="range" min="0.4" max="16" step="0.05" value="3.6" />
+        </div>
+      </div>
+
+      <!-- 4D Scene & Shader Options -->
+      <div class="section">
+        <div class="section-header"><span>4D Scene &amp; Shader</span></div>
+        <div class="check-grid">
+          <label class="check-item"><input id="chk-crowd" type="checkbox" checked /> Walking Crowd</label>
+          <label class="check-item"><input id="chk-hatch" type="checkbox" checked /> Shadow Hatching</label>
+          <label class="check-item"><input id="chk-hud" type="checkbox" checked /> Parameter Bars</label>
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Crowd Density</span><span id="val-density" class="slider-val">100%</span></div>
+          <input id="sl-density" type="range" min="0" max="1" step="0.05" value="1" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Ink Line Weight</span><span id="val-inkw" class="slider-val">1.00</span></div>
+          <input id="sl-inkw" type="range" min="0.4" max="2.0" step="0.05" value="1.0" />
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Bottom 4D Timeline & Playback Dock -->
+  <footer class="timeline-dock">
+    <button id="btn-play" class="play-btn" title="Play / Pause (Space)">❚❚</button>
+    <div class="timeline-main">
+      <div class="timeline-top">
+        <span id="timeline-label">Full Illusion Loop</span>
+        <span id="timeline-clock">0.00 s / 10.00 s</span>
+      </div>
+      <input id="sl-timeline" type="range" min="0" max="1000" value="0" />
+    </div>
+    <div class="timeline-divider"></div>
+    <div class="time4d-controls">
+      <button id="btn-freeze4d" class="freeze-btn" title="Freeze 4D walking crowd mid-stride (F)">❄ Freeze 4D</button>
+      <div class="mini-slider">
+        <span><span>4D Scrub</span><em id="val-crowd-t">0.00</em></span>
+        <input id="sl-crowd-t" type="range" min="0" max="1000" value="0" />
+      </div>
+      <div class="mini-slider">
+        <span><span>Speed</span><em id="val-speed">1.0x</em></span>
+        <input id="sl-speed" type="range" min="0.1" max="2.5" step="0.1" value="1.0" />
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
