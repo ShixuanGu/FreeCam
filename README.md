@@ -25,3 +25,8 @@ Interactive 4D architectural camera & optical illusion studio running **100% cli
 ```bash
 python serve.py
 ```
+
+## Credits & Acknowledgements
+- **Camera Motion & Visual Inspiration:** Inspired by [SimCraft](https://github.com/dotslashsimran/simcraft) (`dotslashsimran/simcraft`) — architectural level dolly-zoom choreography, vertical lens-shift camera motion, and graphic ink illustration pipeline.
+- **T-Rex Hollow-Face Illusion:** Folded-paper T-Rex optical illusion geometry inspired by Brusspup's classic paper dinosaur illusion, extended with real-time `SO(3)` concave vs. moving-convex head tracking.
+- **Map Data:** Real-world Harvard Yard, Harvard Square, and Charles River Bridges layouts built from OpenStreetMap footprints.
