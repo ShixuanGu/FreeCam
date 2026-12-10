@@ -419,13 +419,27 @@ export class ArchitecturalCameraRig {
   }
 
   /**
-   * Apply camera parameters `{ x, y, zf, W, fov, H, el, yaw }` inside the active region frame.
-   * Returns optical telemetry `{ D, focalMm, camX, camY, camZ, Hs }`.
+   * Apply camera parameters `{ x, y, zf, W, fov, H, el, yaw }` inside the active region frame,
+   * with optional optical lens settings `{ fisheyeMode, fisheyeStrength, fisheyeFov, dofOn, aperture, focusOffset }`.
+   * Returns optical telemetry `{ D, focalMm, effectiveFov, focusDist, dofNear, dofFar, camX, camY, camZ, Hs }`.
    */
-  apply(p) {
+  apply(p, optics = null) {
     const cam = this.camera;
     const rf = this.regionFrame;
-    const fovClamped = Math.max(0.35, Math.min(138, p.fov));
+    const baseFov = Math.max(0.35, Math.min(138, p.fov));
+    const fishMode = optics?.fisheyeMode || 0;
+    const fishK = fishMode > 0 ? Math.max(0, Math.min(1, optics?.fisheyeStrength ?? 0.75)) : 0;
+    const fishTargetFov = Math.max(80, Math.min(138, optics?.fisheyeFov ?? 122));
+
+    // When Fisheye lens mode is active, widen the internal rectilinear projection FOV so the
+    // fisheye re-projection pulls in genuine curved wide-angle peripheral architecture!
+    let fovClamped = baseFov;
+    if (fishMode === 2 && fishK > 0.01) {
+      fovClamped = Math.min(138, Math.max(baseFov, THREE.MathUtils.lerp(baseFov, fishTargetFov, Math.min(1, 0.55 + fishK * 0.45))));
+    } else if (fishMode === 1 && fishK > 0.01) {
+      fovClamped = Math.min(136, THREE.MathUtils.lerp(baseFov, Math.max(baseFov, fishTargetFov), fishK * 0.82));
+    }
+
     const widthClamped = Math.max(0.5, Math.min(500, p.W * (rf.scaleW ?? 1.0)));
     const hf = THREE.MathUtils.degToRad(fovClamped);
     const halfTanH = Math.tan(hf * 0.5);
@@ -475,8 +489,32 @@ export class ArchitecturalCameraRig {
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     cam.updateMatrixWorld(true);
 
-    const focalMm = 18 / halfTanH;
-    this.lastMetrics = { D, focalMm, camX, camY, camZ, Hs };
+    // Effective 35mm-equivalent focal length (equidistant f = 18/theta for fisheye, 18/tan(theta) for rectilinear)
+    const focalMm = fishMode > 0 && fishK > 0.05
+      ? THREE.MathUtils.lerp(18 / halfTanH, 18 / Math.max(0.15, hf * 0.5), fishK)
+      : 18 / halfTanH;
+
+    // Physical thin-lens Depth-of-Field near/far limits (36mm sensor, 0.03mm circle of confusion)
+    const focusDist = Math.max(0.6, D + (optics?.focusOffset || 0));
+    const N = Math.max(0.95, optics?.aperture ?? 4.0);
+    const fM = focalMm * 0.001;
+    const cocLim = 0.000030 / 2.4; // matches shader's large-format DoF sensor scale
+    const H_hyp = (fM * fM) / (N * cocLim) + fM;
+    const dofNear = (H_hyp * focusDist) / Math.max(1e-4, H_hyp + (focusDist - fM));
+    const dofFar = focusDist >= H_hyp ? Infinity : (H_hyp * focusDist) / Math.max(1e-4, H_hyp - (focusDist - fM));
+
+    this.lastMetrics = {
+      D,
+      focalMm,
+      effectiveFov: fovClamped,
+      focusDist,
+      dofNear,
+      dofFar,
+      camX,
+      camY,
+      camZ,
+      Hs,
+    };
     return this.lastMetrics;
   }
 

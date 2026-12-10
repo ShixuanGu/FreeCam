@@ -325,6 +325,67 @@ export function initStudioUI(studio) {
     });
   }
 
+  // Aperture / Depth-of-Field & Fisheye Optical Controls (work live in BOTH Preset & Manual modes!)
+  const fstopBtns = [...document.querySelectorAll('.fstop-btn')];
+  const slAperture = $('sl-aperture');
+  const slFocusOff = $('sl-focus-off');
+  const lensBtns = [...document.querySelectorAll('.lens-btn')];
+  const fisheyeParamsEl = $('fisheye-params');
+  const slFishK = $('sl-fish-k');
+  const slFishFov = $('sl-fish-fov');
+
+  fstopBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = Number(btn.dataset.fstop);
+      if (f <= 0) {
+        studio.state.dofOn = false;
+      } else {
+        studio.state.dofOn = true;
+        studio.state.aperture = f;
+      }
+      studio.applyPipelineOptions();
+      syncStaticControls();
+    });
+  });
+
+  slAperture.addEventListener('input', () => {
+    studio.state.dofOn = true;
+    studio.state.aperture = Number(slAperture.value);
+    studio.applyPipelineOptions();
+    syncStaticControls();
+  });
+
+  slFocusOff.addEventListener('input', () => {
+    studio.state.focusOffset = Number(slFocusOff.value);
+    syncStaticControls();
+  });
+
+  lensBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studio.state.fisheyeMode = Number(btn.dataset.lens);
+      studio.applyPipelineOptions();
+      syncStaticControls();
+      const names = ['Rectilinear Lens', 'Diagonal Fisheye Lens', 'Circular 180° Fisheye'];
+      showToast(names[studio.state.fisheyeMode] || 'Rectilinear Lens');
+    });
+  });
+
+  slFishK.addEventListener('input', () => {
+    studio.state.fisheyeStrength = Number(slFishK.value);
+    if (studio.state.fisheyeMode === 0 && studio.state.fisheyeStrength > 0.02) {
+      studio.state.fisheyeMode = 1;
+    }
+    studio.applyPipelineOptions();
+    syncStaticControls();
+  });
+
+  slFishFov.addEventListener('input', () => {
+    studio.state.fisheyeFov = Number(slFishFov.value);
+    if (studio.state.fisheyeMode === 0) studio.state.fisheyeMode = 1;
+    studio.applyPipelineOptions();
+    syncStaticControls();
+  });
+
   // Scene & shader checkboxes/sliders
   $('chk-crowd').addEventListener('change', (e) => { studio.state.showCrowd = e.target.checked; });
   $('chk-hatch').addEventListener('change', (e) => {
@@ -399,8 +460,12 @@ export function initStudioUI(studio) {
       H: +p.H.toFixed(3),
       el: +p.el.toFixed(2),
       yaw: +p.yaw.toFixed(2),
-      lay: +p.lay.toFixed(3),
-      cs: +p.cs.toFixed(2),
+      dofOn: studio.state.dofOn,
+      aperture: +studio.state.aperture.toFixed(1),
+      focusOffset: +studio.state.focusOffset.toFixed(1),
+      fisheyeMode: studio.state.fisheyeMode,
+      fisheyeStrength: +studio.state.fisheyeStrength.toFixed(2),
+      fisheyeFov: Math.round(studio.state.fisheyeFov),
     });
     try {
       await navigator.clipboard.writeText(json);
@@ -579,11 +644,9 @@ export function initStudioUI(studio) {
     } else if (e.key === 'i' || e.key === 'I') {
       studio.setStyle(studio.state.style === 'ink' ? 'realistic' : 'ink');
       syncStaticControls();
-      refreshSideVideoSource();
     } else if (e.key === 'n' || e.key === 'N') {
       studio.setTimeOfDay(studio.state.timeOfDay === 'day' ? 'night' : 'day');
       syncStaticControls();
-      refreshSideVideoSource();
     } else if (e.key === 'f' || e.key === 'F') {
       btnFreeze4D.click();
     } else if (e.key === 'm' || e.key === 'M') {
@@ -623,18 +686,45 @@ export function initStudioUI(studio) {
       const pr = PRESETS[studio.state.presetId];
       $('timeline-label').textContent = pr ? pr.name : 'Preset';
     }
+
+    // Sync Aperture / Depth-of-Field & Fisheye lens UI
+    $('val-aperture').textContent = studio.state.dofOn ? `f/${studio.state.aperture.toFixed(1)}` : '∞ (Off)';
+    if (document.activeElement !== slAperture) slAperture.value = studio.state.aperture;
+    slAperture.style.opacity = studio.state.dofOn ? '1' : '0.42';
+    fstopBtns.forEach((b) => {
+      const fv = Number(b.dataset.fstop);
+      const isAct = fv === 0
+        ? !studio.state.dofOn
+        : (studio.state.dofOn && Math.abs(studio.state.aperture - fv) < 0.25);
+      b.classList.toggle('active', isAct);
+    });
+    const fo = studio.state.focusOffset;
+    $('val-focus-off').textContent = Math.abs(fo) < 0.05 ? '0.0 m (AF)' : `${fo > 0 ? '+' : ''}${fo.toFixed(1)} m`;
+    if (document.activeElement !== slFocusOff) slFocusOff.value = fo;
+
+    const lensLabels = ['Rectilinear', 'Diagonal Fisheye', 'Circular 180°'];
+    $('val-lens-mode').textContent = lensLabels[studio.state.fisheyeMode] || 'Rectilinear';
+    lensBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.lens) === studio.state.fisheyeMode));
+    fisheyeParamsEl.classList.toggle('dimmed', studio.state.fisheyeMode === 0);
+    $('val-fish-k').textContent = `${Math.round(studio.state.fisheyeStrength * 100)}%`;
+    if (document.activeElement !== slFishK) slFishK.value = studio.state.fisheyeStrength;
+    $('val-fish-fov').textContent = `${Math.round(studio.state.fisheyeFov)}°`;
+    if (document.activeElement !== slFishFov) slFishFov.value = studio.state.fisheyeFov;
   }
 
-  // Cache HUD bar elements
-  const barCamX  = $('bar-camx');
-  const barCamY  = $('bar-camy');
-  const barCamZ  = $('bar-camz');
-  const barFov   = $('bar-fov');
-  const barFocal = $('bar-focal');
-  const barW     = $('bar-w');
-  const barShift = $('bar-shift');
-  const barYaw   = $('bar-yaw');
-  const barEl    = $('bar-el');
+  // Cache HUD bar elements (Optics + Position)
+  const barFocal    = $('bar-focal');
+  const barFov      = $('bar-fov');
+  const barAperture = $('bar-aperture');
+  const barFocus    = $('bar-focus');
+  const barLens     = $('bar-lens');
+  const barShift    = $('bar-shift');
+  const barW        = $('bar-w');
+  const barCamX     = $('bar-camx');
+  const barCamY     = $('bar-camy');
+  const barCamZ     = $('bar-camz');
+  const barYaw      = $('bar-yaw');
+  const barEl       = $('bar-el');
 
   const fmtDist = (v) => (Math.abs(v) >= 1000
     ? `${(v / 1000).toFixed(2)}km`
@@ -642,42 +732,61 @@ export function initStudioUI(studio) {
 
   function syncFrame(p, metrics, timelineMs, durationMs, crowdTNorm) {
     const isBev = studio.state.bevMode;
-    const dispFov = isBev ? 22.0 : p.fov;
+    const optics = studio.getOptics();
+    const dispFov = isBev ? 22.0 : (metrics.effectiveFov ?? p.fov);
     const dispW   = isBev ? studio.bev.W : p.W;
     const dispYaw = isBev ? (studio.bev.yawDeg || 0) : p.yaw;
     const dispEl  = isBev ? (studio.bev.tiltDeg ?? 88.5) : p.el;
     const p9 = isBev ? 0 : -(metrics.Hs ?? p.H);
     const focalStr = metrics.focalMm >= 1000 ? `${(metrics.focalMm / 1000).toFixed(2)}k` : `${Math.round(metrics.focalMm)}mm`;
+    const apStr = optics.dofOn ? `f/${optics.aperture.toFixed(1)}` : 'f/∞';
+    const focusD = metrics.focusDist ?? metrics.D;
+    const lensShort = optics.fisheyeMode === 2
+      ? `Circ ${Math.round(optics.fisheyeStrength * 100)}%`
+      : (optics.fisheyeMode === 1 ? `Fish ${Math.round(optics.fisheyeStrength * 100)}%` : 'Rect');
 
-    // Update left Camera Parameters HUD (actual physical extrinsics + intrinsics)
-    $('hud-focal-pill').textContent = isBev ? 'BEV MAP' : `${Math.round(metrics.focalMm)} mm`;
+    // Update left HUD: Group 1 (Camera Optics / Intrinsics)
+    $('hud-focal-pill').textContent = isBev ? 'BEV MAP' : `${Math.round(metrics.focalMm)}mm · ${apStr}`;
+    $('hud-focal').textContent = focalStr;
+    $('hud-fov').textContent = `${dispFov.toFixed(dispFov < 10 ? 2 : 1)}°`;
+    $('hud-aperture').textContent = apStr;
+    $('hud-focus').textContent = fmtDist(focusD);
+    $('hud-lens').textContent = lensShort;
+    $('hud-shift').textContent = p9.toFixed(2);
+    $('hud-w').textContent = dispW >= 100 ? `${dispW.toFixed(0)} m` : `${dispW.toFixed(1)} m`;
+
+    setBar(barFocal, Math.log(Math.max(8, metrics.focalMm) / 8) / Math.log(2500 / 8));
+    setBar(barFov, Math.log(Math.max(FOV_MIN, dispFov) / FOV_MIN) / LOG_FOV_RATIO);
+    // Wider aperture (smaller f-number like f/1.4) fills bar more (more bokeh light!)
+    setBar(barAperture, optics.dofOn ? (1 - Math.log(optics.aperture / 1.2) / Math.log(22 / 1.2)) : 0.04);
+    setBar(barFocus, Math.log(Math.max(1, focusD) / 1) / Math.log(1200));
+    setBar(barLens, optics.fisheyeMode > 0 ? Math.max(0.15, optics.fisheyeStrength) : 0.0);
+    setBipolarBar(barShift, p9, -2.5, 2.5);
+    setBar(barW, Math.log(Math.max(W_MIN, dispW) / W_MIN) / LOG_W_RATIO);
+
+    // Update left HUD: Group 2 (Position & Pose / Extrinsics)
     $('hud-camx').textContent = fmtDist(metrics.camX);
     $('hud-camy').textContent = fmtDist(metrics.camY);
     $('hud-camz').textContent = fmtDist(metrics.camZ);
-    $('hud-fov').textContent = `${dispFov.toFixed(dispFov < 10 ? 2 : 1)}°`;
-    $('hud-focal').textContent = focalStr;
-    $('hud-w').textContent = dispW >= 100 ? `${dispW.toFixed(0)} m` : `${dispW.toFixed(1)} m`;
-    $('hud-shift').textContent = p9.toFixed(2);
     $('hud-yaw').textContent = `${dispYaw.toFixed(0)}°`;
     $('hud-el').textContent = `${dispEl.toFixed(0)}°`;
 
     setBipolarBar(barCamX, metrics.camX, -250, 250);
     setBar(barCamY, Math.log(Math.max(0.5, metrics.camY + 1) / 0.5) / Math.log(1600 / 0.5));
     setBar(barCamZ, Math.log(Math.max(1, Math.abs(metrics.camZ) + 1) / 1) / Math.log(2500));
-    setBar(barFov, Math.log(Math.max(FOV_MIN, dispFov) / FOV_MIN) / LOG_FOV_RATIO);
-    setBar(barFocal, Math.log(Math.max(8, metrics.focalMm) / 8) / Math.log(2500 / 8));
-    setBar(barW, Math.log(Math.max(W_MIN, dispW) / W_MIN) / LOG_W_RATIO);
-    setBipolarBar(barShift, p9, -2.5, 2.5);
     setBipolarBar(barYaw, dispYaw, -180, 180);
     setBar(barEl, (dispEl - (-8)) / (90 - (-8)));
 
     // Update Side Visualizer telemetry & curves readout when active
     if (studio.state.visualizerMode) {
-      $('viz-curves-readout').textContent = `D = ${fmtDist(metrics.D)} · HFOV = ${p.fov.toFixed(p.fov < 10 ? 2 : 1)}° · P[9] = ${p9.toFixed(2)}`;
+      const dofRange = optics.dofOn && Number.isFinite(metrics.dofNear)
+        ? `${fmtDist(metrics.dofNear)}–${Number.isFinite(metrics.dofFar) ? fmtDist(metrics.dofFar) : '∞'}`
+        : 'Deep Focus';
+      $('viz-curves-readout').textContent = `D = ${fmtDist(metrics.D)} · ${dispFov.toFixed(dispFov < 10 ? 2 : 1)}° · ${apStr} · ${lensShort}`;
       $('tel-pos').textContent = `(${metrics.camX.toFixed(1)}, ${metrics.camY.toFixed(1)}, ${metrics.camZ.toFixed(1)}) m`;
-      $('tel-focus').textContent = `zf = ${p.zf.toFixed(1)} m · W = ${p.W.toFixed(1)} m`;
-      $('tel-lens').textContent = `${p.fov.toFixed(p.fov < 10 ? 2 : 1)}° (${Math.round(metrics.focalMm)} mm) · D = ${fmtDist(metrics.D)}`;
-      $('tel-shift').textContent = `H = ${p.H.toFixed(2)} · P[9] = ${p9.toFixed(2)}`;
+      $('tel-focus').textContent = `F = ${fmtDist(focusD)} · DoF: ${dofRange}`;
+      $('tel-lens').textContent = `${Math.round(metrics.focalMm)} mm ${apStr} · ${lensShort}`;
+      $('tel-shift').textContent = `H = ${p.H.toFixed(2)} · P[9] = ${p9.toFixed(2)} · W = ${p.W.toFixed(1)} m`;
     }
 
     $('timeline-clock').textContent = `${(timelineMs / 1000).toFixed(2)} s / ${(durationMs / 1000).toFixed(2)} s`;

@@ -104,6 +104,13 @@ const initialTime = params.get('time') === 'night' ? 'night' : 'day';
 const initialSky = Number(params.get('sky') ?? (initialStyle === 'realistic' ? 1 : 0));
 const initialBev = params.get('bev') === '1';
 const initialBevTilt = parseFloat(params.get('bevtilt') || '');
+const initialDofParam = params.get('dof');
+const initialDofOn = initialDofParam !== null ? (initialDofParam === '1' || initialDofParam === 'true') : true;
+const initialAperture = Math.max(1.2, Math.min(22, parseFloat(params.get('fstop') || '3.5') || 3.5));
+const initialFocusOff = Math.max(-40, Math.min(40, parseFloat(params.get('focusoff') || '0') || 0));
+const initialFisheyeMode = Math.max(0, Math.min(2, parseInt(params.get('fisheye') || '0', 10) || 0));
+const initialFisheyeK = Math.max(0, Math.min(1, parseFloat(params.get('fishk') || '0.72') || 0.72));
+const initialFisheyeFov = Math.max(85, Math.min(136, parseFloat(params.get('fishfov') || '122') || 122));
 
 const studio = {
   canvas,
@@ -132,6 +139,24 @@ const studio = {
     lastCrowdTNorm: 0,
     visualizerMode: false,
     bevMode: initialBev,
+    // Optical Camera Intrinsics (Aperture DoF + Fisheye Projection)
+    dofOn: initialDofOn,
+    aperture: initialAperture,
+    focusOffset: initialFocusOff,
+    fisheyeMode: initialFisheyeMode, // 0=Rectilinear, 1=Diagonal Fisheye, 2=Circular 180°
+    fisheyeStrength: initialFisheyeK,
+    fisheyeFov: initialFisheyeFov,
+  },
+
+  getOptics() {
+    return {
+      dofOn: this.state.dofOn && !this.state.bevMode,
+      aperture: this.state.aperture,
+      focusOffset: this.state.focusOffset,
+      fisheyeMode: this.state.bevMode ? 0 : this.state.fisheyeMode,
+      fisheyeStrength: this.state.fisheyeStrength,
+      fisheyeFov: this.state.fisheyeFov,
+    };
   },
 
   getPreset() {
@@ -209,6 +234,10 @@ const studio = {
       hatchOn: this.state.hatchOn,
       bevMode: this.state.bevMode,
       hazeCenter: this.state.bevMode ? [this.bev.x || 0, this.bev.z || 0] : [rf.ox || 0, (rf.oz || 0) - 10],
+      dofOn: this.state.dofOn && !this.state.bevMode,
+      aperture: this.state.aperture,
+      fisheyeMode: this.state.bevMode ? 0 : this.state.fisheyeMode,
+      fisheyeStrength: this.state.fisheyeStrength,
     });
   },
 
@@ -326,9 +355,20 @@ function prepareFrameAt(ms, jx = 0, jy = 0) {
   });
 
   cameraRig.setJitter(jx, jy);
+  const optics = studio.getOptics();
   const metrics = studio.state.bevMode
     ? cameraRig.applyBev(studio.bev)
-    : cameraRig.apply(studio.cameraParams);
+    : cameraRig.apply(studio.cameraParams, optics);
+
+  // Sync live thin-lens focal length, focus plane distance, DoF & Fisheye parameters every frame
+  pipeline.setOptions({
+    dofOn: optics.dofOn,
+    aperture: optics.aperture,
+    focalMm: metrics.focalMm,
+    focusDist: metrics.focusDist ?? metrics.D,
+    fisheyeMode: optics.fisheyeMode,
+    fisheyeStrength: optics.fisheyeStrength,
+  });
 
   // Zero-lag camera-coupled scene elements (e.g. Giant Convex T-Rex SO(3) head tracking)
   if (activeEnv.updateForCamera) {
@@ -598,7 +638,7 @@ if (!isRenderMode) {
         if (pipeline.width !== side.w || pipeline.height !== side.h) {
           pipeline.resize(side.w, side.h);
           cameraRig.setViewportSize(side.w, side.h);
-          cameraRig.apply(studio.cameraParams);
+          cameraRig.apply(studio.cameraParams, studio.getOptics());
         }
         visualizer.group.visible = false;
         renderer.setViewport(0, 0, side.w, side.h);
@@ -623,7 +663,7 @@ if (!isRenderMode) {
 
       // Pass B: Render interactive 3D Observer Camera showing scene + moving camera frustum + trajectory!
       visualizer.group.visible = true;
-      visualizer.update(studio.cameraParams, studio.getPreset(), 16 / 9);
+      visualizer.update(studio.cameraParams, studio.getPreset(), 16 / 9, studio.getOptics(), metrics);
       visualizer.updateObserverCamera(canvas.width / Math.max(1, canvas.height));
 
       renderer.setViewport(0, 0, canvas.width, canvas.height);

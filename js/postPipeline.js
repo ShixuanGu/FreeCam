@@ -34,6 +34,12 @@ const POST_FRAG = `
   uniform float uBevMode;
   uniform vec2 uHazeCenter;
   uniform vec3 inkColor;
+  // Optical thin-lens Depth-of-Field parameters
+  uniform float uDofOn;
+  uniform float uAperture;
+  uniform float uFocalMm;
+  uniform float uFocusDist;
+  uniform float uMaxBlurPx;
 
   varying vec2 vUv;
 
@@ -335,11 +341,175 @@ const POST_FRAG = `
       c = mix(cs, cs * cs * (3.0 - 2.0 * cs), 0.25);
     }
 
-    // Subtle photographic vignette
-    float vig = mix(1.0, uNight > 0.5 ? 0.76 : 0.88, smoothstep(0.58, 1.12, length((vUv - 0.5) * vec2(1.5, 1.0))));
+    // Subtle photographic vignette (disabled when Circular Fisheye draws its own barrel mask)
+    float vig = mix(1.0, uNight > 0.5 ? 0.78 : 0.90, smoothstep(0.60, 1.15, length((vUv - 0.5) * vec2(1.5, 1.0))));
     c *= vig;
 
-    gl_FragColor = vec4(toSRGB(clamp(c, 0.0, 1.0)), 1.0);
+    // Exact thin-lens signed Circle of Confusion (CoC) stored in alpha for linear HDR bokeh pass:
+    //   negative = foreground closer than focus plane, 0 = razor-sharp focus plane, positive = background
+    float cocNorm = 0.0;
+    if (uDofOn > 0.5 && uBevMode < 0.5) {
+      float zLin = isSky ? max(far, uFocusDist * 6.0) : linDepth(d);
+      float fM = max(0.008, uFocalMm * 0.001);
+      float denom = max(0.02, uAperture * max(0.15, uFocusDist - fM));
+      float cocMm = ((fM * fM) / denom) * ((zLin - uFocusDist) / max(0.25, zLin)) * 1000.0;
+      float pxPerMm = res.x / 36.0;
+      // Large-format architectural sensor factor (2.4x) for rich, clear optical DoF
+      float cocPx = clamp(cocMm * pxPerMm * 2.4, -uMaxBlurPx, uMaxBlurPx);
+      cocNorm = cocPx / max(1.0, uMaxBlurPx);
+    }
+
+    // Keep linear HDR RGB in fxRT for physically accurate bokeh highlights (toSRGB runs in lensPass!)
+    gl_FragColor = vec4(max(c, vec3(0.0)), cocNorm);
+  }
+`;
+
+// Optical Lens Pass: Real Fisheye / Rectilinear projection + Depth-Aware Linear Bokeh DoF + sRGB output
+const LENS_FRAG = `
+  precision highp float;
+
+  uniform sampler2D tFx;
+  uniform vec2 res;
+  uniform float uAspect;
+  uniform float uDofOn;
+  uniform float uMaxBlurPx;
+  uniform float uFisheyeMode;     // 0 = Rectilinear, 1 = Diagonal Fisheye, 2 = Circular 180° Fisheye
+  uniform float uFisheyeStrength; // [0..1] optical fisheye curvature
+  uniform float uNight;
+
+  varying vec2 vUv;
+
+  vec3 toSRGB(vec3 c) {
+    c = max(c, vec3(0.0));
+    return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+  }
+
+  // Exact equidistant-fisheye -> rectilinear inverse coordinate warp
+  // Returns (srcUv, mask) where mask = 1 inside lens image circle, 0 outside
+  vec3 mapFisheye(vec2 uv, float chShift) {
+    if (uFisheyeMode < 0.5 || uFisheyeStrength < 0.002) {
+      return vec3(uv, 1.0);
+    }
+    vec2 p = (uv * 2.0 - 1.0) * vec2(uAspect, 1.0);
+    float r = length(p);
+    if (r < 1e-5) return vec3(0.5, 0.5, 1.0);
+
+    float k = clamp(uFisheyeStrength, 0.0, 1.0);
+    float mask = 1.0;
+    vec2 pSrc = p;
+
+    if (uFisheyeMode > 1.5) {
+      // Circular 180°-style Fisheye: image circle fits vertical height (r = 0.96)
+      float rCirc = 0.96;
+      float rn = r / rCirc;
+      mask = 1.0 - smoothstep(0.985, 1.008, rn);
+      float rnC = min(rn, 1.0);
+      float thetaMax = mix(0.22, 1.24, k); // up to ~71 deg half-angle (~142 deg circular fisheye!)
+      float theta = rnC * thetaMax;
+      float scale = (tan(theta) / max(1e-4, tan(thetaMax))) * (1.0 + chShift * rnC * rnC);
+      // Preserve strict 1:1 isotropic circular angular projection (zero horizontal/vertical squash!)
+      vec2 dir = p / r;
+      vec2 uvCirc = vec2(0.5 + 0.5 * dir.x * scale / uAspect, 0.5 + 0.5 * dir.y * scale);
+      return vec3(clamp(uvCirc, 0.001, 0.999), mask);
+    } else {
+      // Full-frame Diagonal Fisheye: fills entire 16:9 viewport edge-to-edge with spherical barrel curvature!
+      float rDiag = length(vec2(uAspect, 1.0));
+      float rn = r / rDiag;
+      float thetaMax = mix(0.18, 1.18, k);
+      float theta = rn * thetaMax;
+      float rRect = (tan(theta) / max(1e-4, tan(thetaMax))) * rDiag * (1.0 + chShift * rn * rn);
+      pSrc = (p / r) * rRect;
+      vec2 outUv = (pSrc / vec2(uAspect, 1.0)) * 0.5 + 0.5;
+      return vec3(clamp(outUv, 0.001, 0.999), 1.0);
+    }
+  }
+
+  vec3 sampleLensBokeh(vec2 uv) {
+    vec4 center = texture2D(tFx, uv);
+    if (uDofOn < 0.5) return center.rgb;
+
+    float cCoC = center.a * uMaxBlurPx;
+    float absC = abs(cCoC);
+
+    // Quick path only when center is sharp AND we still allow soft near-field bleed check
+    float gatherR = max(absC, min(uMaxBlurPx * 0.65, 9.0));
+    if (gatherR < 0.45) return center.rgb;
+
+    vec2 px = 1.0 / res;
+    vec3 acc = center.rgb;
+    float wSum = 1.0;
+
+    // 24-tap Golden-Angle Vogel Disk bokeh gather (linear HDR, depth-aware background bleed prevention!)
+    const float GOLDEN = 2.39996323;
+    for (int i = 0; i < 24; i++) {
+      float fi = float(i) + 0.5;
+      float rn = sqrt(fi / 24.0);
+      float ang = fi * GOLDEN;
+      float tapDist = rn * gatherR;
+      vec2 off = vec2(cos(ang), sin(ang)) * tapDist * px;
+      vec4 s = texture2D(tFx, clamp(uv + off, 0.001, 0.999));
+      float sCoC = s.a * uMaxBlurPx;
+      float absS = abs(sCoC);
+
+      // Background sample (sCoC > 0) must NOT bleed onto crisp foreground center;
+      // Foreground out-of-focus sample (sCoC < 0) CAN softly bleed over behind-focus center!
+      float isFgSample = step(sCoC, -0.35);
+      float diskHit = smoothstep(tapDist - 0.85, tapDist + 0.85, absS);
+      float bgAllowed = smoothstep(tapDist - 0.85, tapDist + 0.85, absC);
+      float w = mix(diskHit * bgAllowed, diskHit, isFgSample);
+
+      // Gentle optical specular bokeh boost on bright linear highlights
+      float lum = dot(s.rgb, vec3(0.2126, 0.7152, 0.0722));
+      float bokehBoost = 1.0 + smoothstep(0.72, 1.35, lum) * (uNight > 0.5 ? 1.15 : 0.45) * clamp(absS / 6.0, 0.0, 1.0);
+      w *= bokehBoost;
+
+      acc += s.rgb * w;
+      wSum += w;
+    }
+
+    return acc / max(1e-4, wSum);
+  }
+
+  void main() {
+    vec3 mG = mapFisheye(vUv, 0.0);
+    if (mG.z < 0.001) {
+      gl_FragColor = vec4(0.015, 0.018, 0.026, 1.0);
+      return;
+    }
+
+    vec3 col;
+    if (uFisheyeMode > 0.5 && uFisheyeStrength > 0.05) {
+      // Subtle realistic optical lateral chromatic dispersion near fisheye lens rim
+      float ca = 0.007 * uFisheyeStrength;
+      vec3 mR = mapFisheye(vUv,  ca);
+      vec3 mB = mapFisheye(vUv, -ca);
+      if (uDofOn > 0.5) {
+        // Compute full bokeh once at green channel, plus subtle chromatic fringe at rim
+        vec3 baseB = sampleLensBokeh(mG.xy);
+        float cR = texture2D(tFx, mR.xy).r;
+        float cG = texture2D(tFx, mG.xy).g;
+        float cB = texture2D(tFx, mB.xy).b;
+        float rimMix = clamp(length(vUv * 2.0 - 1.0) * 0.45 * uFisheyeStrength, 0.0, 0.45);
+        col = vec3(mix(baseB.r, cR, rimMix * 0.35), baseB.g, mix(baseB.b, cB, rimMix * 0.35));
+      } else {
+        col = vec3(
+          texture2D(tFx, mR.xy).r,
+          texture2D(tFx, mG.xy).g,
+          texture2D(tFx, mB.xy).b
+        );
+      }
+      // Subtle optical barrel rim darkening for Circular Fisheye
+      if (uFisheyeMode > 1.5) {
+        vec2 p = (vUv * 2.0 - 1.0) * vec2(uAspect, 1.0);
+        float rn = length(p) / 0.96;
+        col *= mix(1.0, 0.62, smoothstep(0.72, 1.0, rn));
+      }
+    } else {
+      col = sampleLensBokeh(mG.xy);
+    }
+
+    col *= mG.z;
+    gl_FragColor = vec4(toSRGB(clamp(col, 0.0, 1.0)), 1.0);
   }
 `;
 
@@ -422,6 +592,22 @@ export class DualPostPipeline {
       uBevMode: { value: 0.0 },
       uHazeCenter: { value: new THREE.Vector2(0, -10) },
       inkColor: { value: new THREE.Color('#0C0E18') },
+      uDofOn: { value: 0.0 },
+      uAperture: { value: 4.0 },
+      uFocalMm: { value: 50.0 },
+      uFocusDist: { value: 30.0 },
+      uMaxBlurPx: { value: 18.0 },
+    });
+
+    this.lensPass = makeQuadPass(LENS_FRAG, {
+      tFx: { value: this.fxRT.texture },
+      res: { value: new THREE.Vector2(width, height) },
+      uAspect: { value: width / Math.max(1, height) },
+      uDofOn: { value: 0.0 },
+      uMaxBlurPx: { value: 18.0 },
+      uFisheyeMode: { value: 0.0 },
+      uFisheyeStrength: { value: 0.0 },
+      uNight: { value: 0.0 },
     });
 
     this.accPass = makeQuadPass(
@@ -443,6 +629,11 @@ export class DualPostPipeline {
     this.nrmRT.depthTexture = new THREE.DepthTexture(pw, ph, THREE.FloatType);
     this.shdRT = new THREE.WebGLRenderTarget(pw, ph);
     this.albRT = new THREE.WebGLRenderTarget(pw, ph);
+    this.fxRT = new THREE.WebGLRenderTarget(pw, ph, {
+      type: THREE.HalfFloatType,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+    });
     this.frameRT = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType });
     this.accRT = new THREE.WebGLRenderTarget(pw, ph, { type: this.accType });
   }
@@ -457,6 +648,7 @@ export class DualPostPipeline {
     this.nrmRT.dispose();
     this.shdRT.dispose();
     this.albRT.dispose();
+    this.fxRT.dispose();
     this.frameRT.dispose();
     this.accRT.dispose();
 
@@ -469,20 +661,45 @@ export class DualPostPipeline {
     u.tS.value = this.shdRT.texture;
     u.tA.value = this.albRT.texture;
     u.res.value.set(pw, ph);
+    u.uMaxBlurPx.value = Math.max(10.0, (ph / 1080.0) * 20.0);
+
+    const lu = this.lensPass.mat.uniforms;
+    lu.tFx.value = this.fxRT.texture;
+    lu.res.value.set(pw, ph);
+    lu.uAspect.value = pw / Math.max(1, ph);
+    lu.uMaxBlurPx.value = u.uMaxBlurPx.value;
 
     this.accPass.mat.uniforms.t.value = this.frameRT.texture;
     this.outPass.mat.uniforms.t.value = this.accRT.texture;
   }
 
-  setOptions({ style, timeOfDay, skyStyle, inkWeight, hatchOn, bevMode, hazeCenter }) {
+  setOptions({
+    style, timeOfDay, skyStyle, inkWeight, hatchOn, bevMode, hazeCenter,
+    dofOn, aperture, focalMm, focusDist, fisheyeMode, fisheyeStrength,
+  }) {
     const u = this.postPass.mat.uniforms;
+    const lu = this.lensPass.mat.uniforms;
     if (style !== undefined) u.uMode.value = style === 'realistic' ? 1.0 : 0.0;
-    if (timeOfDay !== undefined) u.uNight.value = timeOfDay === 'night' ? 1.0 : 0.0;
+    if (timeOfDay !== undefined) {
+      const nv = timeOfDay === 'night' ? 1.0 : 0.0;
+      u.uNight.value = nv;
+      lu.uNight.value = nv;
+    }
     if (skyStyle !== undefined) u.uSkyStyle.value = skyStyle;
     if (inkWeight !== undefined) u.uInkWeight.value = inkWeight;
     if (hatchOn !== undefined) u.uHatchOn.value = hatchOn ? 1.0 : 0.0;
     if (bevMode !== undefined) u.uBevMode.value = bevMode ? 1.0 : 0.0;
     if (hazeCenter !== undefined) u.uHazeCenter.value.set(hazeCenter[0], hazeCenter[1]);
+    if (dofOn !== undefined) {
+      const dv = dofOn ? 1.0 : 0.0;
+      u.uDofOn.value = dv;
+      lu.uDofOn.value = dv;
+    }
+    if (aperture !== undefined) u.uAperture.value = Math.max(0.95, aperture);
+    if (focalMm !== undefined) u.uFocalMm.value = Math.max(6.0, focalMm);
+    if (focusDist !== undefined) u.uFocusDist.value = Math.max(0.5, focusDist);
+    if (fisheyeMode !== undefined) lu.uFisheyeMode.value = fisheyeMode;
+    if (fisheyeStrength !== undefined) lu.uFisheyeStrength.value = Math.max(0, Math.min(1, fisheyeStrength));
   }
 
   /**
@@ -599,8 +816,13 @@ export class DualPostPipeline {
     u.camRot.value.setFromMatrix4(cam.matrixWorld);
     u.sunDir.value.copy(sunLight.position).sub(sunLight.target.position).normalize();
 
-    R.setRenderTarget(target);
+    // Pass 5: Composite Ink/Realistic linear HDR + thin-lens signed CoC into fxRT
+    R.setRenderTarget(this.fxRT);
     R.render(this.postPass.scene, this.postCam);
+
+    // Pass 6: Optical Lens Projection (Rectilinear / Fisheye) + Linear Bokeh DoF + sRGB output
+    R.setRenderTarget(target);
+    R.render(this.lensPass.scene, this.postCam);
   }
 
   /**

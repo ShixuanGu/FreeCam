@@ -113,7 +113,23 @@ export class CameraVisualizer {
     this.focusFill.frustumCulled = false;
     this.group.add(this.focusFill);
 
-    // 4. Optical center ray (camera lens -> focus center) & ground drop-line (camera -> y=0)
+    // 4. Depth-of-Field Near & Far Focus Zone wireframes (mint green when Aperture DoF is active!)
+    const makeDofBorder = (opacity) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(5 * 3), 3));
+      const line = new THREE.Line(
+        g,
+        new THREE.LineBasicMaterial({ color: '#38D399', transparent: true, opacity }),
+      );
+      line.frustumCulled = false;
+      line.visible = false;
+      this.group.add(line);
+      return line;
+    };
+    this.dofNearBorder = makeDofBorder(0.75);
+    this.dofFarBorder = makeDofBorder(0.55);
+
+    // 5. Optical center ray (camera lens -> focus center) & ground drop-line (camera -> y=0)
     const auxGeo = new THREE.BufferGeometry();
     auxGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(4 * 3), 3));
     this.auxLines = new THREE.LineSegments(
@@ -175,9 +191,18 @@ export class CameraVisualizer {
     return 24 + 16 * Math.log10(D / 24);
   }
 
-  _computeDisplayPose(p, aspect = 16 / 9) {
+  _computeDisplayPose(p, aspect = 16 / 9, optics = null) {
     const rf = this.regionFrame || { ox: 0, oz: 0, headingDeg: 0, scaleW: 1.0 };
-    const fovClamped = Math.max(0.35, Math.min(138, p.fov));
+    const baseFov = Math.max(0.35, Math.min(138, p.fov));
+    const fishMode = optics?.fisheyeMode || 0;
+    const fishK = fishMode > 0 ? Math.max(0, Math.min(1, optics?.fisheyeStrength ?? 0.72)) : 0;
+    const fishTargetFov = Math.max(80, Math.min(138, optics?.fisheyeFov ?? 122));
+    let fovClamped = baseFov;
+    if (fishMode === 2 && fishK > 0.01) {
+      fovClamped = Math.min(138, Math.max(baseFov, THREE.MathUtils.lerp(baseFov, fishTargetFov, Math.min(1, 0.55 + fishK * 0.45))));
+    } else if (fishMode === 1 && fishK > 0.01) {
+      fovClamped = Math.min(136, THREE.MathUtils.lerp(baseFov, Math.max(baseFov, fishTargetFov), fishK * 0.82));
+    }
     const W = Math.max(0.5, Math.min(500, p.W * (rf.scaleW ?? 1.0)));
     const hf = THREE.MathUtils.degToRad(fovClamped);
     const halfTanH = Math.tan(hf * 0.5);
@@ -242,13 +267,13 @@ export class CameraVisualizer {
     this.trajectoryLine.geometry.attributes.position.needsUpdate = true;
   }
 
-  update(p, preset, aspect = 16 / 9) {
+  update(p, preset, aspect = 16 / 9, optics = null, metrics = null) {
     if (preset && (preset.id !== this._lastPresetId || this.compressTelephoto !== this._lastCompress)) {
       this.rebuildTrajectory(preset, aspect);
     }
 
-    const pose = this._computeDisplayPose(p, aspect);
-    const { pos, yawRad, fc, corners } = pose;
+    const pose = this._computeDisplayPose(p, aspect, optics);
+    const { pos, yawRad, fc, corners, D_real } = pose;
     const [cTL, cTR, cBR, cBL] = corners;
 
     // Position & level-orient the 3D camera body (strictly level, matching architectural rig!)
@@ -301,6 +326,28 @@ export class CameraVisualizer {
     aArr[6] = pos.x; aArr[7] = pos.y; aArr[8] = pos.z;
     aArr[9] = pos.x; aArr[10] = 0.08; aArr[11] = pos.z;
     this.auxLines.geometry.attributes.position.needsUpdate = true;
+
+    // Update mint Depth-of-Field Near & Far focus planes when Aperture DoF is enabled
+    const showDof = Boolean(optics?.dofOn && metrics && Number.isFinite(metrics.dofNear));
+    this.dofNearBorder.visible = showDof;
+    this.dofFarBorder.visible = showDof && Number.isFinite(metrics.dofFar) && metrics.dofFar < D_real * 3.5;
+    if (showDof) {
+      const writeScaledPlane = (line, frac) => {
+        const f = Math.max(0.08, Math.min(2.6, frac));
+        const arr = line.geometry.attributes.position.array;
+        const pts = [cTL, cTR, cBR, cBL, cTL];
+        for (let i = 0; i < 5; i++) {
+          arr[i * 3]     = pos.x + (pts[i].x - pos.x) * f;
+          arr[i * 3 + 1] = pos.y + (pts[i].y - pos.y) * f;
+          arr[i * 3 + 2] = pos.z + (pts[i].z - pos.z) * f;
+        }
+        line.geometry.attributes.position.needsUpdate = true;
+      };
+      writeScaledPlane(this.dofNearBorder, metrics.dofNear / Math.max(0.5, D_real));
+      if (this.dofFarBorder.visible) {
+        writeScaledPlane(this.dofFarBorder, metrics.dofFar / Math.max(0.5, D_real));
+      }
+    }
 
     this.groundMarker.position.set(pos.x, 0.08, pos.z);
   }

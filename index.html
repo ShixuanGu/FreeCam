@@ -11,12 +11,51 @@
     <canvas id="frame"></canvas>
   </div>
 
-  <!-- Left Translucent Camera Parameters Panel (live physical extrinsics & intrinsics bars) -->
+  <!-- Left Translucent Camera HUD (cleanly separated: Camera Optics vs. Position & Pose) -->
   <div id="hud" class="hud">
     <div class="hud-title">
-      <span>Camera Parameters</span>
-      <span id="hud-focal-pill" class="hud-pill">1031 mm</span>
+      <span>Camera Optics</span>
+      <span id="hud-focal-pill" class="hud-pill">50 mm · f/3.5</span>
     </div>
+    <div class="hud-bars">
+      <div class="hud-bar-row">
+        <span class="hud-k">Focal</span>
+        <div class="hud-track"><div id="bar-focal" class="hud-fill c-amber"></div></div>
+        <span id="hud-focal" class="hud-v">1031mm</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">HFOV</span>
+        <div class="hud-track"><div id="bar-fov" class="hud-fill"></div></div>
+        <span id="hud-fov" class="hud-v">2.00°</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Aperture</span>
+        <div class="hud-track"><div id="bar-aperture" class="hud-fill c-mint"></div></div>
+        <span id="hud-aperture" class="hud-v">f/3.5</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Focus D</span>
+        <div class="hud-track"><div id="bar-focus" class="hud-fill c-teal"></div></div>
+        <span id="hud-focus" class="hud-v">40 m</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Lens</span>
+        <div class="hud-track"><div id="bar-lens" class="hud-fill c-blue"></div></div>
+        <span id="hud-lens" class="hud-v">Rect</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Shift P9</span>
+        <div class="hud-track bipolar"><div id="bar-shift" class="hud-fill c-amber"></div></div>
+        <span id="hud-shift" class="hud-v">0.46</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-k">Width W</span>
+        <div class="hud-track"><div id="bar-w" class="hud-fill c-teal"></div></div>
+        <span id="hud-w" class="hud-v">26.5 m</span>
+      </div>
+    </div>
+
+    <div class="hud-subhead">Position &amp; Pose</div>
     <div class="hud-bars">
       <div class="hud-bar-row">
         <span class="hud-k">Cam X</span>
@@ -34,26 +73,6 @@
         <span id="hud-camz" class="hud-v">745 m</span>
       </div>
       <div class="hud-bar-row">
-        <span class="hud-k">HFOV</span>
-        <div class="hud-track"><div id="bar-fov" class="hud-fill"></div></div>
-        <span id="hud-fov" class="hud-v">2.00°</span>
-      </div>
-      <div class="hud-bar-row">
-        <span class="hud-k">Focal</span>
-        <div class="hud-track"><div id="bar-focal" class="hud-fill c-amber"></div></div>
-        <span id="hud-focal" class="hud-v">1031mm</span>
-      </div>
-      <div class="hud-bar-row">
-        <span class="hud-k">Width W</span>
-        <div class="hud-track"><div id="bar-w" class="hud-fill c-teal"></div></div>
-        <span id="hud-w" class="hud-v">26.5 m</span>
-      </div>
-      <div class="hud-bar-row">
-        <span class="hud-k">Shift P9</span>
-        <div class="hud-track bipolar"><div id="bar-shift" class="hud-fill c-amber"></div></div>
-        <span id="hud-shift" class="hud-v">0.46</span>
-      </div>
-      <div class="hud-bar-row">
         <span class="hud-k">Yaw</span>
         <div class="hud-track bipolar"><div id="bar-yaw" class="hud-fill c-violet"></div></div>
         <span id="hud-yaw" class="hud-v">0°</span>
@@ -64,8 +83,9 @@
         <span id="hud-el" class="hud-v">0°</span>
       </div>
     </div>
+
     <div class="hud-hint">
-      Drag: Orbit · Shift+Drag: Pan · Wheel: Zoom · Alt+Wheel: Dolly FOV · B: Full BEV · V: Visualizer · Tab: Panel
+      Drag: Orbit · Shift+Drag: Pan · Wheel: Zoom · Alt+Wheel: Dolly · B: BEV · V: Viz · Tab: Panel
     </div>
   </div>
 
@@ -113,8 +133,9 @@
     </div>
     <div class="side-legend">
       <span><i class="dot orange"></i>Camera &amp; Frustum</span>
-      <span><i class="dot cyan"></i>Locked Focus Plane (W)</span>
-      <span><i class="dot amber"></i>Trajectory Path</span>
+      <span><i class="dot cyan"></i>Focus Plane</span>
+      <span><i class="dot mint"></i>DoF Zone</span>
+      <span><i class="dot amber"></i>Trajectory</span>
     </div>
   </section>
 
@@ -193,11 +214,11 @@
         </div>
       </div>
 
-      <!-- Live Optical Camera Parameters -->
+      <!-- Section A: Actual Camera Optical Parameters (Intrinsics: Lens, Aperture DoF & Fisheye) -->
       <div class="section">
         <div class="section-header">
-          <span>Camera Parameters</span>
-          <span style="font-size:10px;color:#7b859c;">drag any slider → manual</span>
+          <span>Camera Optics (Lens)</span>
+          <span class="hud-pill" style="font-size:9px;">Intrinsics</span>
         </div>
 
         <div class="seg-group">
@@ -206,23 +227,84 @@
         </div>
 
         <div class="slider-row">
-          <div class="slider-meta"><span class="slider-label">Horizontal FOV (Dolly Zoom)</span><span id="val-fov" class="slider-val">2.0°</span></div>
+          <div class="slider-meta"><span class="slider-label">Horizontal FOV (Dolly)</span><span id="val-fov" class="slider-val">2.0°</span></div>
           <input id="sl-fov" type="range" min="0" max="1000" value="250" />
         </div>
 
         <div class="slider-row">
-          <div class="slider-meta"><span class="slider-label">Zoom / Framed Width W</span><span id="val-W" class="slider-val">26.5 m</span></div>
+          <div class="slider-meta"><span class="slider-label">Framed Width W</span><span id="val-W" class="slider-val">26.5 m</span></div>
           <input id="sl-W" type="range" min="0" max="1000" value="620" />
-        </div>
-
-        <div class="slider-row">
-          <div class="slider-meta"><span class="slider-label">Focus Plane zf</span><span id="val-zf" class="slider-val">-14.0 m</span></div>
-          <input id="sl-zf" type="range" min="-60" max="24" step="0.2" value="-14" />
         </div>
 
         <div class="slider-row">
           <div class="slider-meta"><span class="slider-label">Lens Shift H (Horizon)</span><span id="val-H" class="slider-val">-0.46</span></div>
           <input id="sl-H" type="range" min="-1.4" max="1.9" step="0.01" value="-0.46" />
+        </div>
+
+        <!-- Aperture & Thin-Lens Depth of Field -->
+        <div class="sub-block">
+          <div class="sub-block-head">
+            <span>Aperture &amp; Depth of Field</span>
+            <span id="val-aperture" class="slider-val">f/3.5</span>
+          </div>
+          <div class="fstop-chips">
+            <button class="chip-btn fstop-btn" data-fstop="0">∞ Off</button>
+            <button class="chip-btn fstop-btn" data-fstop="1.4">f/1.4</button>
+            <button class="chip-btn fstop-btn" data-fstop="2.8">f/2.8</button>
+            <button class="chip-btn fstop-btn" data-fstop="5.6">f/5.6</button>
+            <button class="chip-btn fstop-btn" data-fstop="11">f/11</button>
+          </div>
+          <input id="sl-aperture" type="range" min="1.2" max="22" step="0.1" value="3.5" />
+          <div class="slider-row" style="margin-top:3px;">
+            <div class="slider-meta"><span class="slider-label">Focus Offset ΔD (0 = AF)</span><span id="val-focus-off" class="slider-val">0.0 m (AF)</span></div>
+            <input id="sl-focus-off" type="range" min="-35" max="35" step="0.5" value="0" />
+          </div>
+        </div>
+
+        <!-- Fisheye Optical Projection -->
+        <div class="sub-block">
+          <div class="sub-block-head">
+            <span>Lens Projection</span>
+            <span id="val-lens-mode" class="slider-val">Rectilinear</span>
+          </div>
+          <div class="seg-group cols-3">
+            <button class="seg-btn lens-btn active" data-lens="0">Rectilinear</button>
+            <button class="seg-btn lens-btn" data-lens="1">Fisheye</button>
+            <button class="seg-btn lens-btn" data-lens="2">Circular 180°</button>
+          </div>
+          <div id="fisheye-params" class="fisheye-params">
+            <div class="slider-row">
+              <div class="slider-meta"><span class="slider-label">Fisheye Curvature</span><span id="val-fish-k" class="slider-val">72%</span></div>
+              <input id="sl-fish-k" type="range" min="0" max="1" step="0.02" value="0.72" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span class="slider-label">Fisheye Wide FOV</span><span id="val-fish-fov" class="slider-val">122°</span></div>
+              <input id="sl-fish-fov" type="range" min="85" max="136" step="1" value="122" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section B: Camera Position & Orientation Parameters (Extrinsics) -->
+      <div class="section">
+        <div class="section-header">
+          <span>Camera Position &amp; Pose</span>
+          <span class="hud-pill" style="font-size:9px;">Extrinsics</span>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Lateral Position x</span><span id="val-x" class="slider-val">0.0 m</span></div>
+          <input id="sl-x" type="range" min="-14" max="14" step="0.1" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Camera Height y</span><span id="val-y" class="slider-val">3.6 m</span></div>
+          <input id="sl-y" type="range" min="0.4" max="16" step="0.05" value="3.6" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-meta"><span class="slider-label">Focus Plane Depth zf</span><span id="val-zf" class="slider-val">-14.0 m</span></div>
+          <input id="sl-zf" type="range" min="-60" max="24" step="0.2" value="-14" />
         </div>
 
         <div class="slider-row">
@@ -231,18 +313,8 @@
         </div>
 
         <div class="slider-row">
-          <div class="slider-meta"><span class="slider-label">Arch. Elevation el (No Tilt)</span><span id="val-el" class="slider-val">0.0°</span></div>
+          <div class="slider-meta"><span class="slider-label">Arch. Elevation el</span><span id="val-el" class="slider-val">0.0°</span></div>
           <input id="sl-el" type="range" min="-8" max="42" step="0.5" value="0" />
-        </div>
-
-        <div class="slider-row">
-          <div class="slider-meta"><span class="slider-label">Camera Lateral x</span><span id="val-x" class="slider-val">0.0 m</span></div>
-          <input id="sl-x" type="range" min="-14" max="14" step="0.1" value="0" />
-        </div>
-
-        <div class="slider-row">
-          <div class="slider-meta"><span class="slider-label">Camera Height y</span><span id="val-y" class="slider-val">3.6 m</span></div>
-          <input id="sl-y" type="range" min="0.4" max="16" step="0.05" value="3.6" />
         </div>
       </div>
 
