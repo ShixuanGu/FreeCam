@@ -34,12 +34,16 @@ const POST_FRAG = `
   uniform float uBevMode;
   uniform vec2 uHazeCenter;
   uniform vec3 inkColor;
-  // Optical thin-lens Depth-of-Field parameters
+  // Optical thin-lens Depth-of-Field & Scheimpflug Tilt-Shift parameters
   uniform float uDofOn;
   uniform float uAperture;
   uniform float uFocalMm;
   uniform float uFocusDist;
   uniform float uMaxBlurPx;
+  uniform float uTiltOn;
+  uniform float uTiltDeg;
+  uniform float uTiltPos;
+  uniform float uTiltAngle;
 
   varying vec2 vUv;
 
@@ -345,9 +349,9 @@ const POST_FRAG = `
     float vig = mix(1.0, uNight > 0.5 ? 0.78 : 0.90, smoothstep(0.60, 1.15, length((vUv - 0.5) * vec2(1.5, 1.0))));
     c *= vig;
 
-    // Exact thin-lens signed Circle of Confusion (CoC) stored in alpha for linear HDR bokeh pass:
-    //   negative = foreground closer than focus plane, 0 = razor-sharp focus plane, positive = background
-    float cocNorm = 0.0;
+    // Exact thin-lens signed Circle of Confusion (CoC) + Scheimpflug Tilt-Shift plane of focus:
+    //   negative = foreground out-of-focus, 0 = razor-sharp focus plane/band, positive = background
+    float cocPx = 0.0;
     if (uDofOn > 0.5 && uBevMode < 0.5) {
       float zLin = isSky ? max(far, uFocusDist * 6.0) : linDepth(d);
       float fM = max(0.008, uFocalMm * 0.001);
@@ -355,16 +359,32 @@ const POST_FRAG = `
       float cocMm = ((fM * fM) / denom) * ((zLin - uFocusDist) / max(0.25, zLin)) * 1000.0;
       float pxPerMm = res.x / 36.0;
       // Large-format architectural sensor factor (2.4x) for rich, clear optical DoF
-      float cocPx = clamp(cocMm * pxPerMm * 2.4, -uMaxBlurPx, uMaxBlurPx);
-      cocNorm = cocPx / max(1.0, uMaxBlurPx);
+      cocPx = cocMm * pxPerMm * 2.4;
     }
+
+    if (uTiltOn > 0.5 && abs(uTiltDeg) > 0.05) {
+      // Scheimpflug tilted plane of sharp focus across sensor perpendicular to uTiltAngle
+      vec2 rel = vUv - vec2(0.5, 0.5 + uTiltPos);
+      float cA = cos(uTiltAngle);
+      float sA = sin(uTiltAngle);
+      float s = rel.y * cA - rel.x * sA;
+      float tiltSlope = tan(radians(clamp(uTiltDeg, -18.0, 18.0)));
+      // Gradual optical Scheimpflug focus wedge transitioning smoothly into creamy miniature bokeh
+      float distBand = max(0.0, abs(s) - 0.04);
+      float bandShape = sign(s) * smoothstep(0.0, 0.24, distBand) * distBand;
+      float apGain = 3.2 / max(1.35, uAperture);
+      float tiltPx = tiltSlope * bandShape * (res.y / 1080.0) * 320.0 * apGain;
+      cocPx += tiltPx;
+    }
+
+    float cocNorm = clamp(cocPx, -uMaxBlurPx, uMaxBlurPx) / max(1.0, uMaxBlurPx);
 
     // Keep linear HDR RGB in fxRT for physically accurate bokeh highlights (toSRGB runs in lensPass!)
     gl_FragColor = vec4(max(c, vec3(0.0)), cocNorm);
   }
 `;
 
-// Optical Lens Pass: Real Fisheye / Rectilinear projection + Depth-Aware Linear Bokeh DoF + sRGB output
+// Optical Lens Pass: Real Fisheye / Rectilinear projection + Depth-Aware Linear Bokeh DoF + Tilt-Shift Miniature + sRGB
 const LENS_FRAG = `
   precision highp float;
 
@@ -372,6 +392,8 @@ const LENS_FRAG = `
   uniform vec2 res;
   uniform float uAspect;
   uniform float uDofOn;
+  uniform float uTiltOn;
+  uniform float uTiltStrength;
   uniform float uMaxBlurPx;
   uniform float uFisheyeMode;     // 0 = Rectilinear, 1 = Diagonal Fisheye, 2 = Circular 180° Fisheye
   uniform float uFisheyeStrength; // [0..1] optical fisheye curvature
@@ -382,6 +404,11 @@ const LENS_FRAG = `
   vec3 toSRGB(vec3 c) {
     c = max(c, vec3(0.0));
     return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+  }
+
+  // Interleaved Gradient Noise (eliminates Vogel-disk spiral banding on large miniature tilt-shift blur!)
+  float ign(vec2 p) {
+    return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
   }
 
   // Exact equidistant-fisheye -> rectilinear inverse coordinate warp
@@ -426,37 +453,43 @@ const LENS_FRAG = `
 
   vec3 sampleLensBokeh(vec2 uv) {
     vec4 center = texture2D(tFx, uv);
-    if (uDofOn < 0.5) return center.rgb;
+    bool bokehActive = (uDofOn > 0.5) || (uTiltOn > 0.5);
+    if (!bokehActive) return center.rgb;
 
     float cCoC = center.a * uMaxBlurPx;
     float absC = abs(cCoC);
 
     // Quick path only when center is sharp AND we still allow soft near-field bleed check
-    float gatherR = max(absC, min(uMaxBlurPx * 0.65, 9.0));
+    float gatherR = max(absC, min(uMaxBlurPx * 0.65, 9.5));
     if (gatherR < 0.45) return center.rgb;
 
     vec2 px = 1.0 / res;
     vec3 acc = center.rgb;
     float wSum = 1.0;
 
-    // 24-tap Golden-Angle Vogel Disk bokeh gather (linear HDR, depth-aware background bleed prevention!)
+    // 36-tap Golden-Angle Vogel Disk bokeh gather (buttery smooth, zero stippling/grain!)
     const float GOLDEN = 2.39996323;
-    for (int i = 0; i < 24; i++) {
+    float baseAng = (ign(gl_FragCoord.xy) - 0.5) * 0.65;
+    for (int i = 0; i < 36; i++) {
       float fi = float(i) + 0.5;
-      float rn = sqrt(fi / 24.0);
-      float ang = fi * GOLDEN;
+      float rn = sqrt(fi / 36.0);
+      float ang = baseAng + fi * GOLDEN;
       float tapDist = rn * gatherR;
       vec2 off = vec2(cos(ang), sin(ang)) * tapDist * px;
       vec4 s = texture2D(tFx, clamp(uv + off, 0.001, 0.999));
       float sCoC = s.a * uMaxBlurPx;
       float absS = abs(sCoC);
 
-      // Background sample (sCoC > 0) must NOT bleed onto crisp foreground center;
-      // Foreground out-of-focus sample (sCoC < 0) CAN softly bleed over behind-focus center!
+      // Depth-aware gating: prevents background bokeh from bleeding over sharp foreground,
+      // while allowing smooth continuous blur across tilted Scheimpflug planes!
       float isFgSample = step(sCoC, -0.35);
-      float diskHit = smoothstep(tapDist - 0.85, tapDist + 0.85, absS);
-      float bgAllowed = smoothstep(tapDist - 0.85, tapDist + 0.85, absC);
+      float diskHit = smoothstep(tapDist - 1.15, tapDist + 1.15, absS);
+      float bgAllowed = smoothstep(tapDist - 1.15, tapDist + 1.15, absC);
       float w = mix(diskHit * bgAllowed, diskHit, isFgSample);
+      if (uTiltOn > 0.5) {
+        float tiltW = smoothstep(tapDist - 1.4, tapDist + 1.4, max(absC, min(absS, absC + 2.5)));
+        w = max(w, tiltW * 0.92);
+      }
 
       // Gentle optical specular bokeh boost on bright linear highlights
       float lum = dot(s.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -483,7 +516,7 @@ const LENS_FRAG = `
       float ca = 0.007 * uFisheyeStrength;
       vec3 mR = mapFisheye(vUv,  ca);
       vec3 mB = mapFisheye(vUv, -ca);
-      if (uDofOn > 0.5) {
+      if (uDofOn > 0.5 || uTiltOn > 0.5) {
         // Compute full bokeh once at green channel, plus subtle chromatic fringe at rim
         vec3 baseB = sampleLensBokeh(mG.xy);
         float cR = texture2D(tFx, mR.xy).r;
@@ -506,6 +539,14 @@ const LENS_FRAG = `
       }
     } else {
       col = sampleLensBokeh(mG.xy);
+    }
+
+    // Subtle iconic Tilt-Shift Miniature diorama saturation & micro-contrast pop
+    if (uTiltOn > 0.5 && uTiltStrength > 0.01) {
+      float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = max(mix(vec3(lum), col, 1.0 + 0.16 * uTiltStrength), vec3(0.0));
+      vec3 cCl = clamp(col, 0.0, 1.0);
+      col = mix(col, cCl * cCl * (3.0 - 2.0 * cCl), 0.10 * uTiltStrength);
     }
 
     col *= mG.z;
@@ -596,7 +637,11 @@ export class DualPostPipeline {
       uAperture: { value: 4.0 },
       uFocalMm: { value: 50.0 },
       uFocusDist: { value: 30.0 },
-      uMaxBlurPx: { value: 18.0 },
+      uMaxBlurPx: { value: 22.0 },
+      uTiltOn: { value: 0.0 },
+      uTiltDeg: { value: 0.0 },
+      uTiltPos: { value: 0.0 },
+      uTiltAngle: { value: 0.0 },
     });
 
     this.lensPass = makeQuadPass(LENS_FRAG, {
@@ -604,7 +649,9 @@ export class DualPostPipeline {
       res: { value: new THREE.Vector2(width, height) },
       uAspect: { value: width / Math.max(1, height) },
       uDofOn: { value: 0.0 },
-      uMaxBlurPx: { value: 18.0 },
+      uTiltOn: { value: 0.0 },
+      uTiltStrength: { value: 0.0 },
+      uMaxBlurPx: { value: 22.0 },
       uFisheyeMode: { value: 0.0 },
       uFisheyeStrength: { value: 0.0 },
       uNight: { value: 0.0 },
@@ -661,7 +708,7 @@ export class DualPostPipeline {
     u.tS.value = this.shdRT.texture;
     u.tA.value = this.albRT.texture;
     u.res.value.set(pw, ph);
-    u.uMaxBlurPx.value = Math.max(10.0, (ph / 1080.0) * 20.0);
+    u.uMaxBlurPx.value = Math.max(10.0, (ph / 1080.0) * 18.0);
 
     const lu = this.lensPass.mat.uniforms;
     lu.tFx.value = this.fxRT.texture;
@@ -676,6 +723,7 @@ export class DualPostPipeline {
   setOptions({
     style, timeOfDay, skyStyle, inkWeight, hatchOn, bevMode, hazeCenter,
     dofOn, aperture, focalMm, focusDist, fisheyeMode, fisheyeStrength,
+    tiltOn, tiltDeg, tiltPos, tiltAngleDeg,
   }) {
     const u = this.postPass.mat.uniforms;
     const lu = this.lensPass.mat.uniforms;
@@ -700,6 +748,17 @@ export class DualPostPipeline {
     if (focusDist !== undefined) u.uFocusDist.value = Math.max(0.5, focusDist);
     if (fisheyeMode !== undefined) lu.uFisheyeMode.value = fisheyeMode;
     if (fisheyeStrength !== undefined) lu.uFisheyeStrength.value = Math.max(0, Math.min(1, fisheyeStrength));
+    if (tiltOn !== undefined) {
+      const tv = tiltOn ? 1.0 : 0.0;
+      u.uTiltOn.value = tv;
+      lu.uTiltOn.value = tv;
+    }
+    if (tiltDeg !== undefined) {
+      u.uTiltDeg.value = Math.max(-18, Math.min(18, tiltDeg));
+      lu.uTiltStrength.value = Math.min(1.0, Math.abs(tiltDeg) / 10.0);
+    }
+    if (tiltPos !== undefined) u.uTiltPos.value = Math.max(-0.48, Math.min(0.48, tiltPos));
+    if (tiltAngleDeg !== undefined) u.uTiltAngle.value = THREE.MathUtils.degToRad(tiltAngleDeg);
   }
 
   /**

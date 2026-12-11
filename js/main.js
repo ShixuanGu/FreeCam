@@ -111,6 +111,12 @@ const initialFocusOff = Math.max(-40, Math.min(40, parseFloat(params.get('focuso
 const initialFisheyeMode = Math.max(0, Math.min(2, parseInt(params.get('fisheye') || '0', 10) || 0));
 const initialFisheyeK = Math.max(0, Math.min(1, parseFloat(params.get('fishk') || '0.72') || 0.72));
 const initialFisheyeFov = Math.max(85, Math.min(136, parseFloat(params.get('fishfov') || '122') || 122));
+const initialTiltParam = params.get('tilt');
+const initialTiltOn = initialTiltParam !== null && Math.abs(parseFloat(initialTiltParam) || 0) > 0.05;
+const initialTiltDeg = initialTiltOn ? Math.max(-15, Math.min(15, parseFloat(initialTiltParam))) : 8.5;
+const initialTiltPos = Math.max(-0.45, Math.min(0.45, parseFloat(params.get('tiltpos') || '0') || 0));
+const initialTiltAng = Math.max(-90, Math.min(90, parseFloat(params.get('tiltang') || '0') || 0));
+const initialShiftX = Math.max(-0.8, Math.min(0.8, parseFloat(params.get('shiftx') || '0') || 0));
 
 const studio = {
   canvas,
@@ -139,13 +145,18 @@ const studio = {
     lastCrowdTNorm: 0,
     visualizerMode: false,
     bevMode: initialBev,
-    // Optical Camera Intrinsics (Aperture DoF + Fisheye Projection)
+    // Optical Camera Intrinsics (Aperture DoF, Fisheye & Scheimpflug Tilt-Shift)
     dofOn: initialDofOn,
     aperture: initialAperture,
     focusOffset: initialFocusOff,
     fisheyeMode: initialFisheyeMode, // 0=Rectilinear, 1=Diagonal Fisheye, 2=Circular 180°
     fisheyeStrength: initialFisheyeK,
     fisheyeFov: initialFisheyeFov,
+    tiltOn: initialTiltOn,
+    tiltDeg: initialTiltDeg,
+    tiltPos: initialTiltPos,
+    tiltAngleDeg: initialTiltAng,
+    shiftX: initialShiftX,
   },
 
   getOptics() {
@@ -156,6 +167,11 @@ const studio = {
       fisheyeMode: this.state.bevMode ? 0 : this.state.fisheyeMode,
       fisheyeStrength: this.state.fisheyeStrength,
       fisheyeFov: this.state.fisheyeFov,
+      tiltOn: this.state.tiltOn,
+      tiltDeg: this.state.tiltDeg,
+      tiltPos: this.state.tiltPos,
+      tiltAngleDeg: this.state.tiltAngleDeg,
+      shiftX: this.state.bevMode ? 0 : this.state.shiftX,
     };
   },
 
@@ -238,6 +254,10 @@ const studio = {
       aperture: this.state.aperture,
       fisheyeMode: this.state.bevMode ? 0 : this.state.fisheyeMode,
       fisheyeStrength: this.state.fisheyeStrength,
+      tiltOn: this.state.tiltOn,
+      tiltDeg: this.state.tiltDeg,
+      tiltPos: this.state.tiltPos,
+      tiltAngleDeg: this.state.tiltAngleDeg,
     });
   },
 
@@ -360,7 +380,7 @@ function prepareFrameAt(ms, jx = 0, jy = 0) {
     ? cameraRig.applyBev(studio.bev)
     : cameraRig.apply(studio.cameraParams, optics);
 
-  // Sync live thin-lens focal length, focus plane distance, DoF & Fisheye parameters every frame
+  // Sync live thin-lens focal length, focus plane distance, DoF, Tilt-Shift & Fisheye every frame
   pipeline.setOptions({
     dofOn: optics.dofOn,
     aperture: optics.aperture,
@@ -368,6 +388,10 @@ function prepareFrameAt(ms, jx = 0, jy = 0) {
     focusDist: metrics.focusDist ?? metrics.D,
     fisheyeMode: optics.fisheyeMode,
     fisheyeStrength: optics.fisheyeStrength,
+    tiltOn: optics.tiltOn,
+    tiltDeg: optics.tiltDeg,
+    tiltPos: optics.tiltPos,
+    tiltAngleDeg: optics.tiltAngleDeg,
   });
 
   // Zero-lag camera-coupled scene elements (e.g. Giant Convex T-Rex SO(3) head tracking)

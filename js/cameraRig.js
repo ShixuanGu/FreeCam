@@ -483,8 +483,9 @@ export class ArchitecturalCameraRig {
     cam.far = Math.max(D + 260, 280);
     cam.updateProjectionMatrix();
 
-    // Vertical architectural lens shift + optional GPU sub-pixel AA jitter
-    cam.projectionMatrix.elements[8] += (2 * this.jitterX) / this.pixelWidth;
+    // 2-axis architectural lens shift (Horizontal Shift X = P[8], Vertical Shift H = P[9]) + GPU AA jitter
+    const shiftX = optics?.shiftX || 0;
+    cam.projectionMatrix.elements[8] = -shiftX + (2 * this.jitterX) / this.pixelWidth;
     cam.projectionMatrix.elements[9] = -Hs + (2 * this.jitterY) / this.pixelHeight;
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     cam.updateMatrixWorld(true);

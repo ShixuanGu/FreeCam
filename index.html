@@ -44,6 +44,11 @@
         <span id="hud-lens" class="hud-v">Rect</span>
       </div>
       <div class="hud-bar-row">
+        <span class="hud-k">Tilt</span>
+        <div class="hud-track bipolar"><div id="bar-tilt" class="hud-fill c-amber"></div></div>
+        <span id="hud-tilt" class="hud-v">Off</span>
+      </div>
+      <div class="hud-bar-row">
         <span class="hud-k">Shift P9</span>
         <div class="hud-track bipolar"><div id="bar-shift" class="hud-fill c-amber"></div></div>
         <span id="hud-shift" class="hud-v">0.46</span>
@@ -258,6 +263,38 @@
           <div class="slider-row" style="margin-top:3px;">
             <div class="slider-meta"><span class="slider-label">Focus Offset ΔD (0 = AF)</span><span id="val-focus-off" class="slider-val">0.0 m (AF)</span></div>
             <input id="sl-focus-off" type="range" min="-35" max="35" step="0.5" value="0" />
+          </div>
+        </div>
+
+        <!-- Scheimpflug Tilt-Shift Lens (Miniature Diorama + 2-Axis Shift) -->
+        <div class="sub-block">
+          <div class="sub-block-head">
+            <span>Tilt-Shift Lens (Miniature)</span>
+            <span id="val-tilt-mode" class="slider-val">Off</span>
+          </div>
+          <div class="tilt-chips">
+            <button class="chip-btn tilt-btn active" data-tilt="off">Off</button>
+            <button class="chip-btn tilt-btn" data-tilt="mini">Miniature</button>
+            <button class="chip-btn tilt-btn" data-tilt="diag">Diagonal</button>
+            <button class="chip-btn tilt-btn" data-tilt="vert">Vertical</button>
+          </div>
+          <div id="tilt-params" class="tilt-params dimmed">
+            <div class="slider-row">
+              <div class="slider-meta"><span class="slider-label">Scheimpflug Tilt Angle</span><span id="val-tilt-deg" class="slider-val">+8.5°</span></div>
+              <input id="sl-tilt-deg" type="range" min="-15" max="15" step="0.5" value="8.5" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span class="slider-label">Focus Strip Position</span><span id="val-tilt-pos" class="slider-val">0%</span></div>
+              <input id="sl-tilt-pos" type="range" min="-0.45" max="0.45" step="0.01" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span class="slider-label">Focus Plane Rotation</span><span id="val-tilt-ang" class="slider-val">0°</span></div>
+              <input id="sl-tilt-ang" type="range" min="-90" max="90" step="1" value="0" />
+            </div>
+          </div>
+          <div class="slider-row" style="margin-top:2px;">
+            <div class="slider-meta"><span class="slider-label">Horizontal Shift X (P8)</span><span id="val-shift-x" class="slider-val">0.00</span></div>
+            <input id="sl-shift-x" type="range" min="-0.8" max="0.8" step="0.01" value="0" />
           </div>
         </div>
 

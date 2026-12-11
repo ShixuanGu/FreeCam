@@ -386,6 +386,82 @@ export function initStudioUI(studio) {
     syncStaticControls();
   });
 
+  // Scheimpflug Tilt-Shift Lens Controls (Miniature Diorama + Horizontal Shift X)
+  const tiltBtns = [...document.querySelectorAll('.tilt-btn')];
+  const tiltParamsEl = $('tilt-params');
+  const slTiltDeg = $('sl-tilt-deg');
+  const slTiltPos = $('sl-tilt-pos');
+  const slTiltAng = $('sl-tilt-ang');
+  const slShiftX = $('sl-shift-x');
+
+  tiltBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.tilt;
+      if (mode === 'off') {
+        studio.state.tiltOn = false;
+        showToast('Tilt-Shift Off');
+      } else if (mode === 'mini') {
+        studio.state.tiltOn = true;
+        studio.state.tiltDeg = 8.5;
+        studio.state.tiltPos = 0.0;
+        studio.state.tiltAngleDeg = 0;
+        if (!studio.state.dofOn || studio.state.aperture > 2.8) {
+          studio.state.dofOn = true;
+          studio.state.aperture = 2.0;
+        }
+        showToast('Tilt-Shift: Miniature Diorama (Horizontal Focus Band)');
+      } else if (mode === 'diag') {
+        studio.state.tiltOn = true;
+        studio.state.tiltDeg = 9.0;
+        studio.state.tiltPos = 0.0;
+        studio.state.tiltAngleDeg = -28;
+        if (!studio.state.dofOn || studio.state.aperture > 2.8) {
+          studio.state.dofOn = true;
+          studio.state.aperture = 2.0;
+        }
+        showToast('Tilt-Shift: Diagonal Scheimpflug Focus Wedge');
+      } else if (mode === 'vert') {
+        studio.state.tiltOn = true;
+        studio.state.tiltDeg = 9.5;
+        studio.state.tiltPos = 0.0;
+        studio.state.tiltAngleDeg = 90;
+        if (!studio.state.dofOn || studio.state.aperture > 2.8) {
+          studio.state.dofOn = true;
+          studio.state.aperture = 2.0;
+        }
+        showToast('Tilt-Shift: Vertical Focus Slice');
+      }
+      studio.applyPipelineOptions();
+      syncStaticControls();
+    });
+  });
+
+  slTiltDeg.addEventListener('input', () => {
+    studio.state.tiltDeg = Number(slTiltDeg.value);
+    studio.state.tiltOn = Math.abs(studio.state.tiltDeg) > 0.05;
+    studio.applyPipelineOptions();
+    syncStaticControls();
+  });
+
+  slTiltPos.addEventListener('input', () => {
+    studio.state.tiltPos = Number(slTiltPos.value);
+    if (!studio.state.tiltOn) studio.state.tiltOn = true;
+    studio.applyPipelineOptions();
+    syncStaticControls();
+  });
+
+  slTiltAng.addEventListener('input', () => {
+    studio.state.tiltAngleDeg = Number(slTiltAng.value);
+    if (!studio.state.tiltOn) studio.state.tiltOn = true;
+    studio.applyPipelineOptions();
+    syncStaticControls();
+  });
+
+  slShiftX.addEventListener('input', () => {
+    studio.state.shiftX = Number(slShiftX.value);
+    syncStaticControls();
+  });
+
   // Scene & shader checkboxes/sliders
   $('chk-crowd').addEventListener('change', (e) => { studio.state.showCrowd = e.target.checked; });
   $('chk-hatch').addEventListener('change', (e) => {
@@ -466,6 +542,11 @@ export function initStudioUI(studio) {
       fisheyeMode: studio.state.fisheyeMode,
       fisheyeStrength: +studio.state.fisheyeStrength.toFixed(2),
       fisheyeFov: Math.round(studio.state.fisheyeFov),
+      tiltOn: studio.state.tiltOn,
+      tiltDeg: +studio.state.tiltDeg.toFixed(1),
+      tiltPos: +studio.state.tiltPos.toFixed(2),
+      tiltAngleDeg: Math.round(studio.state.tiltAngleDeg),
+      shiftX: +studio.state.shiftX.toFixed(2),
     });
     try {
       await navigator.clipboard.writeText(json);
@@ -710,6 +791,30 @@ export function initStudioUI(studio) {
     if (document.activeElement !== slFishK) slFishK.value = studio.state.fisheyeStrength;
     $('val-fish-fov').textContent = `${Math.round(studio.state.fisheyeFov)}°`;
     if (document.activeElement !== slFishFov) slFishFov.value = studio.state.fisheyeFov;
+
+    // Sync Scheimpflug Tilt-Shift UI
+    const tOn = studio.state.tiltOn && Math.abs(studio.state.tiltDeg) > 0.05;
+    $('val-tilt-mode').textContent = tOn
+      ? `${studio.state.tiltDeg > 0 ? '+' : ''}${studio.state.tiltDeg.toFixed(1)}° @ ${Math.round(studio.state.tiltAngleDeg)}°`
+      : 'Off';
+    tiltParamsEl.classList.toggle('dimmed', !tOn);
+    tiltBtns.forEach((b) => {
+      const m = b.dataset.tilt;
+      let isAct = false;
+      if (m === 'off') isAct = !tOn;
+      else if (tOn && m === 'mini') isAct = Math.abs(studio.state.tiltAngleDeg) < 12;
+      else if (tOn && m === 'vert') isAct = Math.abs(studio.state.tiltAngleDeg) > 75;
+      else if (tOn && m === 'diag') isAct = Math.abs(studio.state.tiltAngleDeg) >= 12 && Math.abs(studio.state.tiltAngleDeg) <= 75;
+      b.classList.toggle('active', isAct);
+    });
+    $('val-tilt-deg').textContent = `${studio.state.tiltDeg > 0 ? '+' : ''}${studio.state.tiltDeg.toFixed(1)}°`;
+    if (document.activeElement !== slTiltDeg) slTiltDeg.value = studio.state.tiltDeg;
+    $('val-tilt-pos').textContent = `${studio.state.tiltPos > 0 ? '+' : ''}${Math.round(studio.state.tiltPos * 100)}%`;
+    if (document.activeElement !== slTiltPos) slTiltPos.value = studio.state.tiltPos;
+    $('val-tilt-ang').textContent = `${Math.round(studio.state.tiltAngleDeg)}°`;
+    if (document.activeElement !== slTiltAng) slTiltAng.value = studio.state.tiltAngleDeg;
+    $('val-shift-x').textContent = studio.state.shiftX.toFixed(2);
+    if (document.activeElement !== slShiftX) slShiftX.value = studio.state.shiftX;
   }
 
   // Cache HUD bar elements (Optics + Position)
@@ -718,6 +823,7 @@ export function initStudioUI(studio) {
   const barAperture = $('bar-aperture');
   const barFocus    = $('bar-focus');
   const barLens     = $('bar-lens');
+  const barTilt     = $('bar-tilt');
   const barShift    = $('bar-shift');
   const barW        = $('bar-w');
   const barCamX     = $('bar-camx');
@@ -744,15 +850,20 @@ export function initStudioUI(studio) {
     const lensShort = optics.fisheyeMode === 2
       ? `Circ ${Math.round(optics.fisheyeStrength * 100)}%`
       : (optics.fisheyeMode === 1 ? `Fish ${Math.round(optics.fisheyeStrength * 100)}%` : 'Rect');
+    const tiltActive = optics.tiltOn && Math.abs(optics.tiltDeg) > 0.05;
+    const tiltShort = tiltActive ? `${optics.tiltDeg > 0 ? '+' : ''}${optics.tiltDeg.toFixed(1)}°` : 'Off';
 
     // Update left HUD: Group 1 (Camera Optics / Intrinsics)
-    $('hud-focal-pill').textContent = isBev ? 'BEV MAP' : `${Math.round(metrics.focalMm)}mm · ${apStr}`;
+    $('hud-focal-pill').textContent = isBev
+      ? (tiltActive ? `BEV · TS ${tiltShort}` : 'BEV MAP')
+      : `${Math.round(metrics.focalMm)}mm · ${apStr}${tiltActive ? ` · TS` : ''}`;
     $('hud-focal').textContent = focalStr;
     $('hud-fov').textContent = `${dispFov.toFixed(dispFov < 10 ? 2 : 1)}°`;
     $('hud-aperture').textContent = apStr;
     $('hud-focus').textContent = fmtDist(focusD);
     $('hud-lens').textContent = lensShort;
-    $('hud-shift').textContent = p9.toFixed(2);
+    $('hud-tilt').textContent = tiltShort;
+    $('hud-shift').textContent = Math.abs(optics.shiftX) > 0.01 ? `${optics.shiftX.toFixed(1)}/${p9.toFixed(1)}` : p9.toFixed(2);
     $('hud-w').textContent = dispW >= 100 ? `${dispW.toFixed(0)} m` : `${dispW.toFixed(1)} m`;
 
     setBar(barFocal, Math.log(Math.max(8, metrics.focalMm) / 8) / Math.log(2500 / 8));
@@ -761,6 +872,7 @@ export function initStudioUI(studio) {
     setBar(barAperture, optics.dofOn ? (1 - Math.log(optics.aperture / 1.2) / Math.log(22 / 1.2)) : 0.04);
     setBar(barFocus, Math.log(Math.max(1, focusD) / 1) / Math.log(1200));
     setBar(barLens, optics.fisheyeMode > 0 ? Math.max(0.15, optics.fisheyeStrength) : 0.0);
+    setBipolarBar(barTilt, tiltActive ? optics.tiltDeg : 0, -15, 15);
     setBipolarBar(barShift, p9, -2.5, 2.5);
     setBar(barW, Math.log(Math.max(W_MIN, dispW) / W_MIN) / LOG_W_RATIO);
 
