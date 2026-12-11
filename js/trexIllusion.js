@@ -8,18 +8,15 @@ import * as THREE from '../vendor/three.module.min.js';
  *
  * - North Giant T-Rex (STATIC CONCAVE): 100% motionless hollow folded-inward head.
  * - South Giant T-Rex (MOVING CONVEX): depth-inverted protruding 3D head pivoting
- *   rigidly in SO(3) around its exact neck joint via:
- *       R_head = (I - 2 * v * v^T) * M_reflect
- *   where M_reflect = I - 2 * v0 * v0^T and v is the unit viewing vector from the
- *   neck pivot toward the active camera.
+ *   rigidly in SO(3) around its exact neck joint via exact dual-ray twin matching:
+ *       R_head = C_conv * diag(1, 1, -1) * C_conc^T * M_reflect
+ *   where C_conc and C_conv are the right-handed viewing bases for the Concave and
+ *   Convex T-Rexes and M_reflect = I - 2 * v0 * v0^T.
  *
- * For every screen axis e perpendicular to v:
- *   e . (R_head * x_convex) = e . (I - 2 v v^T) x_concave = e . x_concave
- *   v . (R_head * x_convex) = -(v . x_concave)
- * Hence from the front viewing sweet spot BOTH giant T-Rexes project identically
- * and appear to synchronously turn their heads to follow the camera, while side,
- * high, BEV, or 3D Camera Visualizer views expose the hollow static paper vs.
- * physically rotating convex 3D head!
+ * This reduces identically to (I - 2 v v^T) M_reflect in telephoto, AND compensates
+ * for lateral wide-angle parallax between the two T-Rexes in close perspective shots
+ * (e.g. Worm's Eye 88°, Corner 3D, High Diag) so BOTH giant T-Rexes match cleanly
+ * without over-twisting the convex neck!
  */
 
 const TREX_COLOR_VERT = `
@@ -271,6 +268,7 @@ export function createGiantTRexPair(parentGroup, opts = {}) {
   let loaded = false;
   let meta = null;
   let colorMat = null;
+  let concaveHeadObj = null;
   let convexHeadGroup = null;
   let yaw0Rad = 0;
   let pitch0Rad = 0;
@@ -280,9 +278,15 @@ export function createGiantTRexPair(parentGroup, opts = {}) {
 
   const invRootQuat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -worldYawRad);
   const _camPos = new THREE.Vector3();
-  const _pivotWorld = new THREE.Vector3();
-  const _vLocal = new THREE.Vector3();
-  const _vEff = new THREE.Vector3();
+  const _concPivotW = new THREE.Vector3();
+  const _convPivotW = new THREE.Vector3();
+  const _vConc = new THREE.Vector3();
+  const _vConv = new THREE.Vector3();
+  const _up = new THREE.Vector3(0, 1, 0);
+  const _r1 = new THREE.Vector3();
+  const _u1 = new THREE.Vector3();
+  const _r2 = new THREE.Vector3();
+  const _u2 = new THREE.Vector3();
   const _rotMat = new THREE.Matrix4();
 
   const ready = loadTRexAssets().then(({ meta: m, geos, tex }) => {
@@ -352,9 +356,9 @@ export function createGiantTRexPair(parentGroup, opts = {}) {
     concaveRoot.add(concInner);
 
     concInner.add(makePaperMesh(geos.body, 'TRex_Concave_Body'));
-    const concHead = makePaperMesh(geos.headConcave, 'TRex_Concave_Head');
-    concHead.position.set(px, py, pz);
-    concInner.add(concHead);
+    concaveHeadObj = makePaperMesh(geos.headConcave, 'TRex_Concave_Head');
+    concaveHeadObj.position.set(px, py, pz);
+    concInner.add(concaveHeadObj);
 
     // 2. MOVING CONVEX T-REX (South Lawn beside Statue)
     const convInner = new THREE.Group();
@@ -380,70 +384,96 @@ export function createGiantTRexPair(parentGroup, opts = {}) {
     return true;
   });
 
-  // Exact SO(3) camera-tracking update for the Convex T-Rex head!
-  const YAW_EXACT_LIM = THREE.MathUtils.degToRad(28.0);
-  const YAW_MAX_LIM = THREE.MathUtils.degToRad(38.0);
-  const PITCH_NEG_EXACT = THREE.MathUtils.degToRad(-14.0);
-  const PITCH_NEG_MAX = THREE.MathUtils.degToRad(-20.0);
-  const PITCH_POS_EXACT = THREE.MathUtils.degToRad(20.0);
-  const PITCH_POS_MAX = THREE.MathUtils.degToRad(26.0);
+  // Exact dual-basis SO(3) camera-tracking update for the Convex T-Rex head!
+  // Keeps exact identity across the entire front viewing sweet spot while preventing
+  // unnatural over-rotation (>60 deg) during steep side/BEV reveal angles.
+  const YAW_CONC_EXACT = THREE.MathUtils.degToRad(24.0);
+  const YAW_CONC_MAX   = THREE.MathUtils.degToRad(29.0);
+  const YAW_CONV_EXACT = THREE.MathUtils.degToRad(28.0);
+  const YAW_CONV_MAX   = THREE.MathUtils.degToRad(34.0);
+  const PITCH_NEG_EXACT = THREE.MathUtils.degToRad(-12.0);
+  const PITCH_NEG_MAX   = THREE.MathUtils.degToRad(-15.5);
+  const PITCH_POS_EXACT = THREE.MathUtils.degToRad(15.0);
+  const PITCH_POS_MAX   = THREE.MathUtils.degToRad(19.0);
 
-  function updateForCamera(camera, isNight = false) {
-    lastCam = camera;
-    lastNight = isNight;
-    if (!loaded || !camera || !convexHeadGroup) return;
-
-    colorMat.uniforms.uBrightness.value = isNight ? 0.54 : 0.84;
-    colorMat.uniforms.uIsNight.value = isNight ? 1.0 : 0.0;
-    shadowMat.opacity = isNight ? 0.44 : 0.28;
-
-    // World position of main camera & convex T-Rex neck pivot
-    _camPos.setFromMatrixPosition(camera.matrixWorld);
-    convexHeadGroup.parent.updateMatrixWorld(true);
-    _pivotWorld.setFromMatrixPosition(convexHeadGroup.matrixWorld);
-
-    // Viewing ray FROM neck pivot TOWARD main camera, expressed in T-Rex local frame
-    _vLocal.subVectors(_camPos, _pivotWorld);
-    if (_vLocal.lengthSq() < 1e-8) return;
-    _vLocal.normalize().applyQuaternion(invRootQuat);
-
-    // Spherical offset from neutral sweet-spot direction v0
-    const curYaw = Math.atan2(_vLocal.x, _vLocal.z);
-    const curPitch = Math.asin(Math.max(-0.9999, Math.min(0.9999, _vLocal.y)));
+  function computeClampedLocalRay(camPosW, pivotW, outVec, yawExact, yawMax) {
+    outVec.subVectors(camPosW, pivotW);
+    if (outVec.lengthSq() < 1e-8) {
+      outVec.set(meta.v0[0], meta.v0[1], meta.v0[2]).normalize();
+      return;
+    }
+    outVec.normalize().applyQuaternion(invRootQuat);
+    const curYaw = Math.atan2(outVec.x, outVec.z);
+    const curPitch = Math.asin(Math.max(-0.9999, Math.min(0.9999, outVec.y)));
     const dYaw = wrapPi(curYaw - yaw0Rad);
     const dPitch = curPitch - pitch0Rad;
 
-    // 100% exact inside front sweet spot (|dYaw| <= 28 deg, dPitch in [-14, +20] deg);
-    // smooth C^1 saturation when orbiting to side/back/BEV for the 3D reveal!
-    const dYawEff = softClampSym(dYaw, YAW_EXACT_LIM, YAW_MAX_LIM);
+    const dYawEff = softClampSym(dYaw, yawExact, yawMax);
     const dPitchEff = softClampAsym(dPitch, PITCH_NEG_EXACT, PITCH_NEG_MAX, PITCH_POS_EXACT, PITCH_POS_MAX);
 
     const effYaw = yaw0Rad + dYawEff;
     const effPitch = pitch0Rad + dPitchEff;
     const cp = Math.cos(effPitch);
-    _vEff.set(cp * Math.sin(effYaw), Math.sin(effPitch), cp * Math.cos(effYaw)).normalize();
+    outVec.set(cp * Math.sin(effYaw), Math.sin(effPitch), cp * Math.cos(effYaw)).normalize();
+  }
 
-    // Compute exact rigid rotation R_head = (I - 2 * vEff * vEff^T) * M_reflect in SO(3)
-    const vx = _vEff.x, vy = _vEff.y, vz = _vEff.z;
-    const h00 = 1 - 2 * vx * vx, h01 = -2 * vx * vy,     h02 = -2 * vx * vz;
-    const h10 = h01,             h11 = 1 - 2 * vy * vy,  h12 = -2 * vy * vz;
-    const h20 = h02,             h21 = h12,              h22 = 1 - 2 * vz * vz;
+  function updateForCamera(camera, isNight = false) {
+    lastCam = camera;
+    lastNight = isNight;
+    if (!loaded || !camera || !convexHeadGroup || !concaveHeadObj) return;
 
+    colorMat.uniforms.uBrightness.value = isNight ? 0.54 : 0.84;
+    colorMat.uniforms.uIsNight.value = isNight ? 1.0 : 0.0;
+    shadowMat.opacity = isNight ? 0.44 : 0.28;
+
+    // Ensure exact up-to-date world transforms for BOTH T-Rex roots from frame 0
+    concaveRoot.updateMatrixWorld(true);
+    convexRoot.updateMatrixWorld(true);
+
+    _camPos.setFromMatrixPosition(camera.matrixWorld);
+    _concPivotW.setFromMatrixPosition(concaveHeadObj.matrixWorld);
+    _convPivotW.setFromMatrixPosition(convexHeadGroup.matrixWorld);
+
+    // Clamped local viewing rays FROM each T-Rex neck pivot TOWARD the main camera
+    computeClampedLocalRay(_camPos, _concPivotW, _vConc, YAW_CONC_EXACT, YAW_CONC_MAX);
+    computeClampedLocalRay(_camPos, _convPivotW, _vConv, YAW_CONV_EXACT, YAW_CONV_MAX);
+
+    // Build right-handed orthonormal viewing bases C_conc = [r1, u1, v1], C_conv = [r2, u2, v2]
+    _r1.crossVectors(_up, _vConc).normalize();
+    _u1.crossVectors(_vConc, _r1).normalize();
+    _r2.crossVectors(_up, _vConv).normalize();
+    _u2.crossVectors(_vConv, _r2).normalize();
+
+    // Compute Q = C_conv * diag(1, 1, -1) * C_conc^T
+    // Q_ij = r2_i*r1_j + u2_i*u1_j - v2_i*v1_j
+    const q00 = _r2.x * _r1.x + _u2.x * _u1.x - _vConv.x * _vConc.x;
+    const q01 = _r2.x * _r1.y + _u2.x * _u1.y - _vConv.x * _vConc.y;
+    const q02 = _r2.x * _r1.z + _u2.x * _u1.z - _vConv.x * _vConc.z;
+
+    const q10 = _r2.y * _r1.x + _u2.y * _u1.x - _vConv.y * _vConc.x;
+    const q11 = _r2.y * _r1.y + _u2.y * _u1.y - _vConv.y * _vConc.y;
+    const q12 = _r2.y * _r1.z + _u2.y * _u1.z - _vConv.y * _vConc.z;
+
+    const q20 = _r2.z * _r1.x + _u2.z * _u1.x - _vConv.z * _vConc.x;
+    const q21 = _r2.z * _r1.y + _u2.z * _u1.y - _vConv.z * _vConc.y;
+    const q22 = _r2.z * _r1.z + _u2.z * _u1.z - _vConv.z * _vConc.z;
+
+    // Exact rigid SO(3) rotation: R_head = Q * M_reflect (det = +1)
     const m00 = M[0][0], m01 = M[0][1], m02 = M[0][2];
     const m10 = M[1][0], m11 = M[1][1], m12 = M[1][2];
     const m20 = M[2][0], m21 = M[2][1], m22 = M[2][2];
 
-    const r00 = h00 * m00 + h01 * m10 + h02 * m20;
-    const r01 = h00 * m01 + h01 * m11 + h02 * m21;
-    const r02 = h00 * m02 + h01 * m12 + h02 * m22;
+    const r00 = q00 * m00 + q01 * m10 + q02 * m20;
+    const r01 = q00 * m01 + q01 * m11 + q02 * m21;
+    const r02 = q00 * m02 + q01 * m12 + q02 * m22;
 
-    const r10 = h10 * m00 + h11 * m10 + h12 * m20;
-    const r11 = h10 * m01 + h11 * m11 + h12 * m21;
-    const r12 = h10 * m02 + h11 * m12 + h12 * m22;
+    const r10 = q10 * m00 + q11 * m10 + q12 * m20;
+    const r11 = q10 * m01 + q11 * m11 + q12 * m21;
+    const r12 = q10 * m02 + q11 * m12 + q12 * m22;
 
-    const r20 = h20 * m00 + h21 * m10 + h22 * m20;
-    const r21 = h20 * m01 + h21 * m11 + h22 * m21;
-    const r22 = h20 * m02 + h21 * m12 + h22 * m22;
+    const r20 = q20 * m00 + q21 * m10 + q22 * m20;
+    const r21 = q20 * m01 + q21 * m11 + q22 * m21;
+    const r22 = q20 * m02 + q21 * m12 + q22 * m22;
 
     _rotMat.set(
       r00, r01, r02, 0,
