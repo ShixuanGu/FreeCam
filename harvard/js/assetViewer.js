@@ -437,10 +437,10 @@ class IndependentAssetStudio {
     this.activeJoints = joints || [];
     this.activeSize.copy(size);
 
-    // Scale studio plinth, shadow frustum & interior fill lights cleanly to this asset!
+    // Scale studio plinth, shadow frustum & multi-story interior fill lights cleanly to this asset!
     const hSpan = Math.max(size.x, size.z, 3.0);
     const span = Math.max(size.x, size.y, size.z, 3.0);
-    const pScale = Math.max(0.14, Math.min(2.6, (hSpan * 0.78) / 36));
+    const pScale = Math.max(0.14, Math.min(4.8, (hSpan * 0.78) / 36));
     this.plinth.scale.set(pScale, 1, pScale);
     this.grid.scale.set(pScale, 1, pScale);
 
@@ -449,16 +449,24 @@ class IndependentAssetStudio {
     this.sunLight.shadow.camera.right = sc;
     this.sunLight.shadow.camera.top = sc;
     this.sunLight.shadow.camera.bottom = -sc;
+    if (span > 70) {
+      this.sunLight.shadow.camera.near = 1.0;
+      this.sunLight.shadow.camera.far = Math.max(140, span * 3.5);
+    }
     this.sunLight.shadow.camera.updateProjectionMatrix();
 
-    // Distribute 3 warm interior point lights along the asset's longer horizontal axis at ground-floor height!
+    // Distribute 3 warm interior point lights along the asset's longer horizontal axis (and mid-atrium elevation on tall buildings)!
     const longX = size.x >= size.z;
+    const isTall = size.y > 14.0;
     for (let i = 0; i < this.interiorLights.length; i++) {
       const f = (i - 1) * 0.28;
       const pl = this.interiorLights[i];
-      pl.position.set(longX ? f * size.x : 0, Math.min(2.6, size.y * 0.42), longX ? 0 : f * size.z);
-      pl.distance = Math.max(12, hSpan * 0.85);
-      pl.intensity = this.interiorLightOn && !item.isSculpted ? 16.0 : 0.0;
+      const ly = isTall
+        ? (i === 1 ? Math.min(size.y * 0.48, 12.0) : Math.min(4.0, size.y * 0.25))
+        : Math.min(2.6, size.y * 0.42);
+      pl.position.set(longX ? f * size.x : 0, ly, longX ? 0 : f * size.z);
+      pl.distance = isTall ? Math.max(20, hSpan * 0.95) : Math.max(12, hSpan * 0.85);
+      pl.intensity = this.interiorLightOn && !item.isSculpted ? (isTall ? 28.0 : 16.0) : 0.0;
     }
 
     // Configure Z-slice slider range to asset height!

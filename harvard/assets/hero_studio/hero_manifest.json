@@ -1,9 +1,339 @@
 {
   "hero_assets": [
     {
+      "id": "hero_harvard_sec",
+      "name": "Harvard Science and Engineering Complex (SEC \u00b7 150 Western Ave, Allston \u00b7 6-Story Flagship Hero)",
+      "rank": 0,
+      "replaces": [],
+      "url": "assets/hero_studio/harvard_sec.glb",
+      "filename": "harvard_sec.glb",
+      "kb": 64101.4,
+      "subtitle": "Blender 5.3 GSD CAD Flagship \u00b7 10 Matched-Pair Gemini 3.1 Pro Rounds ($1,000 USD) \u00b7 Hydroformed Type 316L Stainless-Steel Screen, L1\u2013L6 Walk-In Labs, Winokur Auditorium, REEF Makerspace & Multi-Story Atria",
+      "default_slice_y": null,
+      "highlights": [
+        "WORLD-FIRST HYDROFORMED TYPE 316L STAINLESS-STEEL BRISES-SOLEIL: 3D sculpted inverted-U & oblique C-fin shading screen w/ laser-perforated edge panels, stainless tension-rod exoskeleton, standoff clevis brackets & dark spandrel fascia concealing slabs across 3 four-story cantilevered volumes.",
+        "SOARING 6-STORY MAIN & EAST ATRIA: Sunflower-yellow structural columns, crisscrossed oak-tread steel bridges, twin circular rooftop oculi, Winokur tiered auditorium w/ origami acoustic ceiling, Commons Cafe & REEF octopus mural makerspace.",
+        "L2\u2013L6 SPECIALIZED ACADEMIC INTERIORS: Susan Wojcicki Library w/ draped yellow/orange study booths & book stacks, L3 vegetated sedum green-roof terraces w/ Adirondack lounge, NovaGuard fume-hood wet labs w/ overhead MEP ducts & perimeter faculty offices looking through the steel screen."
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_04.jpg",
+          "label": "SEC SE Stepped Terraces & Hydroformed Stainless Screen"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_06.jpg",
+          "label": "Hydroformed Type 316L Stainless-Steel C-Fin & U-Arch Facade"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_08.jpg",
+          "label": "East Atrium Mission Wall & Multi-Story Glazed Bridge"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_09.jpg",
+          "label": "6-Story Main Atrium Yellow Columns & Crisscross Bridges"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_15.jpg",
+          "label": "L2 Atrium Overlook Study Booths & Dining Pavilion"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_16.jpg",
+          "label": "L4/L5 Wet Research Labs, Optima Benches & Overhead MEP"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_18.jpg",
+          "label": "Fume Hood Chemistry Bays & Corridor Safety Glazing"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_20.jpg",
+          "label": "Perimeter Faculty Office Behind Hydroformed Facade Screen"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_23.jpg",
+          "label": "South Courtyard Amphitheater Lawn & Loading Dock Plaza"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_05.jpg",
+          "label": "Level 3 Planted Sedum Green-Roof Terrace & Lounge"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_south_hero",
+          "label": "South Courtyard Hero (155m)",
+          "pos": [
+            -7.463,
+            16.279,
+            66.25
+          ],
+          "target": [
+            4.537,
+            14.779,
+            -9.75
+          ],
+          "slice": null
+        },
+        {
+          "id": "plates_macro_u",
+          "label": "Hydroformed Inverted-U Macro",
+          "pos": [
+            42.537,
+            18.279,
+            10.75
+          ],
+          "target": [
+            42.537,
+            19.279,
+            4.25
+          ],
+          "slice": null
+        },
+        {
+          "id": "plates_macro_cfin",
+          "label": "Oblique C-Fin Facade Macro",
+          "pos": [
+            60.037,
+            19.579,
+            16.25
+          ],
+          "target": [
+            54.037,
+            19.779,
+            5.25
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_se_terraces",
+          "label": "SE Stepped Wings & Lawn",
+          "pos": [
+            60.537,
+            16.779,
+            48.25
+          ],
+          "target": [
+            16.537,
+            13.779,
+            -3.75
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_north_western",
+          "label": "Western Ave North Entrance",
+          "pos": [
+            0.537,
+            10.279,
+            -69.75
+          ],
+          "target": [
+            0.537,
+            10.779,
+            -34.25
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial_rooftop",
+          "label": "Full Site & Rooftop Aerial",
+          "pos": [
+            -1.463,
+            97.779,
+            60.25
+          ],
+          "target": [
+            0.537,
+            9.779,
+            -11.75
+          ],
+          "slice": null
+        },
+        {
+          "id": "cut_l1",
+          "label": "Level 1 Plan Cutaway",
+          "pos": [
+            0.537,
+            57.779,
+            40.25
+          ],
+          "target": [
+            0.537,
+            3.279,
+            -11.75
+          ],
+          "slice": 5.18
+        },
+        {
+          "id": "cut_l2",
+          "label": "Level 2 Plan Cutaway",
+          "pos": [
+            6.537,
+            61.779,
+            40.25
+          ],
+          "target": [
+            6.537,
+            7.279,
+            -11.75
+          ],
+          "slice": 9.38
+        },
+        {
+          "id": "cut_l3",
+          "label": "Level 3 Terraces Cutaway",
+          "pos": [
+            0.537,
+            65.779,
+            40.25
+          ],
+          "target": [
+            0.537,
+            11.579,
+            -9.75
+          ],
+          "slice": 13.38
+        },
+        {
+          "id": "cut_l4",
+          "label": "Level 4 Wet Labs Cutaway",
+          "pos": [
+            0.537,
+            69.779,
+            40.25
+          ],
+          "target": [
+            0.537,
+            15.779,
+            -11.75
+          ],
+          "slice": 17.58
+        },
+        {
+          "id": "cut_l5",
+          "label": "Level 5 Offices Cutaway",
+          "pos": [
+            4.537,
+            73.779,
+            40.25
+          ],
+          "target": [
+            4.537,
+            19.979,
+            -11.75
+          ],
+          "slice": 21.78
+        },
+        {
+          "id": "cut_l6",
+          "label": "Level 6 Penthouse Cutaway",
+          "pos": [
+            4.537,
+            77.779,
+            40.25
+          ],
+          "target": [
+            4.537,
+            24.179,
+            -11.75
+          ],
+          "slice": 26.18
+        },
+        {
+          "id": "walk_main_atrium",
+          "label": "Walk-In Main 6-Story Atrium",
+          "pos": [
+            17.037,
+            3.579,
+            -1.25
+          ],
+          "target": [
+            24.537,
+            14.779,
+            -16.25
+          ],
+          "slice": null
+        },
+        {
+          "id": "walk_east_cafe",
+          "label": "Walk-In East Atrium & Cafe",
+          "pos": [
+            43.337,
+            3.629,
+            -3.95
+          ],
+          "target": [
+            37.537,
+            3.979,
+            -15.95
+          ],
+          "slice": null
+        },
+        {
+          "id": "walk_reef_maker",
+          "label": "Walk-In REEF Makerspace",
+          "pos": [
+            -36.063,
+            3.729,
+            -18.35
+          ],
+          "target": [
+            -46.663,
+            3.479,
+            -21.75
+          ],
+          "slice": null
+        },
+        {
+          "id": "walk_winokur_hall",
+          "label": "Walk-In Winokur Auditorium",
+          "pos": [
+            -28.963,
+            3.979,
+            -15.25
+          ],
+          "target": [
+            -15.463,
+            3.379,
+            -4.75
+          ],
+          "slice": null
+        },
+        {
+          "id": "walk_l2_library",
+          "label": "Walk-In L2 Library Booths",
+          "pos": [
+            40.537,
+            7.879,
+            -4.25
+          ],
+          "target": [
+            48.737,
+            7.679,
+            -12.25
+          ],
+          "slice": null
+        },
+        {
+          "id": "walk_l5_office_plates",
+          "label": "Walk-In L5 Office & Screen",
+          "pos": [
+            40.537,
+            19.779,
+            -1.55
+          ],
+          "target": [
+            42.737,
+            20.179,
+            6.05
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
       "id": "hero_harvard_mbta_plaza",
       "name": "Harvard Sq MBTA Red Line Entrance, Visitor Dome & 1380 Mass Ave (Standalone GSD Hero)",
-      "rank": 0,
+      "rank": 1,
       "replaces": [],
       "url": "assets/hero_studio/harvard_mbta_plaza.glb",
       "filename": "harvard_mbta_plaza.glb",
@@ -133,7 +463,7 @@
     {
       "id": "hero_harvard_lampoon",
       "name": "The Harvard Lampoon Castle \u00b7 44 Bow St / Mt Auburn St (Standalone GSD Hero)",
-      "rank": 1,
+      "rank": 2,
       "replaces": [],
       "url": "assets/hero_studio/harvard_lampoon.glb",
       "filename": "harvard_lampoon.glb",
@@ -243,7 +573,7 @@
     {
       "id": "hero_jfk_massave_block",
       "name": "Mass Ave & JFK Street Corridor Block \u00b7 CVS + Russell House + Capital One + Harvard Triangle Corner",
-      "rank": 2,
+      "rank": 3,
       "replaces": [],
       "url": "assets/hero_studio/jfk_massave_block.glb",
       "filename": "jfk_massave_block.glb",
@@ -378,7 +708,7 @@
     {
       "id": "hero_russell_house_tavern",
       "name": "Russell House Tavern \u00b7 14 John F. Kennedy St (Standalone GSD Hero)",
-      "rank": 3,
+      "rank": 4,
       "replaces": [],
       "url": "assets/hero_studio/russell_house_tavern.glb",
       "filename": "russell_house_tavern.glb",
@@ -509,7 +839,7 @@
     {
       "id": "hero_capital_one_cafe",
       "name": "Capital One Caf\u00e9 & 18\u201326 JFK St Romanesque Block (Standalone GSD Hero)",
-      "rank": 4,
+      "rank": 5,
       "replaces": [],
       "url": "assets/hero_studio/capital_one_cafe.glb",
       "filename": "capital_one_cafe.glb",
@@ -670,7 +1000,7 @@
     {
       "id": "hero_harvard_triangle_corner",
       "name": "Harvard Square Flatiron & Triangle Corner \u00b7 1\u201325 JFK / 1\u201319 Brattle St (Standalone GSD Hero)",
-      "rank": 5,
+      "rank": 6,
       "replaces": [],
       "url": "assets/hero_studio/harvard_triangle_corner.glb",
       "filename": "harvard_triangle_corner.glb",
@@ -849,7 +1179,7 @@
     {
       "id": "hero_abbot_coop_block",
       "name": "Enlarged Harvard Sq Corner Block \u00b7 Abbot/Joe's + Coop + BofA + Charles Schwab",
-      "rank": 6,
+      "rank": 7,
       "replaces": [],
       "url": "assets/hero_studio/abbot_coop_block.glb",
       "filename": "abbot_coop_block.glb",
@@ -961,7 +1291,7 @@
     {
       "id": "hero_brattle_block",
       "name": "32\u201342 Brattle St Block \u00b7 Eastern Bank/GNC + Sunken Brattle Theatre + 40 Brattle Hall",
-      "rank": 7,
+      "rank": 8,
       "replaces": [],
       "url": "assets/hero_studio/brattle_block.glb",
       "filename": "brattle_block.glb",
@@ -1073,7 +1403,7 @@
     {
       "id": "hero_smith_campus_center",
       "name": "Smith Campus Center \u00b7 1350 Mass Ave (Full 10-Story Sert Tower & Camera-Triangulated Interior)",
-      "rank": 8,
+      "rank": 9,
       "replaces": [
         "bldg_0264"
       ],
@@ -1254,7 +1584,7 @@
     {
       "id": "hero_arrow_st_block",
       "name": "Enlarged Arrow St & Mass Ave Block \u00b7 Faro Caf\u00e9 + BerryLine + Pocket Park + 1154\u20131158 Mass Ave",
-      "rank": 9,
+      "rank": 10,
       "replaces": [],
       "url": "assets/hero_studio/arrow_st_block.glb",
       "filename": "arrow_st_block.glb",
@@ -1362,7 +1692,7 @@
     {
       "id": "hero_joes_pizza",
       "name": "Joe's Pizza \u00b7 3 Brattle St (Hero ArchViz)",
-      "rank": 10,
+      "rank": 11,
       "replaces": [],
       "url": "assets/hero_studio/joes_pizza.glb",
       "filename": "joes_pizza.glb",
@@ -1494,7 +1824,7 @@
     {
       "id": "hero_faro_cafe",
       "name": "Faro Caf\u00e9 \u00b7 5 Arrow St (Hero ArchViz \u00b7 R12 Partition, 4-Story Exterior & Pay-It-Forward Board)",
-      "rank": 11,
+      "rank": 12,
       "replaces": [],
       "url": "assets/hero_studio/faro_cafe.glb",
       "filename": "faro_cafe.glb",
@@ -1622,7 +1952,7 @@
     {
       "id": "hero_alden_harlow",
       "name": "Alden & Harlow \u00b7 40 Brattle St (Subterranean Walk-In Restaurant Hero)",
-      "rank": 12,
+      "rank": 13,
       "replaces": [],
       "url": "assets/hero_studio/alden_harlow.glb",
       "filename": "alden_harlow.glb",
@@ -1720,7 +2050,7 @@
     {
       "id": "hero_palmer_bofa",
       "name": "Bank of America Financial Center \u00b7 1408\u20131414 Mass Ave (Modernist GSD Rebuild)",
-      "rank": 13,
+      "rank": 14,
       "replaces": [
         "bldg_0805"
       ],
@@ -1814,7 +2144,7 @@
     {
       "id": "hero_charles_schwab_1426",
       "name": "Charles Schwab / College House \u00b7 1416\u20131430 Mass Ave (Standalone GSD Hero)",
-      "rank": 14,
+      "rank": 15,
       "replaces": [],
       "url": "assets/hero_studio/charles_schwab_1426.glb",
       "filename": "charles_schwab_1426.glb",
@@ -1933,7 +2263,7 @@
     {
       "id": "hero_one_brattle_optical",
       "name": "32 Brattle Street \u00b7 GNC + Eastern Bank \u00b7 One Brattle Square (Standalone GSD Hero)",
-      "rank": 15,
+      "rank": 16,
       "replaces": [],
       "url": "assets/hero_studio/one_brattle_optical.glb",
       "filename": "one_brattle_optical.glb",
@@ -2002,7 +2332,7 @@
     {
       "id": "hero_zinnekens_1154",
       "name": "1154\u20131158 Mass Ave \u00b7 Zinneken's Waffles + Tibets Jinten + Coming Tea (Standalone GSD Hero)",
-      "rank": 16,
+      "rank": 17,
       "replaces": [],
       "url": "assets/hero_studio/zinnekens_1154.glb",
       "filename": "zinnekens_1154.glb",
@@ -2065,7 +2395,7 @@
     {
       "id": "hero_topdrawer",
       "name": "Topdrawer \u00b7 5 Brattle St (Hero ArchViz)",
-      "rank": 17,
+      "rank": 18,
       "replaces": [],
       "url": "assets/hero_studio/topdrawer.glb",
       "filename": "topdrawer.glb",
@@ -2197,7 +2527,7 @@
     {
       "id": "hero_cardullos",
       "name": "Cardullo's Gourmet Shoppe \u00b7 6 Brattle St (Hero ArchViz)",
-      "rank": 18,
+      "rank": 19,
       "replaces": [],
       "url": "assets/hero_studio/cardullos.glb",
       "filename": "cardullos.glb",
@@ -2329,7 +2659,7 @@
     {
       "id": "hero_tatte_bakery",
       "name": "Tatte Bakery & Cafe \u00b7 1288 Mass Ave (Hero ArchViz)",
-      "rank": 19,
+      "rank": 20,
       "replaces": [],
       "url": "assets/hero_studio/tatte_bakery.glb",
       "filename": "tatte_bakery.glb",
@@ -2462,7 +2792,7 @@
     {
       "id": "hero_harvard_coop",
       "name": "The Harvard Coop \u00b7 1400 Mass Ave (Hero ArchViz)",
-      "rank": 20,
+      "rank": 21,
       "replaces": [
         "bldg_0804",
         "bldg_0807",
@@ -2614,7 +2944,7 @@
     {
       "id": "hero_harvard_book_store",
       "name": "Harvard Book Store \u00b7 1256 Mass Ave / Hampden Hall (Hero ArchViz)",
-      "rank": 21,
+      "rank": 22,
       "replaces": [
         "bldg_0890"
       ],
@@ -2752,7 +3082,7 @@
     {
       "id": "hero_out_of_town_news",
       "name": "Out of Town News \u00b7 Harvard Square Kiosk (0 Harvard Sq \u00b7 Hero ArchViz)",
-      "rank": 22,
+      "rank": 23,
       "replaces": [
         "bldg_0720"
       ],
@@ -2863,7 +3193,7 @@
     {
       "id": "hero_berryline",
       "name": "BerryLine Frozen Yogurt \u00b7 3 Arrow St (Hero ArchViz \u00b7 R7 Photo-Exact)",
-      "rank": 23,
+      "rank": 24,
       "replaces": [],
       "url": "assets/hero_studio/berryline.glb",
       "filename": "berryline.glb",
@@ -2999,7 +3329,7 @@
     {
       "id": "hero_cvs_pharmacy",
       "name": "CVS Pharmacy, The Harvard Shop & Copper MBTA Elevator \u00b7 6 JFK St (v7 GSD Hero)",
-      "rank": 24,
+      "rank": 25,
       "replaces": [],
       "url": "assets/hero_studio/cvs_pharmacy.glb",
       "filename": "cvs_pharmacy.glb",
@@ -3145,7 +3475,7 @@
     {
       "id": "hero_brattle_theatre",
       "name": "The Brattle Theatre / Brattle Hall \u00b7 40 Brattle St (Hero ArchViz)",
-      "rank": 25,
+      "rank": 26,
       "replaces": [
         "bldg_0839"
       ],
@@ -3295,7 +3625,7 @@
     {
       "id": "hero_weeks_footbridge",
       "name": "John W. Weeks Footbridge \u00b7 Charles River (Hero ArchViz)",
-      "rank": 26,
+      "rank": 27,
       "replaces": [],
       "url": "assets/hero_studio/weeks_footbridge.glb",
       "filename": "weeks_footbridge.glb",
@@ -3400,7 +3730,7 @@
     {
       "id": "hero_anderson_bridge",
       "name": "Anderson Memorial Bridge \u00b7 JFK St / Charles River (Hero ArchViz)",
-      "rank": 27,
+      "rank": 28,
       "replaces": [],
       "url": "assets/hero_studio/anderson_bridge.glb",
       "filename": "anderson_bridge.glb",
@@ -3509,7 +3839,7 @@
     {
       "id": "hero_weld_boathouse",
       "name": "Weld Boathouse \u00b7 971 Memorial Dr (Hero ArchViz)",
-      "rank": 28,
+      "rank": 29,
       "replaces": [],
       "url": "assets/hero_studio/weld_boathouse.glb",
       "filename": "weld_boathouse.glb",
@@ -3634,7 +3964,7 @@
     {
       "id": "hero_john_harvard_yard",
       "name": "John Harvard Statue & University Hall \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 29,
+      "rank": 30,
       "replaces": [
         "john_harvard_statue",
         "university_hall"
@@ -3756,7 +4086,7 @@
     {
       "id": "hero_widener_library",
       "name": "Widener Memorial Library \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 30,
+      "rank": 31,
       "replaces": [
         "widener_library"
       ],
@@ -3862,7 +4192,7 @@
     {
       "id": "hero_memorial_church",
       "name": "The Memorial Church \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 31,
+      "rank": 32,
       "replaces": [
         "memorial_church"
       ],
