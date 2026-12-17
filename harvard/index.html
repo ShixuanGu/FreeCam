@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23c83349'/><text x='16' y='22' text-anchor='middle' font-size='18' font-family='Georgia,serif' font-weight='bold' fill='white'>H</text></svg>" />
+  <title>Harvard Square &amp; Yard — Fine-Assets-Only 3D Master Map</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: rgba(12, 20, 34, 0.90);
+      --border: rgba(126, 168, 224, 0.25);
+      --border-hi: rgba(94, 174, 255, 0.56);
+      --text: #edf4ff;
+      --muted: #95adc9;
+      --accent: #4da3ff;
+      --crimson: #c83349;
+      --ok: #38d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 12.5px;
+    }
+    #viewport { display: block; width: 100%; height: 100%; cursor: grab; }
+    #viewport:active { cursor: grabbing; }
+
+    /* Top Bar */
+    #topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 50px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 14px;
+      background: rgba(10, 17, 30, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--crimson); box-shadow: 0 0 10px rgba(200,51,73,0.85);
+    }
+    .brand h1 { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: #f6faff; }
+    .brand small { display: block; font-size: 10px; color: var(--muted); }
+
+    #preset-bar {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 2px 0;
+      scrollbar-width: none;
+    }
+    #preset-bar::-webkit-scrollbar { display: none; }
+    .preset-btn {
+      padding: 5px 9px; border-radius: 7px; cursor: pointer;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: #d6e6fa; font-size: 11px; font-weight: 600; white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .preset-btn:hover { background: rgba(77,163,255,0.16); border-color: var(--border-hi); }
+    .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #051120; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .pill {
+      padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+      background: rgba(56,211,153,0.14); border: 1px solid rgba(56,211,153,0.42);
+      color: #8df2cb; white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 5px 10px; border-radius: 7px; cursor: pointer;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+      color: var(--text); font-size: 11px; font-weight: 600; text-decoration: none;
+      white-space: nowrap; transition: all 0.14s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.15); border-color: var(--border-hi); }
+    .btn.primary { background: rgba(77,163,255,0.22); border-color: var(--accent); color: #eaf5ff; }
+    .btn.active { background: rgba(77,163,255,0.28); border-color: var(--accent); }
+
+    /* Left Curated Fine Hero Roster */
+    #roster-panel {
+      position: fixed; top: 62px; left: 14px; bottom: 158px; width: 256px; z-index: 20;
+      display: flex; flex-direction: column;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      backdrop-filter: blur(12px); overflow: hidden;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    #roster-panel.collapsed { transform: translateX(-280px); opacity: 0; pointer-events: none; }
+    .rp-head {
+      padding: 10px 12px 8px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .rp-head h2 { font-size: 12px; font-weight: 700; color: #f4f8ff; }
+    .rp-tag {
+      font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+      background: rgba(200,51,73,0.25); color: #ffb3be; border: 1px solid rgba(255,118,138,0.45);
+    }
+    #hero-roster-list { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .roster-item {
+      padding: 7px 9px; border-radius: 8px; cursor: pointer;
+      background: rgba(255,255,255,0.03); border: 1px solid transparent;
+      transition: all 0.12s;
+    }
+    .roster-item:hover { background: rgba(77,163,255,0.12); border-color: rgba(77,163,255,0.3); }
+    .roster-item.active { background: rgba(77,163,255,0.22); border-color: var(--accent); }
+    .ri-top { display: flex; align-items: center; gap: 7px; }
+    .ri-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ri-name { font-weight: 600; font-size: 11.3px; color: #eef5ff; line-height: 1.25; }
+    .ri-sub { font-size: 10px; color: var(--muted); margin-top: 2px; padding-left: 15px; }
+
+    /* Bottom-Left Map Controls (Cutaway, Sun, Eco Mode) */
+    #controls-box {
+      position: fixed; left: 14px; bottom: 14px; width: 256px; z-index: 20;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; backdrop-filter: blur(12px);
+    }
+    .ctrl-row { margin-bottom: 8px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-row label {
+      display: flex; justify-content: space-between; font-size: 11px; color: #cfe0f5; margin-bottom: 3px;
+    }
+    .ctrl-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .chk-row {
+      display: flex; align-items: center; gap: 7px; font-size: 11px; color: #cfe0f5; cursor: pointer;
+    }
+
+    /* Click-to-Inspect Fine Hero Card */
+    #inspector-card {
+      position: fixed; top: 62px; right: 14px; width: 300px; z-index: 25;
+      background: var(--panel); border: 1px solid var(--border-hi); border-radius: 12px;
+      padding: 12px 13px; backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      display: none;
+    }
+    #inspector-card.open { display: block; }
+    .ic-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+    #insp-title { font-size: 13px; font-weight: 700; color: #f6faff; }
+    #insp-close {
+      background: none; border: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
+    }
+    #insp-addr { font-size: 10.5px; color: #7cc0ff; font-weight: 600; margin-bottom: 6px; }
+    #insp-desc { font-size: 11.2px; color: #c7d8ee; line-height: 1.45; margin-bottom: 10px; }
+    .ic-actions { display: flex; gap: 6px; }
+
+    /* Bottom-Right Interactive 2D Mini-Map */
+    #minimap-box {
+      position: fixed; right: 14px; bottom: 14px; width: 232px; z-index: 20;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 9px; backdrop-filter: blur(12px);
+    }
+    .mm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .mm-head span { font-size: 11px; font-weight: 700; color: #e8f1fc; }
+    .mm-head small { font-size: 9.5px; color: var(--muted); }
+    #minimap-canvas {
+      display: block; width: 100%; border-radius: 7px; border: 1px solid var(--border); cursor: crosshair;
+    }
+
+    /* Loader Overlay */
+    #loader {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      background: rgba(9, 15, 27, 0.88); backdrop-filter: blur(8px);
+      transition: opacity 0.35s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid rgba(77,163,255,0.25); border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loader-msg { font-size: 12.5px; color: #d8e8fc; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <div id="loader-msg">Streaming Fine-Assets-Only Harvard Square &amp; Yard Master Map…</div>
+  </div>
+
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>Harvard Square &amp; Yard · Fine Hero Map</h1>
+        <small id="stats-line">Fine-Assets-Only Exact OSM GPS Map · 17 Curated GSD CAD .GLB Heroes · Zero Coarse Proxies</small>
+      </div>
+    </div>
+
+    <div id="preset-bar"></div>
+
+    <div class="top-actions">
+      <a class="btn" href="../">← FreeCam Studio</a>
+      <span class="pill" id="stream-badge">Streaming 0/17…</span>
+      <button id="btn-toggle-roster" class="btn active">17 Fine Heroes</button>
+      <a class="btn primary" href="asset.html" target="_blank" rel="noopener">Standalone 3D Studio ↗</a>
+    </div>
+  </header>
+
+  <aside id="roster-panel">
+    <div class="rp-head">
+      <h2>Curated Fine Heroes Only</h2>
+      <span class="rp-tag">17 .GLB</span>
+    </div>
+    <div id="hero-roster-list"></div>
+  </aside>
+
+  <section id="controls-box">
+    <div class="ctrl-row">
+      <label><span>Interior Cutaway (All Heroes)</span><strong id="val-cutaway">Full Exteriors</strong></label>
+      <input type="range" id="slider-cutaway" min="2.0" max="44.0" step="0.2" value="44.0" />
+    </div>
+    <div class="ctrl-row">
+      <label><span>Solar Azimuth / Time of Day</span><strong id="val-sun">14:30</strong></label>
+      <input type="range" id="slider-sun" min="7.5" max="18.0" step="0.25" value="14.5" />
+    </div>
+    <div class="ctrl-row">
+      <label class="chk-row">
+        <input type="checkbox" id="chk-eco" />
+        <span>Eco View-Radius Culling (Low RAM)</span>
+      </label>
+    </div>
+    <div style="font-size:10px;color:var(--muted);line-height:1.35;">
+      Left-drag Orbit · Shift/Right-drag Pan · Scroll Zoom · WASD/QE Walk-In · Click any building to inspect
+    </div>
+  </section>
+
+  <aside id="inspector-card">
+    <div class="ic-head">
+      <h2 id="insp-title">Hero Building</h2>
+      <button id="insp-close">&times;</button>
+    </div>
+    <div id="insp-addr"></div>
+    <div id="insp-desc"></div>
+    <div class="ic-actions">
+      <a id="insp-open-studio" class="btn primary" target="_blank" rel="noopener" style="flex:1;">Open Standalone 3D Studio ↗</a>
+      <button id="insp-fly-close" class="btn">Fly Close</button>
+    </div>
+  </aside>
+
+  <section id="minimap-box">
+    <div class="mm-head">
+      <span>Harvard Square Map</span>
+      <small>Click to Fly</small>
+    </div>
+    <canvas id="minimap-canvas" width="214" height="196"></canvas>
+  </section>
+
+  <script type="module" src="js/fineHarvardMap.js"></script>
+</body>
+</html>

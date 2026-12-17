@@ -1,0 +1,3965 @@
+{
+  "hero_assets": [
+    {
+      "id": "hero_harvard_mbta_plaza",
+      "name": "Harvard Sq MBTA Red Line Entrance, Visitor Dome & 1380 Mass Ave (Standalone GSD Hero)",
+      "rank": 0,
+      "replaces": [],
+      "url": "assets/hero_studio/harvard_mbta_plaza.glb",
+      "filename": "harvard_mbta_plaza.glb",
+      "kb": 4702.4,
+      "subtitle": "Blender 5.3 GSD CAD Hero \u00b7 5+ Matched-Pair Gemini 3.1 Pro Rounds \u00b7 Verdigris Visitor Dome, Descending Red Line Stairs & Escalators, Mirror-Copper Elevator & 1380 Mass Ave Pressed/Starbucks!",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "EXACT 1:1 HARVARD SQUARE TRANSIT PLAZA (FROM USER PHOTO #1 + 17 STREET VIEW ANGLES): Octagonal Cambridge Visitor's Information Center w/ dark-bronze soffit & 8 recessed warm LED downlights, circular bronze fascia, angled black transit display screen, smooth ribbed verdigris copper dome + spire, twin tall black floodlight masts & sculpted BigBelly solar trash bin!",
+        "DESCENDING MBTA RED LINE UNDERGROUND HEADHOUSE: Open stairwell pit w/ 18 descending granite stairs + dual brushed-stainless escalators w/ moving black rubber handrails, tubular steel railings & bold crimson-white-black 'HARVARD \u00b7 Red Line' illuminated portal header!",
+        "MIRROR-POLISHED COPPER CIRCULAR GLASS MBTA ELEVATOR PAVILION & NEWSPAPER RACK: Overhanging copper drum canopy w/ 8 warm soffit downlights, transparent glass elevator cab, 'T' medallions & slanted Harvard Square newspaper/magazine rack!",
+        "1380 MASS AVE DARK SAGE-GREEN BLOCK & 8-PART MUTCD PEDESTRIAN SIGNALS: Solid full-height demising wall separating walk-in Pressed Juicery & Starbucks Coffee (siren medallion blade sign, espresso bar & caf\u00e9 tables), glowing RED-ORANGE RAISED HAND & WHITE WALKING MAN pedestrian signals, fluted acorn streetlamp w/ TOW ZONE sign & cobalt-blue Bluebikes bicycle!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_harvard_mbta_plaza/00_user_mbta_plaza.jpg",
+          "label": "Real Harvard Square MBTA Red Line Plaza, Visitor Dome, Copper Elevator & 1380 Mass Ave"
+        }
+      ],
+      "views": [
+        {
+          "id": "user_match",
+          "label": "Full Transit Plaza Match",
+          "pos": [
+            -0.05,
+            5.8,
+            19.375
+          ],
+          "target": [
+            0.15,
+            6.85,
+            -1.825
+          ],
+          "slice": null
+        },
+        {
+          "id": "visitor_dome",
+          "label": "Visitor Center Copper Dome",
+          "pos": [
+            -13.15,
+            6.45,
+            12.475
+          ],
+          "target": [
+            -10.05,
+            7.35,
+            -1.225
+          ],
+          "slice": null
+        },
+        {
+          "id": "redline_stairs",
+          "label": "MBTA Red Line Escalators",
+          "pos": [
+            -4.05,
+            6.65,
+            7.775
+          ],
+          "target": [
+            -3.95,
+            5.25,
+            -6.225
+          ],
+          "slice": null
+        },
+        {
+          "id": "copper_elev",
+          "label": "Mirror-Copper MBTA Elevator",
+          "pos": [
+            -3.15,
+            6.05,
+            9.175
+          ],
+          "target": [
+            1.15,
+            6.25,
+            0.375
+          ],
+          "slice": null
+        },
+        {
+          "id": "starbucks_1380",
+          "label": "1380 Mass Ave Pressed/Starbucks",
+          "pos": [
+            9.85,
+            6.25,
+            13.475
+          ],
+          "target": [
+            11.15,
+            7.45,
+            -0.225
+          ],
+          "slice": null
+        },
+        {
+          "id": "ped_hand",
+          "label": "8-Part Red-Hand Ped Signal",
+          "pos": [
+            9.75,
+            6.3,
+            8.175
+          ],
+          "target": [
+            9.95,
+            6.4,
+            4.625
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "Transit Plaza Aerial",
+          "pos": [
+            0.35,
+            23.35,
+            20.475
+          ],
+          "target": [
+            0.35,
+            5.85,
+            -2.525
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_harvard_lampoon",
+      "name": "The Harvard Lampoon Castle \u00b7 44 Bow St / Mt Auburn St (Standalone GSD Hero)",
+      "rank": 1,
+      "replaces": [],
+      "url": "assets/hero_studio/harvard_lampoon.glb",
+      "filename": "harvard_lampoon.glb",
+      "kb": 7748.2,
+      "subtitle": "Blender 5.3 GSD CAD Hero \u00b7 5+ Matched-Pair Gemini 3.1 Pro Rounds \u00b7 Flemish-Bond Face Turret, Purple/Gold Saltire Doors, Filigree Copper Ibis Dome & 1876/1909 Crow-Stepped Gables!",
+      "default_slice_y": null,
+      "highlights": [
+        "ICONIC 1909 EDMUND MARCH WHEELWRIGHT FLEMISH-RENAISSANCE CASTLE (31.8m \u00d7 8.1m ACUTE TRIANGULAR WEDGE): Circular Flemish-bond brick turret ('the face'), 8 dressed granite front steps + brick cheek walls, limestone Tudor surround w/ 2K purple-and-yellow diagonal saltire double doors & red medallion!",
+        "THE FACE TURRET, VERDIGRIS DOME & COPPER IBIS: Leaded nose window w/ angled flagpole & wrought-iron hanging lantern, 4 diamond-framed circular oeil-de-boeuf porthole eyes, smooth standing-seam verdigris copper dome w/ gabled dormer, openwork turquoise filigree lattice lantern & sculpted 4-ft copper ibis weathervane!",
+        "1876 & 1909 CROW-STEPPED FLEMISH GABLES & RESTORED TERRACOTTA ROOF: Twin towering stepped brick gables pierced by 2-story Gothic arched leaded windows, 3 smaller stepped roof dormers, warm terracotta clay tile roof, twin tall Flemish brick chimneys & octagonal rear cupola!",
+        "EAST PLYMPTON ST ELEVATION & BOW ST STREETSCAPE: Projecting wrought-iron balcony resting on sculpted limestone corbels, multi-pane ground windows w/ warm cream curtains, Cambridge mint-green fire hydrant, brick sidewalk & Adirondack chairs!"
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "user_match",
+          "label": "44 Bow St Turret Front",
+          "pos": [
+            -3.6,
+            3.46,
+            24.8
+          ],
+          "target": [
+            0.4,
+            6.46,
+            6.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "turret_eyes",
+          "label": "Porthole Eyes, Dome & Ibis",
+          "pos": [
+            -2.2,
+            7.06,
+            20.5
+          ],
+          "target": [
+            0.0,
+            10.46,
+            8.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "saltire_door",
+          "label": "Purple & Gold Saltire Portal",
+          "pos": [
+            -0.8,
+            2.26,
+            17.2
+          ],
+          "target": [
+            0.0,
+            2.66,
+            9.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "west_gables",
+          "label": "West 1876/1909 Stepped Gables",
+          "pos": [
+            -19.5,
+            5.66,
+            -2.5
+          ],
+          "target": [
+            -1.5,
+            7.06,
+            -4.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "east_plympton",
+          "label": "East Plympton Iron Balcony",
+          "pos": [
+            18.5,
+            5.06,
+            -3.0
+          ],
+          "target": [
+            1.5,
+            6.06,
+            -5.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "Triangular Castle Aerial",
+          "pos": [
+            -22.0,
+            22.26,
+            23.0
+          ],
+          "target": [
+            0.0,
+            5.26,
+            -3.0
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_jfk_massave_block",
+      "name": "Mass Ave & JFK Street Corridor Block \u00b7 CVS + Russell House + Capital One + Harvard Triangle Corner",
+      "rank": 2,
+      "replaces": [],
+      "url": "assets/hero_studio/jfk_massave_block.glb",
+      "filename": "jfk_massave_block.glb",
+      "kb": 32539.6,
+      "subtitle": "Blender 5.3 GSD Standalone-First 4-Building Block \u00b7 100% Composed From Multi-Round Audited Heroes \u00b7 Full Walk-In Shops Across Both Sides of JFK St!",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "STANDALONE-FIRST COMPOSED HARVARD SQUARE JFK STREET CORRIDOR: Assembled 100% from 4 multi-round Gemini 3.1 Pro audited standalone heroes \u2014 zero coarse proxies!",
+        "EAST JFK STREET ROW (FLUSH PARTY WALLS): Curved 3-story sage-green CVS Pharmacy (6 JFK St) w/ enclosed roof skylight monitor, cylindrical MBTA Harvard Station glass elevator kiosk & corner traffic signals -> flush Federal red-brick Russell House Tavern (14 JFK St) w/ striped awnings, Jersey-barrier patio, baroque wrought-iron courtyard arch & 3-story glass stairwell atrium -> flush 4-arch rusticated brownstone 18\u201326 JFK St Romanesque Block (Lovepop, Life Alive & Capital One Caf\u00e9)!",
+        "WEST JFK STREET & BRATTLE STREET WEDGE: Rotated 180\u00b0 directly across JFK St \u2014 historic 4-story curved Read Block Flatiron Nose w/ verdigris copper cornice, recessed dark-bronze corner storefronts & Doric SoBol portico opposing CVS/Russell House, Comedy Studio glass stair hyphen, El Jefe's Taqueria & Chase Bank running through-block to Brattle St, Union Square Donuts directly facing Capital One Caf\u00e9's entry arches, & sweetgreen crowned by Central Rock Gym's bronze X-diamond/ring curtain wall & green rooftop sedum garden!",
+        "UNIFIED HARVARD SQUARE STREETSCAPE: Textured ashlar-stone Harvard Square intersection apron, dual zebra crosswalks, granite bollards, continuous red-brick sidewalks & granite curbs wrapping both JFK St and Brattle St, double-yellow lane markings, red Boston fire box & 6 twin-globe streetlamps!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_jfk_massave_block/00_jfk_massave_sat.jpg",
+          "label": "Real Google Maps Satellite of Mass Ave / JFK St / Brattle St 4-Building Corridor"
+        },
+        {
+          "url": "assets/refs/hero_jfk_massave_block/01_cvs_corner_ext.jpg",
+          "label": "Real 6 JFK St Curved CVS Pharmacy Building & Harvard Square Corner"
+        },
+        {
+          "url": "assets/refs/hero_jfk_massave_block/02_russell_sv_front.jpg",
+          "label": "Real 14 JFK St Russell House Tavern Federal Brick Facade & Patio"
+        },
+        {
+          "url": "assets/refs/hero_jfk_massave_block/03_capone_sv_front.jpg",
+          "label": "Real 18\u201326 JFK St Romanesque Brownstone Arches & Capital One Caf\u00e9"
+        },
+        {
+          "url": "assets/refs/hero_jfk_massave_block/04_tri_sv_nose.jpg",
+          "label": "Real Curved Read Block Flatiron Nose at 1 JFK St & Brattle St"
+        },
+        {
+          "url": "assets/refs/hero_jfk_massave_block/05_tri_sv_jfk_face.jpg",
+          "label": "Real West JFK St Shops (SoBol, Comedy Studio, El Jefe's, Chase, Donuts, sweetgreen)"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_corridor",
+          "label": "JFK St Looking South",
+          "pos": [
+            -30.0,
+            2.7,
+            -9.5
+          ],
+          "target": [
+            4.0,
+            5.5,
+            -9.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_seam",
+          "label": "CVS -> Russell -> Capital One",
+          "pos": [
+            -16.0,
+            3.1,
+            -4.0
+          ],
+          "target": [
+            -6.0,
+            5.1,
+            -20.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_donuts",
+          "label": "CapOne -> Union Sq Donuts",
+          "pos": [
+            22.5,
+            2.5,
+            -12.0
+          ],
+          "target": [
+            22.5,
+            4.5,
+            1.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_flatiron",
+          "label": "Flatiron Nose & Crosswalk",
+          "pos": [
+            -24.0,
+            4.1,
+            2.0
+          ],
+          "target": [
+            -10.0,
+            6.8,
+            -6.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "Full 4-Building Corridor Aerial",
+          "pos": [
+            -50.0,
+            38.3,
+            24.0
+          ],
+          "target": [
+            2.0,
+            4.3,
+            -10.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Walk-In Multi-Shop Cutaway",
+          "pos": [
+            -40.0,
+            42.3,
+            16.0
+          ],
+          "target": [
+            4.0,
+            1.8,
+            -12.0
+          ],
+          "slice": 4.5
+        }
+      ]
+    },
+    {
+      "id": "hero_russell_house_tavern",
+      "name": "Russell House Tavern \u00b7 14 John F. Kennedy St (Standalone GSD Hero)",
+      "rank": 3,
+      "replaces": [],
+      "url": "assets/hero_studio/russell_house_tavern.glb",
+      "filename": "russell_house_tavern.glb",
+      "kb": 9953.8,
+      "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 4 Gemini 3.1 Pro Rounds \u00b7 5-Bay Federal Brick, Baroque Iron Courtyard Arch, 3-Story Glass Atrium & Backlit Amber Marble Bar!",
+      "default_slice_y": 3.7,
+      "highlights": [
+        "EXACT 14 JOHN F. KENNEDY ST FEDERAL RED-BRICK FACADE (4 Gemini 3.1 Pro Rounds): 5-bay 3-story Cambridge brick elevation w/ 10 proud 6-over-6 white sash windows, arched fanlight portal, twin black/white striped 'RUSSELL HOUSE TAVERN' awnings, ornate C-scroll wrought-iron blade sign & backlit menu case!",
+        "RIGHT COURTYARD ALLEY & 3-STORY GLASS ATRIUM: Baroque wrought-iron arch w/ hanging carriage lantern, 3 hanging floral baskets anchored to steel beam, 3-story dark-bronze glass stairwell atrium behind the brick courtyard, & 3 wheeled charcoal planters overflowing w/ staggered cascading ivy vines!",
+        "AUTHENTIC JFK ST PATIO: Black iron patio enclosure, 4 trapezoidal concrete Jersey barriers (painted crimson/blue/grey accents) & 6 charcoal market umbrellas framing views into the front dining tables!",
+        "MOODY WALK-IN TAVERN DINING ROOM & BACKLIT AMBER MARBLE BAR: Exposed brick & carved mahogany paneling, plush tufted black leather banquette, burgundy studded dining chairs, double brass wall sconces, Edison chandeliers, penny-hex bar floor, glowing backlit amber-onyx bar w/ 8 chrome stools & carved mahogany back-bar stocked w/ 45 lathe-turned bottles & hanging brass stemware rack!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_russell_house_tavern/02_russell_sv_front.jpg",
+          "label": "Real 14 JFK St Federal Brick Facade, Striped Awnings & Patio"
+        },
+        {
+          "url": "assets/refs/hero_russell_house_tavern/03_russell_sv_right.jpg",
+          "label": "Real Right Baroque Wrought-Iron Courtyard Arch, Hanging Baskets & Planters"
+        },
+        {
+          "url": "assets/refs/hero_russell_house_tavern/05_russell_int_1.jpg",
+          "label": "Real Walk-In Brick & Mahogany Dining Room w/ Tufted Black Leather Banquette"
+        },
+        {
+          "url": "assets/refs/hero_russell_house_tavern/07_russell_int_3.jpg",
+          "label": "Real Glowing Backlit Amber Marble Bar, Chrome Stools & Carved Mahogany Back-Bar"
+        },
+        {
+          "url": "assets/refs/hero_russell_house_tavern/08_russell_int_4.jpg",
+          "label": "Real Tavern Chandeliers, Penny-Hex Bar Floor & Brass Stemware Rack"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "14 JFK St Federal Front",
+          "pos": [
+            3.6,
+            3.84,
+            21.0
+          ],
+          "target": [
+            0.4,
+            5.64,
+            1.3
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_portal",
+          "label": "Striped Awnings & Patio",
+          "pos": [
+            -1.8,
+            2.24,
+            9.3
+          ],
+          "target": [
+            -1.8,
+            2.84,
+            1.1
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_courtyard",
+          "label": "Baroque Arch & Glass Atrium",
+          "pos": [
+            7.2,
+            2.34,
+            10.7
+          ],
+          "target": [
+            6.6,
+            3.44,
+            0.3
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_dining",
+          "label": "Walk-In Dining & Banquettes",
+          "pos": [
+            -4.4,
+            1.79,
+            -0.4
+          ],
+          "target": [
+            -7.2,
+            1.69,
+            -6.7
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_bar",
+          "label": "Backlit Amber Marble Bar",
+          "pos": [
+            -2.6,
+            1.82,
+            -2.3
+          ],
+          "target": [
+            2.0,
+            1.76,
+            -6.3
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Tavern CAD Floorplan Cutaway",
+          "pos": [
+            11.3,
+            16.04,
+            11.5
+          ],
+          "target": [
+            0.0,
+            1.24,
+            -4.7
+          ],
+          "slice": 3.94
+        }
+      ]
+    },
+    {
+      "id": "hero_capital_one_cafe",
+      "name": "Capital One Caf\u00e9 & 18\u201326 JFK St Romanesque Block (Standalone GSD Hero)",
+      "rank": 4,
+      "replaces": [],
+      "url": "assets/hero_studio/capital_one_cafe.glb",
+      "filename": "capital_one_cafe.glb",
+      "kb": 4743.9,
+      "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 3 Gemini 3.1 Pro Rounds \u00b7 4 Smooth Brownstone Arches, Verve Coffee Bar & Sweeping Cove-Lit Acoustic Baffle Ceiling!",
+      "default_slice_y": 4.05,
+      "highlights": [
+        "EXACT 18\u201326 JFK ST ROMANESQUE BROWNSTONE BLOCK (3 Gemini 3.1 Pro Rounds): 4 smooth concentric radial-stone semicircular arches w/ sculpted keystones housing Lovepop (bolted red-heart blade sign & card displays), Life Alive (bolted oval blade sign & wood dining), Capital One Caf\u00e9 seating arch, iconic narrow arched honey-oak paneled door, & flagship entry arch w/ backlit 'Capital One caf\u00e9' + red swoosh under 4 verdigris-copper roofline pediments!",
+        "SWEEPING CURVED ARCHITECTURAL CEILING: Smooth bmesh curved white cove-lit drywall soffit, continuous curved LED ribbon & 28 structurally carrier-anchored dark-navy acoustic wood baffles!",
+        "VERVE COFFEE ROASTERS BAR & LOUNGE: Curved glass pastry & cold-drink vitrine, white-brick backsplash w/ 'VERVE COFFEE ROASTERS' plaque & crisp menus, espresso machine, yellow welcome podium, A-frame menu, chrome stanchions w/ royal-blue velvet ropes & 2-tier Verve coffee-bag display rack!",
+        "WALK-IN BANKING & STUDY HALL: Left white-painted brick banquette lounge, rear 'PART BANK. PART CAFE.' accent wall, twin illuminated Capital One ATMs & wall-mounted oak study bar!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_capital_one_cafe/02_capone_sv_front.jpg",
+          "label": "Real 18\u201326 JFK St Romanesque Arches, Lovepop, Life Alive & Capital One Caf\u00e9"
+        },
+        {
+          "url": "assets/refs/hero_capital_one_cafe/04_capone_sv_close.jpg",
+          "label": "Real Narrow Arched Honey-Oak Door & Flagship Capital One Entry Arch"
+        },
+        {
+          "url": "assets/refs/hero_capital_one_cafe/05_capone_int_1.jpg",
+          "label": "Real Sweeping Curved Cove-Lit Ceiling, Navy Acoustic Baffles & Verve Coffee Bar"
+        },
+        {
+          "url": "assets/refs/hero_capital_one_cafe/07_capone_int_5.jpg",
+          "label": "Real Verve Pastry Vitrine, White Brick Backsplash & Velvet-Rope Queue"
+        },
+        {
+          "url": "assets/refs/hero_capital_one_cafe/09_capone_int_8.jpg",
+          "label": "Real Interior Exit View Through Semicircular Arches Across JFK St to Donuts"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_wide",
+          "label": "18\u201326 JFK Romanesque Block",
+          "pos": [
+            3.5,
+            4.64,
+            26.9
+          ],
+          "target": [
+            0.0,
+            6.44,
+            2.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_arches",
+          "label": "Capital One Arches & Oak Door",
+          "pos": [
+            7.8,
+            2.44,
+            12.9
+          ],
+          "target": [
+            7.2,
+            2.74,
+            2.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_verve",
+          "label": "Verve Bar & Curved Baffles",
+          "pos": [
+            7.2,
+            1.84,
+            0.6
+          ],
+          "target": [
+            10.4,
+            2.09,
+            -3.8
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_exit",
+          "label": "Arched Exit & Brick Seating",
+          "pos": [
+            5.8,
+            1.79,
+            -8.2
+          ],
+          "target": [
+            8.6,
+            1.99,
+            1.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_lounge",
+          "label": "Part Bank / Part Cafe ATMs",
+          "pos": [
+            3.5,
+            1.82,
+            -0.4
+          ],
+          "target": [
+            6.6,
+            2.04,
+            -11.1
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_lifealive",
+          "label": "Walk-In Life Alive Organic Caf\u00e9",
+          "pos": [
+            -3.4,
+            1.79,
+            1.0
+          ],
+          "target": [
+            -2.6,
+            1.69,
+            -5.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_lovepop",
+          "label": "Walk-In Lovepop Origami Boutique",
+          "pos": [
+            -9.4,
+            1.79,
+            1.0
+          ],
+          "target": [
+            -9.4,
+            1.74,
+            -5.4
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Caf\u00e9 CAD Floorplan Cutaway",
+          "pos": [
+            12.0,
+            16.74,
+            11.9
+          ],
+          "target": [
+            4.5,
+            1.44,
+            -4.1
+          ],
+          "slice": 4.29
+        }
+      ]
+    },
+    {
+      "id": "hero_harvard_triangle_corner",
+      "name": "Harvard Square Flatiron & Triangle Corner \u00b7 1\u201325 JFK / 1\u201319 Brattle St (Standalone GSD Hero)",
+      "rank": 5,
+      "replaces": [],
+      "url": "assets/hero_studio/harvard_triangle_corner.glb",
+      "filename": "harvard_triangle_corner.glb",
+      "kb": 11214.6,
+      "subtitle": "Blender 5.3 Standalone GSD CAD Hero (R6 \u00b7 0 Collisions) \u00b7 Rebuilt 1:1 Chase Bank & sweetgreen, Read Block Flatiron Nose, SoBol, Comedy Studio, El Jefe's, Union Sq Donuts & Central Rock Gym Exterior!",
+      "default_slice_y": 4.4,
+      "highlights": [
+        "REBUILT 1:1 CHASE BANK HARVARD SQUARE (9\u201311 JFK ST): Warm 2K speckled cream terrazzo floor clipped flush to Brattle St, 3 square white columns w/ charcoal kickplates, recessed linear LED ceiling troughs, 3 sculpted multi-part NCR SelfServ 80 ATMs w/ glowing 2K Chase touchscreens & privacy wings, 2 recessed blonde-oak teller alcoves w/ glass barriers & dual monitors, 2K cobalt-blue Chase feature wall, navy banquette, glass private banking office w/ ficus & blue-octagon awning cheek!",
+        "REBUILT 1:1 SWEETGREEN: Dark charcoal-stained oak make-line w/ 12 sculpted mounded Gastronorm salad bowls, open glass-front produce cooler stocked w/ 4 tiers of salad crates, 2K 'SIGNATURE SALADS | CUSTOM' menu board + 7 track spotlights, 2K 'PASSION x PURPOSE' white-plank wall under glossy forest-green enamel pendants, warm oak bench + 4 tables + black spindle-back Windsor chairs!",
+        "HISTORIC 4-STORY READ BLOCK FLATIRON NOSE & ALL 1F WALK-IN SHOPS: Verdigris copper dentil cornice, fluted granite Doric SoBol portico w/ 2K menu, Comedy Studio neon doors, through-block El Jefe's Taqueria (2K backlit menu, 24 Picante hot-sauce bottles, giant scorpion mural & Tolix stools), Union Square Donuts (dual-group La Marzocco espresso machine, speed-rack, 36 donuts & watercolor prints) & Central Rock Gym bronze X-diamond exterior + green sedum rooftop garden!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/01_tri_sv_nose.jpg",
+          "label": "Real 1 JFK St Curved Read Block Flatiron Nose & Verdigris Cornice"
+        },
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/02_tri_sv_jfk_face.jpg",
+          "label": "Real JFK St Elevation: SoBol, Comedy Studio, El Jefe's, Chase, Donuts & Central Rock Gym"
+        },
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/scout_step_61_shot_3.jpg",
+          "label": "Real Harvard Square Chase Bank Interior: Columns, Blonde-Oak Tellers & ATMs"
+        },
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/scout_step_70_shot_1.jpg",
+          "label": "Real Harvard Square sweetgreen Interior: Charcoal Oak Line, Menu & PASSION x PURPOSE"
+        },
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/step_80_shot_1.jpg",
+          "label": "Real El Jefe's Taqueria Walk-In Counter, Salsa Line & Pendant Lamps"
+        },
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/step_82_shot_2.jpg",
+          "label": "Real Union Square Donuts Subway Tile, Watercolor Art, Speed-Rack & Donut Showcase"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_nose",
+          "label": "Read Block Flatiron Nose",
+          "pos": [
+            32.0,
+            5.44,
+            24.58
+          ],
+          "target": [
+            14.5,
+            7.84,
+            7.58
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_jfk",
+          "label": "Full JFK St Shops & Gym",
+          "pos": [
+            -2.5,
+            5.04,
+            37.08
+          ],
+          "target": [
+            -2.5,
+            6.44,
+            10.38
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_chase",
+          "label": "Chase Bank Storefront & Sidewalk",
+          "pos": [
+            -5.3,
+            2.09,
+            19.08
+          ],
+          "target": [
+            -5.3,
+            2.19,
+            9.08
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_chase",
+          "label": "Walk-In Chase Bank ATMs & Tellers",
+          "pos": [
+            -3.6,
+            1.79,
+            9.03
+          ],
+          "target": [
+            -7.6,
+            1.59,
+            3.78
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_sg",
+          "label": "Walk-In sweetgreen Salad Line",
+          "pos": [
+            -18.8,
+            1.72,
+            9.93
+          ],
+          "target": [
+            -18.8,
+            1.56,
+            5.98
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_eljefes",
+          "label": "Walk-In El Jefe's Taqueria",
+          "pos": [
+            2.0,
+            1.84,
+            9.08
+          ],
+          "target": [
+            4.6,
+            1.89,
+            3.78
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_donuts",
+          "label": "Walk-In Union Sq Donuts",
+          "pos": [
+            -12.8,
+            1.79,
+            9.48
+          ],
+          "target": [
+            -12.2,
+            1.59,
+            6.78
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_brattle",
+          "label": "Brattle St Angled Wing",
+          "pos": [
+            6.0,
+            7.04,
+            -23.42
+          ],
+          "target": [
+            -1.0,
+            7.04,
+            -3.42
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "Roof Garden & Flatiron Aerial",
+          "pos": [
+            24.0,
+            28.24,
+            26.58
+          ],
+          "target": [
+            -1.0,
+            4.24,
+            0.58
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_abbot_coop_block",
+      "name": "Enlarged Harvard Sq Corner Block \u00b7 Abbot/Joe's + Coop + BofA + Charles Schwab",
+      "rank": 6,
+      "replaces": [],
+      "url": "assets/hero_studio/abbot_coop_block.glb",
+      "filename": "abbot_coop_block.glb",
+      "kb": 54858.5,
+      "subtitle": "Blender 5.3 GSD CAD 4-Building Block (R13) \u00b7 True 0\u00b0 Collinear Joe's/Coop Seam & 124\u00b0 Obtuse Joe's Corner \u00b7 Modernist BofA + R6 Zero-Floating Charles Schwab!",
+      "default_slice_y": 4.05,
+      "highlights": [
+        "ENLARGED 4-BUILDING HARVARD SQUARE CORNER BLOCK: Seamlessly unites The Abbot Building / Joe's Pizza NYC (3\u20137 Brattle St), The Harvard Coop (1400 Mass Ave), Modernist Bank of America Financial Center (1408\u20131414 Mass Ave), AND 1416\u20131430 Mass Ave (Charles Schwab / College House)!",
+        "EXACT SATELLITE CORNER GEOMETRY: Joe's Pizza's East Mass Ave wall runs strictly parallel & collinear (0\u00b0) with The Harvard Coop (revealing Joe's celebrity photo wall & stained-glass lamps through glass!), while Joe's Pizza's OWN corner turns at ~124\u00b0 obtuse onto Brattle St!",
+        "THE HARVARD COOP & EXACT STREET FURNITURE: Purple floral 'H' removed with Coop's red 'H' centered in portico, glowing recessed oak-shelf left street window, BOTH Cambridge pedestrian signal light poles (walk/hand faces + yellow buttons), and exact twin BigBelly solar bins near the curb (backs facing street, LEFT brushed stainless hood, RIGHT dark-grey hood)!",
+        "MODERNIST BANK OF AMERICA + CHARLES SCHWAB: Ground-up limestone vertical-ribbed Bank of America w/ cantilevered canopy, photographic Charles River skyline mural & X-curved vaulted ceiling, continuing up Mass Ave to 4-story red-brick & Mansard-roofed Charles Schwab!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_abbot_coop_block/corner_bins_closeup.jpg",
+          "label": "Real Mass Ave Twin BigBelly Solar Bins (Stainless Left Hood, Dark-Grey Right Hood) & Bollard"
+        },
+        {
+          "url": "assets/refs/hero_abbot_coop_block/corner_ped_lights_both_zoom.jpg",
+          "label": "Real Joe's Pizza 0\u00b0 Collinear Mass Ave Window & Both Pedestrian Crossing Signal Poles"
+        },
+        {
+          "url": "assets/refs/hero_abbot_coop_block/ref_05_satellite_corner_angle.jpg",
+          "label": "Real Google Maps Satellite Showing Exact ~124\u00b0 Obtuse Joe's Pizza Corner & Mass Ave Curve"
+        },
+        {
+          "url": "assets/refs/hero_abbot_coop_block/ref_02_sv_coop_front.jpg",
+          "label": "Real 1400 Mass Ave Harvard Coop Georgian Portico & Hanging Sign"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_seam",
+          "label": "Joe's / Coop Seam & BigBelly Bins",
+          "pos": [
+            -12.871,
+            3.64,
+            24.06
+          ],
+          "target": [
+            -11.171,
+            4.24,
+            10.56
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_curve",
+          "label": "124\u00b0 Obtuse Corner & Both Signals",
+          "pos": [
+            -28.871,
+            4.04,
+            23.06
+          ],
+          "target": [
+            -15.871,
+            4.64,
+            10.56
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_bofa",
+          "label": "Coop -> BofA -> Charles Schwab",
+          "pos": [
+            13.129,
+            6.64,
+            37.06
+          ],
+          "target": [
+            10.629,
+            7.04,
+            9.06
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "All 6 Walk-In Interiors Cutaway",
+          "pos": [
+            -37.371,
+            39.44,
+            38.56
+          ],
+          "target": [
+            -1.371,
+            2.94,
+            0.56
+          ],
+          "slice": 5.49
+        },
+        {
+          "id": "aerial",
+          "label": "Enlarged 4-Building Block Aerial",
+          "pos": [
+            -39.371,
+            33.44,
+            48.56
+          ],
+          "target": [
+            -1.371,
+            6.44,
+            4.56
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_brattle_block",
+      "name": "32\u201342 Brattle St Block \u00b7 Eastern Bank/GNC + Sunken Brattle Theatre + 40 Brattle Hall",
+      "rank": 7,
+      "replaces": [],
+      "url": "assets/hero_studio/brattle_block.glb",
+      "filename": "brattle_block.glb",
+      "kb": 8456.9,
+      "subtitle": "Blender 5.3 GSD Standalone-First Composed Block \u00b7 32 Brattle St + Sweeping Sunken Downstairs Stairs + Monolith Pulp Fiction Kiosk + Green Standing-Seam Gambrel Roof!",
+      "default_slice_y": 3.45,
+      "highlights": [
+        "STANDALONE-FIRST COMPOSED 32\u201342 BRATTLE STREET BLOCK: Directly composes standalone 32 Brattle St (GNC + Eastern Bank, 2-story pale limestone base + 3rd-story Cambridge red brick) across the open brick pedestrian alley from standalone 40 Brattle Hall / Downstairs Brattle Theatre & Alden & Harlow!",
+        "AUTHENTIC 1889 40 BRATTLE HALL EXTERIOR: Red-brick Dutch-gambrel front gable, patinated GREEN standing-seam metal gambrel roof w/ 3 pitched dormers on the ochre/mustard horizontal wood clapboard SE alley wall, 6 granite front steps UP, dentiled '40 BRATTLE HALL' canopy, left sunken basement lightwell, right single-face red cursive 'Longfellow' neon & radial Palladian window w/ keystone!",
+        "DOWNSTAIRS BRATTLE THEATRE & ALDEN & HARLOW SUNKEN STAIRWAY: 2-flight granite/brick descending stairs going DOWNSTAIRS (Z = -1.60 m) bounded by the sweeping 19-point curved red-brick retaining wall, wrought-iron railing & 3 shepherd's-crook lamps \u2014 leading directly to the NAVY-BLUE 'ALDEN & HARLOW' awning flush beside the BURGUNDY 'BRATTLE THEATRE' awning!",
+        "SLEEK MATTE-BLACK MONOLITH POSTER KIOSK AT UPPER ALLEY MOUTH: Glowing backlit round white 'The Brattle' logo on top, illuminated vertical PULP FICTION 35mm movie poster below, vertical white 'CINEMA \u2198' edge w/ brochure box, plus white 'HARVARD YEARBOOK PUBLICATIONS' A-frame!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_brattle_block/brattle_hall_front_full.jpg",
+          "label": "Real 40 Brattle Hall Red-Brick Gambrel Gable, 6 Steps UP, Dentiled Canopy & Longfellow Neon"
+        },
+        {
+          "url": "assets/refs/hero_brattle_block/brattle_poster_showcase_layout.jpg",
+          "label": "Real Matte-Black Monolith Kiosk, Sunken Stairs, Navy Alden & Harlow + Burgundy Brattle Awnings"
+        },
+        {
+          "url": "assets/refs/hero_brattle_block/brattle_theatre_stairs_down_1.jpg",
+          "label": "Real Descending Sunken Stairway, Sweeping Brick Retaining Wall & Shepherd's-Crook Lamps"
+        },
+        {
+          "url": "assets/refs/hero_brattle_block/ref_04_auditorium_balcony_casablanca.jpg",
+          "label": "Real Downstairs Barrel-Vaulted Brattle Theatre Auditorium & Casablanca Mural"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Full 32\u201340 Brattle St Elevation",
+          "pos": [
+            -7.3,
+            6.15,
+            28.26
+          ],
+          "target": [
+            -1.8,
+            7.15,
+            1.76
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_hall",
+          "label": "40 Brattle Hall & Longfellow Neon",
+          "pos": [
+            11.8,
+            5.95,
+            21.26
+          ],
+          "target": [
+            11.8,
+            6.75,
+            2.76
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_pulp",
+          "label": "Monolith Kiosk & Sunken Awnings",
+          "pos": [
+            0.6,
+            3.8,
+            7.56
+          ],
+          "target": [
+            4.4,
+            3.4,
+            -3.04
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "32\u201342 Brattle Block Aerial",
+          "pos": [
+            -23.8,
+            27.95,
+            35.76
+          ],
+          "target": [
+            2.2,
+            6.45,
+            -2.24
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Composed Block CAD Cutaway",
+          "pos": [
+            -0.3,
+            63.95,
+            -4.24
+          ],
+          "target": [
+            -0.3,
+            2.45,
+            -4.24
+          ],
+          "slice": 5.4
+        }
+      ]
+    },
+    {
+      "id": "hero_smith_campus_center",
+      "name": "Smith Campus Center \u00b7 1350 Mass Ave (Full 10-Story Sert Tower & Camera-Triangulated Interior)",
+      "rank": 8,
+      "replaces": [
+        "bldg_0264"
+      ],
+      "url": "assets/hero_studio/smith_campus_center.glb",
+      "filename": "smith_campus_center.glb",
+      "kb": 14837.3,
+      "subtitle": "Blender 5.3 GSD CAD Hero (R8 \u00b7 0 Collisions) \u00b7 2K Sert Concrete Tower, Volumetric Slatted Wood Atrium Ceiling, Rebuilt 1F Kiosks & Full 2F Study Center w/ Fireplaces!",
+      "default_slice_y": 7.6,
+      "highlights": [
+        "REBUILT 1F HARVARD COMMONS & ALL 7 VENDORS (ZERO BLANK BOXES): Open Harvard-red Pavement Coffeehouse w/ 2K menu & chairs, Saloniki Greek w/ 2K Aegean cobalt zellige tile menu, Bon Me & Swissbakers w/ 2K menus, Whole Heart w/ 5 circular HVAC ducts, & integrated Blackbird Doughnuts w/ suspended wrought-iron birdcage chandelier, 100% unobstructed 2K chalkboard menu, 18 glazed donuts & wall-to-wall slatted oak soffit!",
+        "UNOBSTRUCTED OAK AMPHITHEATER, CONTINUOUS 1F->1.5F->2F STAIRS & VOLUMETRIC CEILING RAFTS: Structural column & mezzanine beam cleared >1m from the HARVARD COMMONS screen; 28-slat blonde-oak ceiling rafts suspended on steel carrier rails w/ glowing LED discs!",
+        "FULL 2ND-FLOOR STUDENT STUDY CENTER: Crimson overlook armchairs, Mass Ave lime lounge chairs + tangerine ottomans + 2K black-and-white mod banquettes, 2 recessed stainless-framed linear gas fireplaces, 4 blonde-oak collaborative study tables w/ brass task lamps & laptops, glass seminar room & 2nd-floor Holyoke outdoor red-chair terrace w/ organic juniper foliage!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_smith_campus_center/ref_01_full_10story_tower.jpg",
+          "label": "Real Full 10-Story Josep Llu\u00eds Sert Tower, 3-Story Eastern Bank Wing & Mass Ave Plaza"
+        },
+        {
+          "url": "assets/refs/hero_smith_campus_center/smith_redchairs_loc_1.jpg",
+          "label": "Real 2nd-Floor East Holyoke St Stepped Wood Terrace, Red Lounge Chairs & Manter Hall"
+        },
+        {
+          "url": "assets/refs/hero_smith_campus_center/scout_step_24_shot_1.jpg",
+          "label": "Real Bruner/Cott Double-Height Harvard Commons Slatted Wood Ceiling & Amphitheater"
+        },
+        {
+          "url": "assets/refs/hero_smith_campus_center/ref_23_commons_study.jpg",
+          "label": "Real 2nd-Floor Student Study Center: Lime Chairs, Tangerine Ottomans & Mod Banquettes"
+        },
+        {
+          "url": "assets/refs/hero_smith_campus_center/smith_int_triang_2.jpg",
+          "label": "Real Blackbird Doughnuts along Mt. Auburn Glass w/ Slatted Wood Ceiling & Ornate Birdcage Chandelier"
+        },
+        {
+          "url": "assets/refs/hero_smith_campus_center/smith_int_triang_4.jpg",
+          "label": "Real Brick-Paved Holyoke Arcade, Concrete Waffle-Slab Ceiling, Mezzanine Footbridge & Green Wall"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_tower",
+          "label": "Full 10-Story Sert Tower",
+          "pos": [
+            4.5,
+            6.96,
+            57.6
+          ],
+          "target": [
+            0.0,
+            17.56,
+            3.1
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_etched",
+          "label": "Clean Mass Ave Canopy & Glass",
+          "pos": [
+            6.1,
+            5.16,
+            25.1
+          ],
+          "target": [
+            6.1,
+            5.56,
+            11.4
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_terrace",
+          "label": "2nd-Flr East Holyoke Terrace",
+          "pos": [
+            -13.2,
+            6.61,
+            -0.6
+          ],
+          "target": [
+            -17.4,
+            6.01,
+            -8.9
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_arcade",
+          "label": "Holyoke Arcade & Footbridge",
+          "pos": [
+            5.2,
+            2.76,
+            -12.9
+          ],
+          "target": [
+            5.5,
+            3.96,
+            1.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_amp",
+          "label": "Commons Amphitheater & Ceiling",
+          "pos": [
+            1.5,
+            4.36,
+            -21.4
+          ],
+          "target": [
+            -3.2,
+            3.56,
+            -11.9
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_2f_study",
+          "label": "2F Student Study Center & Hearth",
+          "pos": [
+            -2.2,
+            6.41,
+            -6.6
+          ],
+          "target": [
+            -8.5,
+            5.81,
+            4.1
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_blackbird",
+          "label": "Blackbird & Birdcage Chandelier",
+          "pos": [
+            -5.2,
+            2.41,
+            -19.2
+          ],
+          "target": [
+            -9.5,
+            2.61,
+            -16.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_booths",
+          "label": "SW Dunster Grey Study Booths",
+          "pos": [
+            14.2,
+            3.01,
+            -13.4
+          ],
+          "target": [
+            14.5,
+            2.01,
+            -20.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Official CAD Floorplan",
+          "pos": [
+            17.5,
+            29.26,
+            29.6
+          ],
+          "target": [
+            3.0,
+            2.26,
+            -5.9
+          ],
+          "slice": 8.36
+        }
+      ]
+    },
+    {
+      "id": "hero_arrow_st_block",
+      "name": "Enlarged Arrow St & Mass Ave Block \u00b7 Faro Caf\u00e9 + BerryLine + Pocket Park + 1154\u20131158 Mass Ave",
+      "rank": 9,
+      "replaces": [],
+      "url": "assets/hero_studio/arrow_st_block.glb",
+      "filename": "arrow_st_block.glb",
+      "kb": 10206.1,
+      "subtitle": "Blender 5.3 GSD Enlarged Block (R4 Flush Back-to-Back Topology) \u00b7 Faro R12 + BerryLine R7 + Arrow St Pocket Park + Zinneken's on Raised Mass Ave Grade!",
+      "default_slice_y": 3.15,
+      "highlights": [
+        "ENLARGED ARROW ST & MASS AVE STREET BLOCK: Unites Faro Caf\u00e9 (5 Arrow St), BerryLine Frozen Yogurt (3 Arrow St), the landscaped Arrow Street Pocket Park, AND the adjacent 2.5-story colonial building at 1154\u20131158 Mass Ave (Zinneken's Belgian Waffles, Tibets Jinten & Coming Tea)!",
+        "5 Arrow St (Faro Caf\u00e9): Soft limewash white-painted brick interior partition wall separating seating room from espresso bar + small square oak chessboard nook (32 Staunton pieces, digital chess clock, grounded yellow desk lamp & dual birch bookshelves) + 3D Pay-It-Forward cup-sleeve board!",
+        "3 Arrow St (BerryLine): Photo-exact 45\u00b0-chamfered bay window ('3' on top-right corner, 'ICE CREAM + SORBET' chalkboard), left double-windows, grey door + gooseneck lamp, shifted 'berry\ud83c\udf66line' signboard directly over the transparent black-line-art winged froyo-cup mural, 5x2nd & 5x3rd aligned windows & anchored diagonal fire-escape stair!",
+        "1154\u20131158 Mass Ave: Butter-yellow colonial clapboard on red-brick plinth w/ 3 granite entry steps, 8 shuttered 2nd-floor windows, 4 pitched roof dormers & walk-in Zinneken's, Tibets Jinten & Coming Tea shops!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_arrow_st_block/ref_01_sv_faro_patio_left.jpg",
+          "label": "Real 5 Arrow St Red-Brick Neighbor, Faro Courtyard Patio & Service Door"
+        },
+        {
+          "url": "assets/refs/hero_arrow_st_block/ref_02_sv_faro_berryline_full.jpg",
+          "label": "Real Full 3\u20135 Arrow St Faro Caf\u00e9 + BerryLine Clapboard Elevation"
+        },
+        {
+          "url": "assets/refs/hero_arrow_st_block/ref_03_sv_berryline_east_alcove.jpg",
+          "label": "Real 3 Arrow St BerryLine East Mural Patio Alcove, Hedge & Steps"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Full 3\u20135 Arrow St Block",
+          "pos": [
+            -6.617,
+            4.34,
+            29.15
+          ],
+          "target": [
+            -6.217,
+            3.84,
+            9.15
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_faro_bl",
+          "label": "Faro to BerryLine 3/4",
+          "pos": [
+            -16.817,
+            2.84,
+            21.05
+          ],
+          "target": [
+            -4.517,
+            3.44,
+            9.05
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_1154",
+          "label": "1154\u20131158 Mass Ave (Zinneken's)",
+          "pos": [
+            10.483,
+            4.04,
+            -6.95
+          ],
+          "target": [
+            -0.017,
+            4.24,
+            -2.95
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Multi-Shop Interior Cutaway",
+          "pos": [
+            5.983,
+            22.24,
+            25.55
+          ],
+          "target": [
+            -4.017,
+            1.44,
+            1.55
+          ],
+          "slice": 3.39
+        },
+        {
+          "id": "aerial",
+          "label": "Enlarged Arrow St Block Aerial",
+          "pos": [
+            -22.517,
+            18.74,
+            32.05
+          ],
+          "target": [
+            -2.517,
+            3.64,
+            3.05
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_joes_pizza",
+      "name": "Joe's Pizza \u00b7 3 Brattle St (Hero ArchViz)",
+      "rank": 10,
+      "replaces": [],
+      "url": "assets/hero_studio/joes_pizza.glb",
+      "filename": "joes_pizza.glb",
+      "kb": 10078.1,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 10.0/10.0 Gemini 3.1 Pro Pass \u00b7 4K Real Rectified Signboard, Single-Sided Outer-Only Decals & 36 Real Celebrity Frames",
+      "default_slice_y": 3.55,
+      "highlights": [
+        "10.0/10.0 GEMINI 3.1 PRO LAYOUT & EXTERIOR PASS: 4K perspective-rectified real 'Joe's PIZZA SINCE 1975' front & East signboards (100% pixel-faithful gold-beveled 3D logo typography in neutral daylight)!",
+        "STRICTLY SINGLE-SIDED EXTERIOR-ONLY RED GLASS DECALS: Outward-pointing single-face quads (`doubleSided: false`) at eye level on the front doors & East window so red decals face passersby cleanly with ZERO inner-side double-sticker overlap!",
+        "Exact 3 Brattle St & JFK St corner: Bianco Carrara ashlar marble pilaster w/ bush-hammered granite plinth, molded capital, numeral '3', red alarm bell, burgundy scalloped canvas awning & 92 pinnate Boston ferns",
+        "CAD-verified compact L-shaped pizza counter & double-deck Blodgett ovens confined strictly to the back-left quadrant, opening the full Brattle St standing dining hall & marble window bar",
+        "100% preserved 1,690-mesh walk-in interior: 36 distinct REAL cropped celebrity photos + brushed-silver Spider-Man 'THE BEST OF NEW YORK' sign, 8 sculpted 20-inch NY pizzas, dual Coca-Cola coolers, 4 Tiffany stained-glass chandeliers & 5 ruby-to-amber counter pendants"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_joes_pizza/ref_03_ext_corner.jpg",
+          "label": "Real 3 Brattle St Corner & Entrance (Google Maps 4K)"
+        },
+        {
+          "url": "assets/refs/hero_joes_pizza/ref_04_int_empty.jpg",
+          "label": "Real Interior Dining Hall, Marble Bars & Tiffany Lamps"
+        },
+        {
+          "url": "assets/refs/hero_joes_pizza/ref_07_counter_globe.jpg",
+          "label": "Real Pizza Counter, Sneeze Guard & Coca-Cola Coolers"
+        },
+        {
+          "url": "assets/refs/hero_joes_pizza/ref_08_cashier_ta.jpg",
+          "label": "Real Cashier Menu Board (HUPD Patch), Banknotes & Red Pendants"
+        },
+        {
+          "url": "assets/refs/hero_joes_pizza/ref_14_celeb_ta2.jpg",
+          "label": "Real Celebrity Photo Wall & Spider-Man Sign"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_corner",
+          "label": "Brattle Corner 3/4",
+          "pos": [
+            6.9,
+            3.825,
+            6.5
+          ],
+          "target": [
+            0.1,
+            3.625,
+            -1.9
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_front",
+          "label": "Brattle St Front & 4K Logo",
+          "pos": [
+            -2.3,
+            3.925,
+            9.1
+          ],
+          "target": [
+            -2.3,
+            3.725,
+            -0.9
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_wide",
+          "label": "Walk-In Dining Hall",
+          "pos": [
+            2.35,
+            3.025,
+            -2.95
+          ],
+          "target": [
+            -5.7,
+            2.895,
+            -4.05
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter",
+          "label": "Walk-In Pizza Counter",
+          "pos": [
+            -4.95,
+            3.095,
+            -1.95
+          ],
+          "target": [
+            -6.65,
+            2.695,
+            -4.85
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_celeb",
+          "label": "Celebrity Wall & Spider-Man",
+          "pos": [
+            -0.55,
+            3.225,
+            -2.85
+          ],
+          "target": [
+            0.05,
+            3.625,
+            -7.02
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "CAD Floorplan Cutaway",
+          "pos": [
+            -0.7,
+            11.875,
+            5.8
+          ],
+          "target": [
+            -2.5,
+            2.575,
+            -3.8
+          ],
+          "slice": 4.92
+        }
+      ]
+    },
+    {
+      "id": "hero_faro_cafe",
+      "name": "Faro Caf\u00e9 \u00b7 5 Arrow St (Hero ArchViz \u00b7 R12 Partition, 4-Story Exterior & Pay-It-Forward Board)",
+      "rank": 11,
+      "replaces": [],
+      "url": "assets/hero_studio/faro_cafe.glb",
+      "filename": "faro_cafe.glb",
+      "kb": 5800.7,
+      "subtitle": "Blender 5.3 CAD Hero (R12) \u00b7 Transverse Limewash Brick Partition w/ Botanical Print, 4-Story Exterior w/ FACP Plaque & Ladder, Pay-It-Forward Board & Chessboard Nook!",
+      "default_slice_y": 3.15,
+      "highlights": [
+        "ICONIC 3D OAK-FRAMED 'PAY IT FORWARD' CUP-SLEEVE BLACKBOARD (9.5/10 Gemini 3.1 Pro Pass): Mounted right on the cream entrance wall beside the slate-blue 'faro' entry door & glowing green 'EXIT' sign, covered in 18 sculpted 3D angled kraft cardboard coffee cup sleeves pinned w/ brass thumbtacks & handwritten wishes!",
+        "EXPANDED AUTHENTIC SEATING TOPOLOGY: 7 distinct single/2-top round wooden caf\u00e9 tables (4 along the right cream beadboard banquette + 3 across the center, pillar & rear reading aisles) PLUS the dark-walnut communal table, rear birch record credenza & vintage brass standing fan!",
+        "100% non-mirrored 1:1 5 Arrow St neutral-daylight exterior: butter-yellow/cream 3-story clapboard facade, olive-green 'faro' fascia, yellow metal fire-escape balcony, projecting dark-shingled front-right bump-out plant bay ('5'), slate-blue door & brick courtyard patio w/ window bar + 4 white stools & 3 market umbrellas",
+        "LEFT (-X) ESPRESSO & PASTRY BAR: white-painted brick wall, handwritten chalkboard menu, dark shiplap bar w/ honey butcher-block top, sculpted 3D La Marzocco w/ red fleur-de-lis badge, glass pastry case w/ croissants & pink 'DAY-OLD 1/2 OFF' note, 3 forest-green dome pendants & pleated linen prep curtain",
+        "CENTER: square white structural pillar wrapped on all 4 vertical faces in REAL cropped Cambridge community flyers & stickers"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_faro_cafe/ref_02_ext_facade.jpg",
+          "label": "Real 5 Arrow St Facade, Olive 'faro' Fascia, Shingle Bump-Out '5' & Slate-Blue Door"
+        },
+        {
+          "url": "assets/refs/hero_faro_cafe/ref_05_bar_wide.jpg",
+          "label": "Real Left-Wall White Brick, Dark Shiplap Espresso Bar, La Marzocco & Green Pendants"
+        },
+        {
+          "url": "assets/refs/hero_faro_cafe/ref_10_int_bookshelf.jpg",
+          "label": "Real Center Sticker Pillar, Rear Linen Curtain, Freezer & Fire Extinguisher"
+        },
+        {
+          "url": "assets/refs/hero_faro_cafe/ref_12_plants_ladder.jpg",
+          "label": "Real Front-Right Bump-Out Rolling Slatted Wooden Plant Ladder & Rubber Plants"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_facade",
+          "label": "5 Arrow St & Bump-Out '5'",
+          "pos": [
+            1.0,
+            2.49,
+            10.25
+          ],
+          "target": [
+            0.6,
+            2.39,
+            0.45
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_pif",
+          "label": "Pay-It-Forward Cup-Sleeve Board",
+          "pos": [
+            2.25,
+            1.82,
+            -2.0
+          ],
+          "target": [
+            5.02,
+            1.86,
+            -1.03
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_bar",
+          "label": "Left Espresso Bar & Marzocco",
+          "pos": [
+            0.05,
+            1.79,
+            -7.2
+          ],
+          "target": [
+            -2.35,
+            1.49,
+            -1.8
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_pillar",
+          "label": "Sticker Pillar & Linen Curtain",
+          "pos": [
+            1.25,
+            1.72,
+            -1.8
+          ],
+          "target": [
+            -1.85,
+            1.59,
+            -7.15
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_room",
+          "label": "Right Beadboard & 7 Caf\u00e9 Tables",
+          "pos": [
+            -0.55,
+            1.79,
+            -5.3
+          ],
+          "target": [
+            4.85,
+            1.62,
+            -5.3
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Non-Mirrored CAD Cutaway",
+          "pos": [
+            7.6,
+            12.04,
+            7.25
+          ],
+          "target": [
+            0.4,
+            1.14,
+            -3.95
+          ],
+          "slice": 3.39
+        }
+      ]
+    },
+    {
+      "id": "hero_alden_harlow",
+      "name": "Alden & Harlow \u00b7 40 Brattle St (Subterranean Walk-In Restaurant Hero)",
+      "rank": 12,
+      "replaces": [],
+      "url": "assets/hero_studio/alden_harlow.glb",
+      "filename": "alden_harlow.glb",
+      "kb": 2150.5,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 8.5/10 Layout & 9.0/10 Exterior Gemini 3.1 Pro Pass \u00b7 Sunken Red-Umbrella Courtyard, Linear Veined-Marble Bar & Timber Columns!",
+      "default_slice_y": 2.45,
+      "highlights": [
+        "TRUE SUBTERRANEAN 40 BRATTLE ST ARCHITECTURE (8.5/10 Layout & 9.0/10 Exterior Gemini 3.1 Pro Pass): Historic Brattle Hall red-brick lower shell & sunken brick courtyard patio (Z = -1.15 m) accessed via 6 descending granite steps behind black wrought-iron railings!",
+        "ICONIC COURTYARD PATIO: Dark charcoal-black 'ALDEN & HARLOW' entrance awning, projecting matte-black hexagonal 'AH' blade sign, open-frame transparent glass double doors, 3 vivid red Campari-style octagonal umbrellas, 2 stainless mushroom patio heaters, cedar boxwood planters & sculpted 4-legged Parisian bistro chairs!",
+        "LONG STRAIGHT LINEAR VEINED-MARBLE COCKTAIL BAR: Carrara/Bardiglio PBR veined marble counter w/ brass foot rail, 9 sculpted iron-and-leather barstools w/ brass footrest rings, stainless shakers, stemmed coupe glasses & 48 lathe-turned 3D glass spirit bottles across 3 backlit subway-tile shelves!",
+        "HEAVY VERTICAL-GRAIN DOUGLAS-FIR TIMBER COLUMNS & BEAMS: 6 massive exposed timber columns on iron shoes supporting rustic timber ceiling beams, angled -18\u00b0 glass skylight conservatory, exposed spiral steel HVAC duct & 8 blown-glass globe pendants!",
+        "OPEN CHEF'S KITCHEN PASS & SIGNATURE NEONS: Black-steel hanging shelves holding 20 brass-lid pickled-produce mason jars cleanly below the unobstructed glowing pink neon 'BROWN'S BAR-B-Q' pig sign + tufted tan leather banquettes beneath the glowing red neon 'PACKAGE / WHISKEY' sign!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_alden_harlow/ref_07_alden_harlow_patio.jpg",
+          "label": "Real Alden & Harlow Red-Umbrella Brick Courtyard Patio & Stainless Heaters"
+        },
+        {
+          "url": "assets/refs/hero_alden_harlow/ref_08_alden_harlow_brattle_sign.jpg",
+          "label": "Real Alden & Harlow Matte-Black Hexagonal 'AH' Blade Sign & Entrance"
+        },
+        {
+          "url": "assets/refs/hero_alden_harlow/ref_09_alden_harlow_bar.jpg",
+          "label": "Real Interior: Linear Marble Cocktail Bar, Timber Columns, BROWN'S BAR-B-Q & PACKAGE WHISKEY Neons"
+        },
+        {
+          "url": "assets/refs/hero_alden_harlow/ref_10_alden_harlow_dining.jpg",
+          "label": "Real Subterranean Dining Room, Exposed Beams & Multi-Pane Conservatory Windows"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_patio",
+          "label": "Sunken Red-Umbrella Patio",
+          "pos": [
+            -3.8,
+            3.71,
+            14.715
+          ],
+          "target": [
+            0.0,
+            1.71,
+            2.315
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_bar",
+          "label": "Linear Marble Bar & BROWN'S BBQ",
+          "pos": [
+            -1.2,
+            1.86,
+            -0.285
+          ],
+          "target": [
+            2.2,
+            1.76,
+            -6.285
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_dining",
+          "label": "Dining Room & PACKAGE WHISKEY",
+          "pos": [
+            0.6,
+            1.81,
+            -0.685
+          ],
+          "target": [
+            -4.8,
+            1.86,
+            -5.685
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Subterranean CAD Cutaway",
+          "pos": [
+            -9.5,
+            14.81,
+            12.415
+          ],
+          "target": [
+            0.0,
+            1.31,
+            -2.585
+          ],
+          "slice": 3.76
+        }
+      ]
+    },
+    {
+      "id": "hero_palmer_bofa",
+      "name": "Bank of America Financial Center \u00b7 1408\u20131414 Mass Ave (Modernist GSD Rebuild)",
+      "rank": 13,
+      "replaces": [
+        "bldg_0805"
+      ],
+      "url": "assets/hero_studio/palmer_bofa.glb",
+      "filename": "palmer_bofa.glb",
+      "kb": 3370.4,
+      "subtitle": "Blender 5.3 Ground-Up Modernist Rebuild \u00b7 Vertical-Ribbed Limestone Grid, Cantilevered Canopy, X-Curved Vault Ceiling & Real Charles River Photo Mural!",
+      "default_slice_y": 4.35,
+      "highlights": [
+        "GROUND-UP MODERNIST 1408\u20131414 MASS AVE REBUILD: 6 tall silver-aluminum glass bays separated by 7 pale limestone columns, cantilevered flat white-soffit entrance canopy crowned by 3D navy 'BANK OF AMERICA' + interwoven 6-stripe flag, gold '1414' numerals & 3 upper vertical-ribbed limestone louver stories!",
+        "AUTHENTIC HARVARD SQUARE STREETSCAPE: 2-faced ornate dark-green Harvard Square pedestal street clock, royal-blue USPS collection mailbox, galvanized sidewalk bike rack, granite bollards, column boxwood planters & curved red-brick circular planter w/ black iron hoop fence at the Coop seam!",
+        "THROUGH-WINDOW WALK-IN MODERNIST INTERIOR: Sweeping X-curved matte-white acoustic vault ceiling (ZERO z-clip!), floor-grounded glowing blue '$500' window totems, speckled warm terrazzo floor, dark navy accent wall featuring the REAL cropped Charles River / Eliot House photographic skyline mural, crimson & black bench sofa, 3 molded crimson swivel chairs, cylinder coffee tables + Jenga stack & stanchion-grounded glass stairwell descending downstairs!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_palmer_bofa/bofa_front_ext.jpg",
+          "label": "Real 1414 Mass Ave Modernist Bank of America Facade, Canopy, Street Clock, USPS Box & Bike Rack"
+        },
+        {
+          "url": "assets/refs/hero_palmer_bofa/bofa_interior_1.jpg",
+          "label": "Real Modernist Lounge: Curved White Vault Ceiling, Dark Navy Charles River Mural Wall & Red Sofas"
+        },
+        {
+          "url": "assets/refs/hero_palmer_bofa/bofa_interior_2.jpg",
+          "label": "Real Banking Hall Columns, Concierge Podium & Glass Stairwell Balustrade"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "1414 Mass Ave Modernist Front",
+          "pos": [
+            0.0,
+            5.24,
+            22.6
+          ],
+          "target": [
+            0.0,
+            7.24,
+            2.9
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_lounge",
+          "label": "Charles River Mural & Red Lounge",
+          "pos": [
+            3.4,
+            3.09,
+            -7.5
+          ],
+          "target": [
+            7.1,
+            3.19,
+            -0.4
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_hall",
+          "label": "Banking Hall & Descending Stairs",
+          "pos": [
+            1.8,
+            3.09,
+            -9.7
+          ],
+          "target": [
+            -2.6,
+            3.29,
+            -1.4
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Banking Hall CAD Cutaway",
+          "pos": [
+            -13.9,
+            17.94,
+            15.6
+          ],
+          "target": [
+            0.0,
+            2.64,
+            -5.1
+          ],
+          "slice": 5.79
+        }
+      ]
+    },
+    {
+      "id": "hero_charles_schwab_1426",
+      "name": "Charles Schwab / College House \u00b7 1416\u20131430 Mass Ave (Standalone GSD Hero)",
+      "rank": 14,
+      "replaces": [],
+      "url": "assets/hero_studio/charles_schwab_1426.glb",
+      "filename": "charles_schwab_1426.glb",
+      "kb": 3807.4,
+      "subtitle": "Blender 5.3 Standalone GSD CAD Hero (R6 \u00b7 Zero Floating Geometry) \u00b7 5 Blind + 4 Glass 2F Bays, Red Fire Bell, Slate Mansard & Walk-In Brokerage Lobby!",
+      "default_slice_y": 4.35,
+      "highlights": [
+        "HISTORIC 1416\u20131430 MASS AVE COLLEGE HOUSE SOUTH WING (R6 Verified `has_floating_geometry == False`): Chunky limestone ground-floor piers & continuous lintel framing recessed dark-aluminum storefronts, charcoal 'charles SCHWAB' fascia, bolted blade sign, & red fire alarm bell anchored directly on red brick (`Z = 5.55 m`)!",
+        "EXACT STREET VIEW UPPER FENESTRATION (Gemini Verified `matches: true`): Cambridge red brick w/ 5 historic recessed blind 2nd-floor window bays + 4 open dark-green 2-over-2 sash windows w/ wall-rosette anchored dark-green window rails, 9 open 3rd-floor sash windows, & steep charcoal-slate Mansard roof w/ dormers!",
+        "FULL WALK-IN BROKERAGE INTERIOR: Sculpted reception podium w/ 3D panel molding & glowing Schwab quote wall, consultation conference desks, AND authentic Cambridge wood-and-glass interior staircase w/ 30 turned balusters!",
+        "SIDEWALK PROPS: Double-globe black historic Cambridge streetlamp w/ twin overflowing pink flower baskets, Cambridge fire hydrant & 4 black square planters filled w/ outward-fanning ornamental fountain grass!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_charles_schwab_1426/massave_neighbor_1416_front.jpg",
+          "label": "Real 1416\u20131430 Mass Ave Charles Schwab / College House Front Elevation"
+        },
+        {
+          "url": "assets/refs/hero_charles_schwab_1426/massave_neighbor_1416_angle.jpg",
+          "label": "Real 1416\u20131430 Mass Ave Street View Angle & Mansard Roof"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "1416\u20131430 Mass Ave Front",
+          "pos": [
+            0.0,
+            5.44,
+            26.525
+          ],
+          "target": [
+            0.0,
+            8.04,
+            2.325
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_entry",
+          "label": "1426 Entry & Fire Bell",
+          "pos": [
+            2.1,
+            2.19,
+            8.725
+          ],
+          "target": [
+            2.1,
+            2.29,
+            1.325
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_angle",
+          "label": "Blade Sign & Mansard 3/4",
+          "pos": [
+            10.5,
+            2.49,
+            9.725
+          ],
+          "target": [
+            2.2,
+            2.89,
+            2.125
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_reception",
+          "label": "Walk-In Reception & Quote",
+          "pos": [
+            1.4,
+            1.79,
+            0.325
+          ],
+          "target": [
+            -0.4,
+            1.89,
+            -3.275
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_stair",
+          "label": "Cambridge Baluster Stair",
+          "pos": [
+            1.2,
+            1.79,
+            0.375
+          ],
+          "target": [
+            4.2,
+            1.99,
+            -2.875
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Brokerage CAD Cutaway",
+          "pos": [
+            10.0,
+            16.74,
+            13.025
+          ],
+          "target": [
+            0.5,
+            1.44,
+            -2.975
+          ],
+          "slice": 4.59
+        }
+      ]
+    },
+    {
+      "id": "hero_one_brattle_optical",
+      "name": "32 Brattle Street \u00b7 GNC + Eastern Bank \u00b7 One Brattle Square (Standalone GSD Hero)",
+      "rank": 15,
+      "replaces": [],
+      "url": "assets/hero_studio/one_brattle_optical.glb",
+      "filename": "one_brattle_optical.glb",
+      "kb": 2765.3,
+      "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 2-Story Pale Limestone Commercial Base, 3rd-Story Cambridge Red Brick & Walk-In GNC / Eastern Bank Interiors!",
+      "default_slice_y": 4.55,
+      "highlights": [
+        "EXACT 32 BRATTLE STREET CORNER BUILDING (DIRECTLY ACROSS THE ALLEY FROM 40 BRATTLE HALL): Dark speckled granite plinth, 2-story pale honed warm limestone cladding across 5 wide brushed-aluminum glass storefront & office bays, plus recessed corner alley passage!",
+        "AUTHENTIC SIGNAGE & VISIBLE WALK-IN INTERIORS: Bold red 'GNC / GENERAL NUTRITION CENTER' sign over bright supplement shelving racks & crimson accent wall, beside cobalt-blue wave emblem + 'Eastern Bank' sign over glowing blue ATM kiosks & teller counter!",
+        "3RD-STORY CAMBRIDGE RED BRICK & STREETSCAPE: Classic Flemish red-brick 3rd story pierced by 10 evenly spaced limestone-trimmed windows, continuous limestone roof cornice & 2 historic black fluted Cambridge crossbar streetlamps!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_one_brattle_optical/one_brattle_optical_facade.jpg",
+          "label": "Real 32 Brattle Street (GNC + Eastern Bank) Directly Across the Pedestrian Alley from 40 Brattle Hall"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "32 Brattle St Front Elevation",
+          "pos": [
+            2.8,
+            4.35,
+            23.665
+          ],
+          "target": [
+            2.8,
+            6.35,
+            2.965
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_alley",
+          "label": "Eastern Bank & Alley Corner",
+          "pos": [
+            16.4,
+            3.75,
+            16.665
+          ],
+          "target": [
+            7.4,
+            4.95,
+            2.665
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_shops",
+          "label": "Walk-In GNC & Eastern Bank",
+          "pos": [
+            3.4,
+            2.7,
+            11.665
+          ],
+          "target": [
+            3.9,
+            2.55,
+            -0.835
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_zinnekens_1154",
+      "name": "1154\u20131158 Mass Ave \u00b7 Zinneken's Waffles + Tibets Jinten + Coming Tea (Standalone GSD Hero)",
+      "rank": 16,
+      "replaces": [],
+      "url": "assets/hero_studio/zinnekens_1154.glb",
+      "filename": "zinnekens_1154.glb",
+      "kb": 2037.6,
+      "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 2.5-Story Colonial Clapboard on Brick Plinth, 4 Roof Dormers, 8 Shuttered Windows & 3 Walk-In Shops!",
+      "default_slice_y": 3.45,
+      "highlights": [
+        "EXACT 1154\u20131158 MASS AVE COLONIAL NEIGHBOR BEHIND BERRYLINE: 2.5-story butter-yellow horizontal clapboard on red-brick foundation plinth w/ 1-story left side wing, 3 dressed granite steps up to raised shop thresholds, 8 2nd-floor windows w/ 16 non-overlapping charcoal shutters & 4 pitched roof dormers!",
+        "3 AUTHENTIC WALK-IN HARVARD SQUARE SHOPS: Zinneken's Belgian Waffles (glowing neon + waffle display counter), Tibets Jinten (brass singing bowls & Himalayan artifacts), and Coming Tea (bracketed round blade sign, glowing 'OPEN' neon & bubble-tea menu showcase)!"
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "1154\u20131158 Mass Ave Front",
+          "pos": [
+            0.6,
+            3.64,
+            18.46
+          ],
+          "target": [
+            0.6,
+            4.44,
+            -0.24
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_angle",
+          "label": "Coming Tea & Dormers 3/4",
+          "pos": [
+            15.1,
+            3.44,
+            13.46
+          ],
+          "target": [
+            2.1,
+            4.04,
+            -0.54
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "3-Shop Walk-In Cutaway",
+          "pos": [
+            -9.4,
+            15.24,
+            13.96
+          ],
+          "target": [
+            0.6,
+            1.44,
+            -4.54
+          ],
+          "slice": 3.69
+        }
+      ]
+    },
+    {
+      "id": "hero_topdrawer",
+      "name": "Topdrawer \u00b7 5 Brattle St (Hero ArchViz)",
+      "rank": 17,
+      "replaces": [],
+      "url": "assets/hero_studio/topdrawer.glb",
+      "filename": "topdrawer.glb",
+      "kb": 4358.6,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 9.0/10 Layout & 9.8/10 Exterior \u00b7 Blonde Chevron Slipper Wall, Fountain-Pen Ink Station & \u6700\u4e0a Kanji Lightbox",
+      "default_slice_y": 3.85,
+      "highlights": [
+        "Exact 5 Brattle St Abbot Building storefront: flush matte-black fascia w/ spaced lowercase 'topdrawer' lettering, gold transom '5', metallic gold window decals, raised projecting blade sign & staggered Bianco Carrara ashlar 'BRATTLE BUILDING' pier w/ red alarm bell & brass standpipe",
+        "Walk-in Japanese-inspired stationery & carry boutique: warm honey wide-plank oak flooring, continuous forest-green built-in credenza & shelving along the West wall stocked w/ Japanese canvas totes, eyeglasses, bentos & pens + antique 4-door glass apothecary cabinet",
+        "Physical-seam 4-panel blonde chevron oak East feature wall displaying 24 sculpted curved-toe Japanese house shoes on floating white metal shelves",
+        "Dedicated Fountain-Pen & Bottled Ink Testing Station: 18 faceted glass ink bottles on cantilevered black shelves, swatch-tested open lay-flat notebooks, marble pen trays w/ gold-nib fountain pens, 32-segment glowing amber mushroom lamp & framed Octopus / TINO PEN prints",
+        "Rear checkout counter framed by glowing '\u6700\u4e0a' (Saijo) kanji lightbox, vintage biplane landscape artwork, clear blown-glass globe pendants, central oak merchandise tables w/ cylindrical waxed-canvas weekender bag & framed rear stockroom corridor"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_topdrawer/ref_01_ext_storefront.jpg",
+          "label": "Real 5 Brattle St Matte-Black Storefront & Brattle Building Pier"
+        },
+        {
+          "url": "assets/refs/hero_topdrawer/ref_02_int_wide_front.jpg",
+          "label": "Real Interior Wide View: Chevron Slippers, Tables & Green Shelving"
+        },
+        {
+          "url": "assets/refs/hero_topdrawer/ref_03_int_counter_saijo.jpg",
+          "label": "Real Rear Checkout Counter, \u6700\u4e0a Lightbox, Biplane Print & Apothecary"
+        },
+        {
+          "url": "assets/refs/hero_topdrawer/ref_04_int_ink_pen_wall.jpg",
+          "label": "Real Fountain-Pen Testing Counter, Ink Bottles & Mushroom Lamp"
+        },
+        {
+          "url": "assets/refs/hero_topdrawer/ref_05_int_rear_slippers.jpg",
+          "label": "Real Blonde Chevron Oak House-Shoe Wall & Eyewear Display"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "5 Brattle St Storefront",
+          "pos": [
+            -0.15,
+            2.21,
+            12.475
+          ],
+          "target": [
+            -0.05,
+            2.21,
+            4.475
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_wide",
+          "label": "Walk-In Boutique Hall",
+          "pos": [
+            -1.15,
+            1.78,
+            3.425
+          ],
+          "target": [
+            -0.15,
+            1.71,
+            -5.125
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter",
+          "label": "Checkout & \u6700\u4e0a Lightbox",
+          "pos": [
+            -0.95,
+            1.74,
+            -1.175
+          ],
+          "target": [
+            -0.15,
+            1.91,
+            -7.125
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_ink",
+          "label": "Fountain-Pen & Ink Wall",
+          "pos": [
+            0.15,
+            1.68,
+            -2.275
+          ],
+          "target": [
+            2.05,
+            1.88,
+            -3.975
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_slippers",
+          "label": "Chevron Slipper Wall",
+          "pos": [
+            -0.15,
+            1.74,
+            -1.475
+          ],
+          "target": [
+            2.0,
+            1.64,
+            1.825
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "CAD Boutique Cutaway",
+          "pos": [
+            -6.3,
+            12.36,
+            11.175
+          ],
+          "target": [
+            -0.3,
+            1.16,
+            -1.125
+          ],
+          "slice": 4.01
+        }
+      ]
+    },
+    {
+      "id": "hero_cardullos",
+      "name": "Cardullo's Gourmet Shoppe \u00b7 6 Brattle St (Hero ArchViz)",
+      "rank": 18,
+      "replaces": [],
+      "url": "assets/hero_studio/cardullos.glb",
+      "filename": "cardullos.glb",
+      "kb": 5849.4,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 12 Real Photos \u00b7 9.5/10 Layout & 9.5/10 Exterior \u00b7 Splayed Vestibules, Curved Deli/Cookie Cases & Illuminated Wine Coolers",
+      "default_slice_y": 3.85,
+      "highlights": [
+        "Iconic 6 Brattle St storefront: sloped crimson 'Cardullo's Gourmet Shoppe' awning w/ flush triangular side wings, black valance ('Beer Wine Cheese Gifts Deli'), 12 warm string lights, deeply recessed funnel-splayed twin glass vestibules flanking the white marble '6 / CARDULLO'S SINCE 1950' pier, A-frame chalkboard & sidewalk French bistro sets",
+        "Walk-in Harvard Square gourmet market: sweeping 8-segment smooth curved-glass MARC cookie case (sculpted M&M & chocolate-drizzle cookies!) + twin curved-glass deli & artisanal cheese cases w/ internal LED strips, digital counter scale, red neon 'SQUARE'S BEST DELI' & wooden craft-beer crates",
+        "West gourmet wall & center chrome-wire gondola stocked w/ varied 3D coffee tins, European chocolate boxes, olive oil bottles & gourmet jars beneath glowing green neon 'TEA & COFFEE' sign",
+        "Open wire-grid black iron wine racks, UV-mapped 'LOVEBLOCK PINOT NOIR' reserve wine crates, hollow 5-door illuminated rear wine cooler & 3-door East 'Cold Beverages' glass cooler revealing 140+ colorful 3D bottles",
+        "Warm maple hardwood flooring, twin brass 5-blade ceiling fans, track lights & authentic orange rear staff door"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_cardullos/ref_01_ext_awning_plaque.jpg",
+          "label": "Real 6 Brattle St Crimson Awning, Marble Pier '6' & Splayed Vestibules"
+        },
+        {
+          "url": "assets/refs/hero_cardullos/ref_04_int_cookie_deli_case.jpg",
+          "label": "Real Curved-Glass MARC Cookie & Deli Cases + Beer Crates"
+        },
+        {
+          "url": "assets/refs/hero_cardullos/ref_05_int_wide_front_to_back.jpg",
+          "label": "Real Interior Wide View: Gondolas, Deli Counter & Rear Wine Coolers"
+        },
+        {
+          "url": "assets/refs/hero_cardullos/ref_08_int_tea_coffee_wall.jpg",
+          "label": "Real West Gourmet Chrome Shelving & Green Neon TEA & COFFEE"
+        },
+        {
+          "url": "assets/refs/hero_cardullos/ref_09_int_wine_coolers_rear.jpg",
+          "label": "Real Illuminated 5-Door Rear Wine Coolers, Iron Racks & Orange Door"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "6 Brattle St Awning & Patio",
+          "pos": [
+            -0.6,
+            2.31,
+            13.28
+          ],
+          "target": [
+            0.0,
+            2.21,
+            4.28
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_wide",
+          "label": "Walk-In Market Wide",
+          "pos": [
+            -0.45,
+            1.88,
+            3.13
+          ],
+          "target": [
+            0.15,
+            1.81,
+            -6.02
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_deli",
+          "label": "Curved Deli & Cookie Cases",
+          "pos": [
+            0.25,
+            1.71,
+            2.38
+          ],
+          "target": [
+            2.85,
+            1.51,
+            -2.12
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_wine",
+          "label": "Rear Wine & Cold Coolers",
+          "pos": [
+            -0.65,
+            1.81,
+            -4.12
+          ],
+          "target": [
+            1.45,
+            1.61,
+            -7.72
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_gourmet",
+          "label": "West Gourmet & Tea Wall",
+          "pos": [
+            0.55,
+            1.81,
+            -0.72
+          ],
+          "target": [
+            -3.8,
+            1.76,
+            -3.12
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "CAD Market Cutaway",
+          "pos": [
+            -7.8,
+            13.96,
+            12.28
+          ],
+          "target": [
+            0.0,
+            1.16,
+            -2.12
+          ],
+          "slice": 4.01
+        }
+      ]
+    },
+    {
+      "id": "hero_tatte_bakery",
+      "name": "Tatte Bakery & Cafe \u00b7 1288 Mass Ave (Hero ArchViz)",
+      "rank": 19,
+      "replaces": [],
+      "url": "assets/hero_studio/tatte_bakery.glb",
+      "filename": "tatte_bakery.glb",
+      "kb": 8102.5,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 24 Real Photos \u00b7 7 Gemini 3.1 Pro Rounds \u00b7 Exact 90\u00b0 Right-Wall Espresso Bar, ATO Clock & HARVARD SQUARE Mosaic",
+      "default_slice_y": 3.85,
+      "highlights": [
+        "Exact 3-bay 1288 Mass Ave granite post-and-lintel arcade w/ seamless cream 'Tatte BAKERY & CAFE' fascia signs, ivy window planter, wrought-iron scrollwork blade sign & '1288' paneled door",
+        "Red-brick Mass Ave patio w/ 3 warm-white octagonal market umbrellas, wooden-slat bistro tables & chairs, and twin-globe Harvard Sq streetlamp",
+        "CAD-verified TWO perpendicular 90\u00b0 counters: Counter #1 dark-walnut espresso bar turned 90\u00b0 along the +X right wall w/ twin mirror-chrome La Marzocco machines, 3 grinders, 6x6 white square tile wall, framed 'HARVARD SQUARE' mosaic, raised diagonal black steel staircase & hanging double-sided 'ATO' station clock",
+        "Counter #2 white subway-tile & reclaimed-oak pastry/ordering counter along the back wall behind 2 white-brick columns ('ONLINE ORDER PICK UP'), 5 black dome pendants, 'DRINKS' chalkboard & divided-light bakery kitchen glass",
+        "Signature diagonal black-and-white penny-hex mosaic floor, curved-fan Hungarian bakery scale, oak apothecary cookie drawers & 60+ sculpted croissants, kouign-amann & cake domes",
+        "5-plank reclaimed-oak communal harvest table under warm golden tungsten pendant light pools"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_tatte_bakery/ref_01_ext_gmaps_wide.jpg",
+          "label": "Real 1288 Mass Ave Full Storefront & White Umbrellas"
+        },
+        {
+          "url": "assets/refs/hero_tatte_bakery/ref_02_ext_gmaps_front.jpg",
+          "label": "Real 1288 Entrance Door, Raised Tatte Signs & Blade Sign"
+        },
+        {
+          "url": "assets/refs/hero_tatte_bakery/ref_09_int_entry.jpg",
+          "label": "Real Dining Hall, Corrugated Ceiling, Harvest Table & Hex Floor"
+        },
+        {
+          "url": "assets/refs/hero_tatte_bakery/ref_12_pastry_croissants.jpg",
+          "label": "Real Oak Apothecary Drawers, Fan Scale & Croissant Counter"
+        },
+        {
+          "url": "assets/refs/hero_tatte_bakery/ref_16_espresso_station.jpg",
+          "label": "Real 90\u00b0 Espresso Bar, ATO Clock & HARVARD SQUARE Mosaic"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Mass Ave 3-Bay Front",
+          "pos": [
+            0.15,
+            2.97,
+            13.36
+          ],
+          "target": [
+            0.15,
+            2.87,
+            -0.44
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_patio",
+          "label": "Patio & Blade Sign 3/4",
+          "pos": [
+            -10.05,
+            2.77,
+            9.96
+          ],
+          "target": [
+            0.95,
+            2.47,
+            -0.04
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_hall",
+          "label": "Walk-In Dining Hall",
+          "pos": [
+            -5.9,
+            1.94,
+            -1.39
+          ],
+          "target": [
+            5.15,
+            2.07,
+            -2.99
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_pastry",
+          "label": "Back Pastry & Ordering Bar",
+          "pos": [
+            3.67,
+            1.94,
+            -2.69
+          ],
+          "target": [
+            -1.7,
+            1.7,
+            -5.49
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_espresso",
+          "label": "90\u00b0 Espresso Bar, ATO & HSQ",
+          "pos": [
+            2.2,
+            1.84,
+            -2.89
+          ],
+          "target": [
+            7.05,
+            2.14,
+            -2.89
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "CAD Floorplan Cutaway",
+          "pos": [
+            0.0,
+            12.82,
+            8.26
+          ],
+          "target": [
+            0.0,
+            1.32,
+            -4.24
+          ],
+          "slice": 4.07
+        }
+      ]
+    },
+    {
+      "id": "hero_harvard_coop",
+      "name": "The Harvard Coop \u00b7 1400 Mass Ave (Hero ArchViz)",
+      "rank": 20,
+      "replaces": [
+        "bldg_0804",
+        "bldg_0807",
+        "bldg_0825",
+        "bldg_0931"
+      ],
+      "url": "assets/hero_studio/harvard_coop.glb",
+      "filename": "harvard_coop.glb",
+      "kb": 12299.1,
+      "subtitle": "Blender 5.3 CAD Hero (R14 \u00b7 0 Collisions \u00b7 8.0 Iconic Score) \u00b7 Pier-Anchored Flagpoles, 2K Georgian Brick & Dark Walnut, Coffered Atrium & 3D Bookshelves!",
+      "default_slice_y": 7.6,
+      "highlights": [
+        "Exact 1400 Mass Ave Georgian Revival Flemish-bond red-brick & Indiana limestone facade w/ 4 fluted white portico columns, carved 'HARVARD COOPERATIVE SOCIETY' entablature, curved segmental stone pediment over the 2nd-floor balcony window, verdigris pediment clock, 3 cornice floodlights & angled crimson 'H' flags",
+        "Cleanly projecting cream-and-gold double-rail 'THE COOP / HARVARD' hanging portico sign mounted strictly below the entablature w/ exact guy-rods (ZERO clipping!), plus glass left display window ('FDC') & dark black-marble recessed right side doorway",
+        "Deep recessed coffered Classical portico w/ TWO PERPENDICULAR (90\u00b0) dark-walnut glass showcase windows stocked w/ official thecoop.com hoodies, bears, mugs, totes, upright Veritas pennants & mathematically centered 'THE HARVARD COOP \u00b7 EST. 1882' plaques",
+        "Walk-in 2-story 8-column Classical Ionic Atrium w/ dark-walnut column bases, crimson Veritas banners, terracotta center runner, circular info desk & vertical crimson 'THE COOP \u00b7 HARVARD' directory tower",
+        "Sweeping curved double grand staircases ascending to complete 360\u00b0 wraparound 2nd-floor bookstore balconies lined w/ Harvard School heraldic shields & colorful 3D bookshelves"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_harvard_coop/ref_01_sv_straight_front.jpg",
+          "label": "Real 1400 Mass Ave Straight Front, Hanging Sign & Curved Center Pediment"
+        },
+        {
+          "url": "assets/refs/hero_harvard_coop/ref_03_sv_right_34_plaza.jpg",
+          "label": "Real Right 3/4 Plaza View, Segmental Pediment & Black Marble Side Door"
+        },
+        {
+          "url": "assets/refs/hero_harvard_coop/ref_05_closeup_portico_sign.jpg",
+          "label": "Real Close-Up of Projecting 'THE COOP / HARVARD' Portico Sign"
+        },
+        {
+          "url": "assets/refs/hero_harvard_coop/ref_03_vestibule_perp_windows.jpg",
+          "label": "Real Recessed Coffered Portico & Perpendicular 90\u00b0 Walnut Showcases"
+        },
+        {
+          "url": "assets/refs/hero_harvard_coop/ref_04_atrium_8cols_stairs.jpg",
+          "label": "Real 8-Column Ionic Atrium & Sweeping Curved Double Grand Stairs"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_facade",
+          "label": "Mass Ave Georgian Facade",
+          "pos": [
+            0.6,
+            5.07,
+            26.35
+          ],
+          "target": [
+            0.0,
+            6.07,
+            5.65
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_sign",
+          "label": "Portico Sign 3/4 (Zero Clip)",
+          "pos": [
+            -5.8,
+            2.57,
+            15.05
+          ],
+          "target": [
+            1.2,
+            3.87,
+            6.45
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_vestibule",
+          "label": "Recessed Portico & Oculus",
+          "pos": [
+            0.0,
+            2.07,
+            10.1
+          ],
+          "target": [
+            0.0,
+            2.27,
+            2.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_win_left",
+          "label": "90\u00b0 Left Walnut Showcase",
+          "pos": [
+            1.65,
+            1.87,
+            4.3
+          ],
+          "target": [
+            -4.45,
+            1.84,
+            4.1
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_win_right",
+          "label": "90\u00b0 Right Walnut Showcase",
+          "pos": [
+            -1.65,
+            1.87,
+            4.3
+          ],
+          "target": [
+            4.45,
+            1.84,
+            4.1
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_atrium",
+          "label": "8-Col Atrium & Curved Stairs",
+          "pos": [
+            0.0,
+            3.87,
+            0.9
+          ],
+          "target": [
+            0.0,
+            3.07,
+            -11.65
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "CAD Atrium Cutaway",
+          "pos": [
+            0.0,
+            21.72,
+            20.35
+          ],
+          "target": [
+            0.0,
+            2.02,
+            -3.95
+          ],
+          "slice": 7.82
+        }
+      ]
+    },
+    {
+      "id": "hero_harvard_book_store",
+      "name": "Harvard Book Store \u00b7 1256 Mass Ave / Hampden Hall (Hero ArchViz)",
+      "rank": 21,
+      "replaces": [
+        "bldg_0890"
+      ],
+      "url": "assets/hero_studio/harvard_book_store.glb",
+      "filename": "harvard_book_store.glb",
+      "kb": 2895.0,
+      "subtitle": "Blender 5.3 2-Level CAD Hero \u00b7 1902 Hampden Hall Corner, Deep Splayed Vestibule, Staff Recommendations & Walk-In Used Books Basement!",
+      "default_slice_y": 4.05,
+      "highlights": [
+        "1902 Hampden Hall Mass Ave & Plympton St corner facade: rusticated banded Indiana limestone 1st\u20132nd stories, red-brick 3rd\u20134th stories w/ alternating limestone corner quoins, keystoned double windows & ornate black wrought-iron 3rd-floor balconies",
+        "Wrap-around charcoal-black wood storefront w/ gold serif 'Harvard Book Store' fascia on Mass Ave & Plympton St, scrolled brackets, twin hanging black-and-gold oval 'Est. 1932' blade signs, deeply recessed splayed glass Mass Ave vestibule & unobstructed crimson 'New in Paperback' / 'New in Hardcover' oval decals over 36 face-out 3D display books",
+        "Walk-in Main Floor: warm oak hardwood floors, rough-cut Plympton St granite piers, long front-to-back double-sided oak browsing aisles w/ 3D shelf ledges & featured end-cap books, rolling library ladder, hanging black-and-gold oval section signs ('New in Fiction', 'Sociology', 'European & World History'), ceiling fans & black stepped 'Staff Recommendations' stand w/ handwritten review cards",
+        "Walk-in Lower Used Books & Remainders Basement (z = -2.85..0.0 m) connected by the compact right-side Plympton St staircase under the bold crimson 'Used Books & More / Remainders Downstairs' sign: white plaster ceiling, exposed pipes, round columns, birch Remainder display tables under oval 'Remainders 40%-80% Off List' signs & wall-to-wall used stacks",
+        "Honest Interior Policy: rear staff receiving room door clearly marked with a mounted CAD plaque"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_harvard_book_store/ref_01_ext_massave_front.jpg",
+          "label": "Real 1256 Mass Ave Storefront, Gold Fascia & Paperback/Hardcover Windows"
+        },
+        {
+          "url": "assets/refs/hero_harvard_book_store/ref_02_ext_plympton_corner.jpg",
+          "label": "Real 1902 Hampden Hall Corner, Twin Oval Blade Signs & Wrought-Iron Balconies"
+        },
+        {
+          "url": "assets/refs/hero_harvard_book_store/ref_03_int_aisles_ovals.jpg",
+          "label": "Real Main Floor Long Browsing Aisles, Oval Section Signs & Ceiling Fans"
+        },
+        {
+          "url": "assets/refs/hero_harvard_book_store/ref_04_int_staff_recommendations.jpg",
+          "label": "Real Black Stepped 'Staff Recommendations' Stand & Review Cards"
+        },
+        {
+          "url": "assets/refs/hero_harvard_book_store/ref_05_int_used_books_stairs.jpg",
+          "label": "Real Right-Side Staircase & Crimson 'Used Books & More' Sign"
+        },
+        {
+          "url": "assets/refs/hero_harvard_book_store/ref_06_int_remainders_basement.jpg",
+          "label": "Real Lower Used Books & Remainders Basement Tables & Columns"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "1256 Mass Ave & Vestibule",
+          "pos": [
+            -5.875,
+            5.38,
+            15.8
+          ],
+          "target": [
+            -2.775,
+            5.28,
+            2.8
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_corner",
+          "label": "Hampden Hall & Blade Signs",
+          "pos": [
+            12.125,
+            6.88,
+            16.1
+          ],
+          "target": [
+            -0.475,
+            7.68,
+            1.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_aisles",
+          "label": "Walk-In Aisles & Oval Signs",
+          "pos": [
+            -2.925,
+            4.71,
+            1.55
+          ],
+          "target": [
+            -2.975,
+            4.91,
+            -8.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_staff",
+          "label": "Staff Recs & Basement Stairs",
+          "pos": [
+            -1.425,
+            4.65,
+            0.35
+          ],
+          "target": [
+            1.275,
+            4.48,
+            -2.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_basement",
+          "label": "Used Books Basement",
+          "pos": [
+            -0.825,
+            1.73,
+            1.75
+          ],
+          "target": [
+            -4.125,
+            1.33,
+            -4.9
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "2-Level CAD Cutaway",
+          "pos": [
+            -14.175,
+            17.53,
+            14.1
+          ],
+          "target": [
+            -2.475,
+            3.63,
+            -3.2
+          ],
+          "slice": 7.08
+        }
+      ]
+    },
+    {
+      "id": "hero_out_of_town_news",
+      "name": "Out of Town News \u00b7 Harvard Square Kiosk (0 Harvard Sq \u00b7 Hero ArchViz)",
+      "rank": 22,
+      "replaces": [
+        "bldg_0720"
+      ],
+      "url": "assets/hero_studio/out_of_town_news.glb",
+      "filename": "out_of_town_news.glb",
+      "kb": 1818.5,
+      "subtitle": "Blender 5.3 Historic 1928 Kiosk Hero \u00b7 Curved Verdigris Copper Roof, 180\u00b0 'HARVARD SQUARE' Arch, Red Neon & Cylindrical Cashier Booth",
+      "default_slice_y": null,
+      "highlights": [
+        "Iconic 1928 National Register of Historic Places Harvard Square Kiosk perched on its raised red-brick triangular plaza island w/ granite curbing, black twin-globe streetlamp, slatted Cambridge trash bin, A-frame & iron bike rack",
+        "Smooth 48-segment bell-cast overhanging curved verdigris-green standing-seam copper roof crowned by a curved hipped clerestory ridge monitor cupola, beaded wood soffit & glowing brass barn pendants",
+        "True 180-degree semicircular arched copper canopy pediment framing the gold-on-green 'HARVARD SQUARE' tympanum strictly above the unobstructed glowing red neon 'OUT OF TOWN NEWS' sign w/ 3D emissive neon border tubes",
+        "Recessed bronze-framed central entrance housing the curved glass-and-bronze cylindrical Cashier Booth, glowing Coca-Cola cooler stocked w/ chilled drink bottles & twin open postcard racks",
+        "Flanking illuminated glass display bays ('NATIONAL & FOREIGN PUBLICATIONS \u00b7 1955' & 'OUT OF TOWN NEWS \u00b7 1955') stocked w/ 5 stepped oak shelves & 80 sculpted 3D tilted magazine volumes, framed by banded red-brick & 3D Indiana limestone piers + side entry doors"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_out_of_town_news/ref_01_ext_front_plaza.jpg",
+          "label": "Real 0 Harvard Square Front Plaza Elevation, 'HARVARD SQUARE' Arch & Red Neon"
+        },
+        {
+          "url": "assets/refs/hero_out_of_town_news/ref_02_ext_34_east_corner.jpg",
+          "label": "Real 3/4 Plaza View: Banded Brick Piers, Magazine Bays & Copper Roof"
+        },
+        {
+          "url": "assets/refs/hero_out_of_town_news/ref_03_aerial_copper_roof.jpg",
+          "label": "Real Aerial View: Curved Verdigris Copper Roof & Central Clerestory Cupola"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Harvard Sq Plaza Front",
+          "pos": [
+            0.0,
+            2.71,
+            14.8
+          ],
+          "target": [
+            0.0,
+            2.51,
+            0.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_east",
+          "label": "East Corner & Bike Rack 3/4",
+          "pos": [
+            11.8,
+            2.61,
+            10.5
+          ],
+          "target": [
+            0.2,
+            2.41,
+            0.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_west",
+          "label": "West Twin-Globe Lamp 3/4",
+          "pos": [
+            -11.8,
+            2.81,
+            10.8
+          ],
+          "target": [
+            0.0,
+            2.51,
+            0.4
+          ],
+          "slice": null
+        },
+        {
+          "id": "detail_booth",
+          "label": "Red Neon & Cashier Booth",
+          "pos": [
+            3.6,
+            2.21,
+            7.8
+          ],
+          "target": [
+            0.0,
+            2.51,
+            2.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "Verdigris Copper Roof Aerial",
+          "pos": [
+            12.5,
+            11.76,
+            14.5
+          ],
+          "target": [
+            0.0,
+            2.26,
+            -0.0
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_berryline",
+      "name": "BerryLine Frozen Yogurt \u00b7 3 Arrow St (Hero ArchViz \u00b7 R7 Photo-Exact)",
+      "rank": 23,
+      "replaces": [],
+      "url": "assets/hero_studio/berryline.glb",
+      "filename": "berryline.glb",
+      "kb": 3319.1,
+      "subtitle": "Blender 5.3 CAD Hero (R7) \u00b7 Exact 1:1 Photo Match w/ Connected 2-Story Zinneken's East L-Wing, Bren Bataclan Mural Alcove & 24 3D Topping Pans!",
+      "default_slice_y": 3.15,
+      "highlights": [
+        "1:1 PHOTO-EXACT 3 ARROW ST EXTERIOR (R7): Projecting 45\u00b0-chamfered bay window ('3'), left double-windows, grey door w/ gooseneck lamp, shifted 'berry\ud83c\udf66line' signboard directly over the transparent winged froyo-cup mural, AND connected 2-story Zinneken's East L-wing w/ raised Mass Ave step-up grade!",
+        "Recessed East Patio Alcove: crisp ivory exterior walls painted w/ clean Bren Bataclan cartoon froyo cup, puppy+cat & winking ice-cream cone murals, genuine hollow glass pass-through window revealing the interior menu boards, red/green/yellow round caf\u00e9 tables w/ white Tolix stools, organic 64-tuft boxwood hedge & white concrete steps",
+        "Walk-in L-Shaped Froyo Shop Interior: crimson service counter topped w/ warm light-maple butcher block, recessed stainless toppings bar holding 24 stainless pans overflowing w/ sculpted 3D fruit/berry/mochi/chocolate chunks behind clear sneeze guard w/ 'What is... Mochi?' sign, cookie jar & plush monkey mascot",
+        "Back bar w/ twin commercial twist froyo machines, ice-cream dipping cabinet, backlit 'berry\ud83c\udf66line' sign, 2-panel color-coded 'FROZEN YOGURT | ICE CREAM + SORBET' menu board & 'LOOSE LEAF SECTION (T)' tea jars",
+        "Sunny bright-yellow East L-wing wall displaying 3 framed fruit paintings (Kiwi, Strawberry, Pineapple) & green 'FENWAY PARK' sign beneath 3 ribbed milk-glass pendants"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_berryline/ref_01_sv_arrow_seam.jpg",
+          "label": "Real 3 Arrow St Projecting Bay Window, Black Door & Upper Clapboard"
+        },
+        {
+          "url": "assets/refs/hero_berryline/ref_02_sv_berryline_east_alcove.jpg",
+          "label": "Real East Mural Patio Alcove, Colorful Caf\u00e9 Tables, Hedge & Steps"
+        },
+        {
+          "url": "assets/refs/hero_berryline/ref_03_ext_mural_patio_sign.jpg",
+          "label": "Real Bren Bataclan Cartoon Murals & Hollow Pass-Through Window"
+        },
+        {
+          "url": "assets/refs/hero_berryline/ref_05_int_counter_overview.jpg",
+          "label": "Real Walk-In Crimson Counter, Twin Froyo Machines & Menu Boards"
+        },
+        {
+          "url": "assets/refs/hero_berryline/ref_06_int_menu_machines.jpg",
+          "label": "Real 24 Stainless Toppings Pans, Maple Countertop & Color-Coded Menus"
+        },
+        {
+          "url": "assets/refs/hero_berryline/ref_07_int_toppings_looseleaf.jpg",
+          "label": "Real 'LOOSE LEAF SECTION (T)' Wall & Toppings Bar Close-Up"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "3 Arrow St Bay & Door",
+          "pos": [
+            -4.2,
+            4.09,
+            14.725
+          ],
+          "target": [
+            -3.8,
+            4.69,
+            0.825
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_alcove",
+          "label": "Mural Alcove & East L-Wing",
+          "pos": [
+            2.8,
+            2.19,
+            6.025
+          ],
+          "target": [
+            0.8,
+            2.49,
+            -1.575
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter",
+          "label": "Crimson Counter & 24 Toppings",
+          "pos": [
+            -4.05,
+            1.79,
+            0.075
+          ],
+          "target": [
+            -4.45,
+            1.72,
+            -3.975
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_menus",
+          "label": "Color-Coded Menus & Froyo",
+          "pos": [
+            -4.75,
+            1.76,
+            -0.825
+          ],
+          "target": [
+            -3.85,
+            1.96,
+            -4.975
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_yellow",
+          "label": "Yellow Fruit Art & Fenway Wall",
+          "pos": [
+            -3.7,
+            1.82,
+            -1.625
+          ],
+          "target": [
+            -0.95,
+            1.99,
+            -2.525
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "L-Shaped CAD Cutaway",
+          "pos": [
+            4.9,
+            13.74,
+            9.425
+          ],
+          "target": [
+            -2.1,
+            1.14,
+            -2.575
+          ],
+          "slice": 3.39
+        }
+      ]
+    },
+    {
+      "id": "hero_cvs_pharmacy",
+      "name": "CVS Pharmacy, The Harvard Shop & Copper MBTA Elevator \u00b7 6 JFK St (v7 GSD Hero)",
+      "rank": 24,
+      "replaces": [],
+      "url": "assets/hero_studio/cvs_pharmacy.glb",
+      "filename": "cvs_pharmacy.glb",
+      "kb": 9893.7,
+      "subtitle": "Blender 5.3 v7 Hero (0 Collisions) \u00b7 Polished-Copper MBTA Elevator Pavilion w/ Yellow Guardrails, Full Walk-In Harvard Shop, Outward Traffic Signals & 2K VCT CVS!",
+      "default_slice_y": 3.9,
+      "highlights": [
+        "REAL HARVARD SQUARE POLISHED-COPPER MBTA ELEVATOR PAVILION (1:1 FROM PHOTO): Mirror-polished circular copper overhanging disc canopy w/ glowing LED soffit halo, curved polished-copper structural rear spine, true hollow 32-segment stainless transom rings, transparent glass cab w/ handrails & lit control panel, upright 2K 'T' medallions, 2K '(T) Harvard Elevator' header & safety-yellow curved tubular guardrails!",
+        "FULL WALK-IN 'THE HARVARD SHOP' COLLEGIATE APPAREL STORE: Vintage sepia 2K Harvard Square street map wall mural (person-free), ceiling-rod suspended crimson checkout canopy, track spotlights, wall-to-wall oak shelves stocked w/ 2K folded HARVARD hoodies, giant 3D red 'H' window display, slim tubular chrome wheeled racks w/ hangers & sculpted hoodies + 4-layer folded stacks!",
+        "SWEEPING 3-STORY SAGE-GREEN BEAUX-ARTS CVS & STREETSCAPE: Wave 2 2K sage cast-stone facade, paired honey-oak windows w/ 2F/3F interior slabs & lighting, pill-shaped CVS blade sign anchored w/ brushed-steel gusset arms, outward-facing hooded traffic lights, multi-part BigBelly solar compactors, sculpted red Gamewell fire box, upward-forking honey-locust tree & 1:1 Cambridge herringbone brick plaza!",
+        "FULL WALK-IN CVS RETAIL & PHARMACY: 2K speckled commercial VCT retail floor, 5 backlit pegboard gondolas w/ sculpted multi-part bottles/jars/boxes, 5 stocked glass beverage coolers, rear 'Pharmacy' counter w/ 96 flush-seated Rx bottles, 3 flush multi-part POS workstations & stainless elevator!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_cvs_pharmacy/step_67_shot_3_cvs_photo_3.jpg",
+          "label": "Real 6 JFK St Wide Elevation: Curved Sage-Green Facade, Skylight & Honey-Oak Windows"
+        },
+        {
+          "url": "assets/refs/hero_cvs_pharmacy/scout_step_48_shot_1.jpg",
+          "label": "Real Harvard Square Polished-Copper MBTA Elevator Pavilion & Safety-Yellow Guardrails"
+        },
+        {
+          "url": "assets/refs/hero_cvs_pharmacy/01_cvs_sv_corner_front.jpg",
+          "label": "Real Harvard Square Curved Corner, Pill Blade Sign, Fire Box & BigBelly Bins"
+        },
+        {
+          "url": "assets/refs/hero_cvs_pharmacy/scout_step_56_shot_2.jpg",
+          "label": "Real The Harvard Shop Interior: Vintage Map Mural, Hoodies & Apparel Racks"
+        },
+        {
+          "url": "assets/refs/hero_cvs_pharmacy/step_69_shot_4_cvs_photo_10.jpg",
+          "label": "Real Walk-In Rear Pharmacy Counter, Shelving & Store Elevator"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_wide",
+          "label": "6 JFK Curved Corner Wide",
+          "pos": [
+            -23.0,
+            4.44,
+            19.41
+          ],
+          "target": [
+            -3.0,
+            6.04,
+            0.41
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_mbta",
+          "label": "Copper MBTA & Adjacent Shops",
+          "pos": [
+            -22.0,
+            2.54,
+            0.41
+          ],
+          "target": [
+            -13.7,
+            2.44,
+            -6.49
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_ped",
+          "label": "8-Part Red-Hand Ped Signal",
+          "pos": [
+            -18.7,
+            2.64,
+            10.71
+          ],
+          "target": [
+            -14.7,
+            2.84,
+            7.41
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_aisles",
+          "label": "Walk-In 1F CVS Retail Aisles",
+          "pos": [
+            2.3,
+            1.82,
+            1.31
+          ],
+          "target": [
+            4.3,
+            1.89,
+            -7.89
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_stairs",
+          "label": "1F->2F CVS Staircase & Wall",
+          "pos": [
+            -2.1,
+            1.99,
+            -0.49
+          ],
+          "target": [
+            1.5,
+            3.69,
+            -7.09
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_2f_rx",
+          "label": "Walk-In 2F CVS Pharmacy & Beauty",
+          "pos": [
+            0.5,
+            6.04,
+            0.41
+          ],
+          "target": [
+            4.7,
+            5.99,
+            -8.29
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "2-Floor CVS CAD Cutaway",
+          "pos": [
+            13.5,
+            18.74,
+            18.91
+          ],
+          "target": [
+            0.5,
+            1.44,
+            -2.59
+          ],
+          "slice": 4.34
+        }
+      ]
+    },
+    {
+      "id": "hero_brattle_theatre",
+      "name": "The Brattle Theatre / Brattle Hall \u00b7 40 Brattle St (Hero ArchViz)",
+      "rank": 25,
+      "replaces": [
+        "bldg_0839"
+      ],
+      "url": "assets/hero_studio/brattle_theatre.glb",
+      "filename": "brattle_theatre.glb",
+      "kb": 7764.7,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 9.0/10 Layout \u00b7 Sunken S-Curve Courtyard Stairs, 'CINEMA' Awning, Casablanca Mural & Barrel-Vault Auditorium",
+      "default_slice_y": 3.65,
+      "highlights": [
+        "Exact 40 Brattle St sunken brick courtyard alleyway w/ smooth 19-point sweeping S-curve red-brick retaining wall, continuous dressed grey granite coping, wrought-iron safety fence & 3 hooked shepherd's-crook black streetlamps",
+        "Authentic 2-flight dressed-granite & brick-inlay sunken stairway w/ mid-landing, 3 downward-sloped black steel handrails, storm grate, foreground optical window & brass standpipe",
+        "Warm tan clapboard wall w/ iconic burgundy 'CINEMA' fabric awning, unobstructed grommeted white & crimson 'BRATTLE / THEATRE' vinyl banner, matte-black 6-pane transom double doors w/ chrome push-bars, lit box office window & cyan calendar flyer rack",
+        "Historic 1889 Brattle Hall upper red-brick gambrel gable w/ cream bargeboards, hollow arched Palladian radial-fanlight window, projecting American flag, rooftop cupola & 3 Colonial Revival Brattle St ground shopfronts",
+        "CAD-verified downstairs Entry Lobby & Concession Foyer ('The Brattle Theatre' glowing red neon, popcorn bar) leading strictly into the rear under-balcony cross-aisle beside the real-cropped David Omar White 'CASABLANCA' mural & twin oak-railed balcony stairs",
+        "225-seat raked dark-navy velvet cinema auditorium w/ continuous extruded curved barrel-vault ceiling & burgundy structural arch ribs, recessed circular downlights, pleated curtains & glowing 'NORTH BY NORTHWEST' screen"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_brattle_theatre/brattle_hall_front_full.jpg",
+          "label": "Real 40 Brattle Hall Front Gable, 6 Steps UP, Dentiled Canopy & Longfellow Neon"
+        },
+        {
+          "url": "assets/refs/hero_brattle_theatre/brattle_poster_showcase_layout.jpg",
+          "label": "Real Matte-Black Monolith Kiosk, Sunken Stairs, Navy Alden & Harlow + Burgundy Brattle Awnings"
+        },
+        {
+          "url": "assets/refs/hero_brattle_theatre/ref_03_box_office_banner_doors.jpg",
+          "label": "Real BRATTLE THEATRE Vinyl Banner, Box Office & Matte-Black Doors"
+        },
+        {
+          "url": "assets/refs/hero_brattle_theatre/ref_04_auditorium_balcony_casablanca.jpg",
+          "label": "Real Barrel-Vaulted Auditorium, Burgundy Balcony & Casablanca Mural"
+        },
+        {
+          "url": "assets/refs/hero_brattle_theatre/ref_05_screen_north_by_northwest.jpg",
+          "label": "Real Balcony View of Hitchcock's 'North by Northwest' Screening"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_brattle",
+          "label": "40 Brattle Hall Front Gable",
+          "pos": [
+            5.496,
+            6.15,
+            23.635
+          ],
+          "target": [
+            5.496,
+            6.75,
+            5.135
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_kiosk",
+          "label": "Monolith Kiosk & Twin Awnings",
+          "pos": [
+            -5.704,
+            3.8,
+            9.935
+          ],
+          "target": [
+            -1.904,
+            3.4,
+            -0.665
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_stairs",
+          "label": "Sunken Stairs & Retaining Wall",
+          "pos": [
+            -3.754,
+            3.5,
+            6.685
+          ],
+          "target": [
+            -2.754,
+            1.5,
+            -3.265
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_doors",
+          "label": "Box Office & Banner",
+          "pos": [
+            -4.654,
+            1.9,
+            -3.515
+          ],
+          "target": [
+            -1.254,
+            2.17,
+            -3.665
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_mural",
+          "label": "Casablanca Mural & Balcony",
+          "pos": [
+            7.476,
+            2.67,
+            -7.665
+          ],
+          "target": [
+            7.476,
+            3.3,
+            4.135
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_screen",
+          "label": "Balcony Screen View",
+          "pos": [
+            7.476,
+            4.47,
+            1.385
+          ],
+          "target": [
+            7.476,
+            3.25,
+            -13.665
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "CAD Cinema Cutaway",
+          "pos": [
+            -13.604,
+            18.45,
+            16.635
+          ],
+          "target": [
+            3.096,
+            1.45,
+            -3.365
+          ],
+          "slice": 5.6
+        }
+      ]
+    },
+    {
+      "id": "hero_weeks_footbridge",
+      "name": "John W. Weeks Footbridge \u00b7 Charles River (Hero ArchViz)",
+      "rank": 26,
+      "replaces": [],
+      "url": "assets/hero_studio/weeks_footbridge.glb",
+      "filename": "weeks_footbridge.glb",
+      "kb": 2595.5,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 1927 McKim, Mead & White Georgian Revival \u00b7 3 Hollow Arches, Carved Pier Medallions & 45\u00b0 Herringbone Deck",
+      "default_slice_y": null,
+      "highlights": [
+        "1927 McKim, Mead & White Georgian Revival 3-arch cambered pedestrian bridge connecting Harvard Yard/Houses (Cambridge) to Harvard Business School (Allston) across the shimmering Charles River",
+        "3 genuinely HOLLOW elliptical arch barrels (24m center span + twin 14.4m side spans) w/ weathered Harvard Flemish-bond red-brick spandrels, projecting dressed Indiana limestone arch rings & bold carved keystones",
+        "2 massive river piers & 2 abutment piers w/ 3-tier rusticated stepped grey granite pointed cutwaters crowned on BOTH faces by the signature carved circular Indiana limestone medallions",
+        "Continuous cambered classical turned-baluster Indiana limestone balustrade (hundreds of lathe-turned vase balusters between stone pier pedestals) + bronze memorial bridge plaque",
+        "True 45-degree interlocking herringbone red-brick pedestrian walkway, 8 ornate wrought-iron & bronze acorn-globe lanterns w/ scroll brackets & cage ribs, obelisk bollards & landscaped riverside approaches"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_weeks_footbridge/ref_01_elevation.jpg",
+          "label": "Real John W. Weeks Footbridge 3-Arch Red-Brick Elevation & Pier Medallions"
+        },
+        {
+          "url": "assets/refs/hero_weeks_footbridge/ref_02_approach.jpg",
+          "label": "Real Weeks Footbridge Panoramic Charles River View toward Harvard Houses"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_elev",
+          "label": "Charles River 3/4 Elevation",
+          "pos": [
+            18.0,
+            5.75,
+            34.0
+          ],
+          "target": [
+            -2.0,
+            3.75,
+            -0.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_pano",
+          "label": "3-Arch River Panorama",
+          "pos": [
+            0.0,
+            9.05,
+            56.0
+          ],
+          "target": [
+            0.0,
+            3.55,
+            -0.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "detail_med",
+          "label": "Pier Medallion & Cutwater",
+          "pos": [
+            -8.5,
+            4.35,
+            14.5
+          ],
+          "target": [
+            -13.7,
+            3.35,
+            2.9
+          ],
+          "slice": null
+        },
+        {
+          "id": "deck_walk",
+          "label": "45\u00b0 Herringbone Walkway",
+          "pos": [
+            -28.0,
+            5.75,
+            0.4
+          ],
+          "target": [
+            8.0,
+            5.95,
+            -0.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "under_arch",
+          "label": "Under Central River Arch",
+          "pos": [
+            -6.0,
+            2.65,
+            20.0
+          ],
+          "target": [
+            4.0,
+            3.35,
+            -2.0
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_anderson_bridge",
+      "name": "Anderson Memorial Bridge \u00b7 JFK St / Charles River (Hero ArchViz)",
+      "rank": 27,
+      "replaces": [],
+      "url": "assets/hero_studio/anderson_bridge.glb",
+      "filename": "anderson_bridge.glb",
+      "kb": 2206.4,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 1913 Beaux-Arts \u00b7 Banded Red-Brick Quoin Pilasters, 2-Step Arch Rings, Bike Lanes & 1913 Memorial Tablets",
+      "default_slice_y": null,
+      "highlights": [
+        "1913 Wheelwright, Haven & Hoyt Beaux-Arts 3-arch concrete & Harvard red-brick bridge connecting Harvard Square (JFK St) to Harvard Business School & Harvard Stadium (North Harvard St)",
+        "3 genuinely HOLLOW elliptical reinforced-concrete arch vaults w/ bush-hammered grey concrete spandrels framed by 2-step concentric red-brick arch voussoir rings & continuous red-brick horizontal frieze band",
+        "4 massive projecting banded red-brick pier pilasters w/ clean alternating horizontal quoins & recessed concrete center shafts rising from 3-tier sharply-pointed triangular granite river cutwaters",
+        "Exact 4-lane asphalt roadway w/ double-yellow centerline, dashed lane lines, painted dedicated BIKE LANES w/ bicycle + arrow markings, upright 'BIKE LANE' street signs, cast-iron storm grates & ADA yellow curb ramps",
+        "Wide raised cream concrete sidewalks, deeply recessed concrete parapet panels framed by projecting 3D red-brick borders, carved 1913 Nicholas Longworth Anderson memorial stone tablets & 14 tall ornate dark-bronze lampposts"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_anderson_bridge/ref_01_elevation.jpg",
+          "label": "Real Anderson Memorial Bridge 3-Arch Charles River Elevation"
+        },
+        {
+          "url": "assets/refs/hero_anderson_bridge/ref_02_anderson.jpg",
+          "label": "Real Roadway, Painted Bike Lanes, 'BIKE LANE' Sign & Sidewalk Lampposts"
+        },
+        {
+          "url": "assets/refs/hero_anderson_bridge/ref_03_anderson.jpg",
+          "label": "Real Banded Red-Brick Quoin Pier Pilasters, Brick Arch Rings & Parapets"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_elev",
+          "label": "3-Arch River 3/4 Elevation",
+          "pos": [
+            -26.0,
+            5.35,
+            34.0
+          ],
+          "target": [
+            4.0,
+            3.95,
+            -0.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_pano",
+          "label": "Charles River Panorama",
+          "pos": [
+            0.0,
+            8.75,
+            68.0
+          ],
+          "target": [
+            0.0,
+            3.95,
+            -0.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "deck_bike",
+          "label": "Roadway, Bike Lane & Lamps",
+          "pos": [
+            -40.5,
+            6.75,
+            4.4
+          ],
+          "target": [
+            2.0,
+            6.45,
+            2.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "detail_pier",
+          "label": "Banded Quoin Pier & Arches",
+          "pos": [
+            -6.0,
+            4.35,
+            18.5
+          ],
+          "target": [
+            -14.4,
+            3.75,
+            8.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "detail_tab",
+          "label": "1913 Memorial Stone Tablet",
+          "pos": [
+            -2.5,
+            7.35,
+            5.0
+          ],
+          "target": [
+            0.0,
+            6.75,
+            8.0
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_weld_boathouse",
+      "name": "Weld Boathouse \u00b7 971 Memorial Dr (Hero ArchViz)",
+      "rank": 28,
+      "replaces": [],
+      "url": "assets/hero_studio/weld_boathouse.glb",
+      "filename": "weld_boathouse.glb",
+      "kb": 3310.3,
+      "subtitle": "Blender 5.3 CAD Hero \u00b7 1906 Peabody & Stearns \u00b7 9 Boat Portals, Twin Launch Ramps & Walk-In Rowing Shell Storage Hall (15 3D Shells!)",
+      "default_slice_y": 5.75,
+      "highlights": [
+        "Iconic 1906 Peabody & Stearns French Chateauesque Harvard boathouse perched right beside Anderson Memorial Bridge on the Charles River",
+        "Symmetric 9 round-arched red-brick-voussoir riverfront boat-bay portals (2 left wing + 1 left pavilion + 3 recessed center + 1 right pavilion + 2 right wing) w/ crimson radial fanlights & swung-open boat doors",
+        "Warm buff pebble-dash stucco walls wrapped in alternating red-brick corner quoins, steeply pitched red terracotta clay tile hipped roofs, 3 verdigris-copper arched roof dormers, twin tall stucco-and-brick chimneys & huge semicircular crimson Palladian attic gable fanlights",
+        "Projecting central concrete viewing terrace on 4 arched corbels over the open river basin, 2nd-story black wrought-iron viewing balcony, twin massive inclined cedar plank launch ramps & continuous floating dock w/ moored white coaching launches",
+        "WALK-IN GROUND-FLOOR BOAT-BAY ROWING SHELL STORAGE HALL: 15 sculpted 3D needle-tapered glossy white & Harvard Crimson racing shells (17m 8-oared eights, fours & singles w/ cockpits, sliding seats & stainless aluminum outriggers) racked two-high on heavy Douglas-fir timber racks + on the floating dock!",
+        "32 crimson-bladed Harvard sweeping oars on wall racks, crimson 'H' boathouse banners & honest CAD plaque marking private 2nd-floor athletic locker/erg rooms"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_weld_boathouse/ref_02_weld.jpg",
+          "label": "Real Weld Boathouse Aerial, Twin Inclined Launch Ramps & Anderson Bridge"
+        },
+        {
+          "url": "assets/refs/hero_weld_boathouse/ref_03_weld.jpg",
+          "label": "Real Semicircular Palladian Gable Fanlight, Clay Tile Roof & Side Windows"
+        },
+        {
+          "url": "assets/refs/hero_weld_boathouse/ref_05_weld.jpg",
+          "label": "Real 9-Arch Riverfront Elevation, Corbel Terrace, Copper Dormers & Chimneys"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_river",
+          "label": "Charles River Front 3/4",
+          "pos": [
+            -22.0,
+            6.25,
+            24.0
+          ],
+          "target": [
+            1.0,
+            6.25,
+            -13.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_aerial",
+          "label": "Aerial Ramps & Basin",
+          "pos": [
+            -26.0,
+            17.95,
+            18.0
+          ],
+          "target": [
+            2.0,
+            4.65,
+            -9.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_gable",
+          "label": "Palladian Gable & Side",
+          "pos": [
+            -34.0,
+            7.65,
+            8.0
+          ],
+          "target": [
+            -6.0,
+            5.95,
+            -14.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "dock_eight",
+          "label": "Dock Racing Eight & Arches",
+          "pos": [
+            -11.5,
+            3.05,
+            6.5
+          ],
+          "target": [
+            1.5,
+            2.85,
+            -4.5
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_shells",
+          "label": "Walk-In Shell Storage Hall",
+          "pos": [
+            -16.8,
+            4.1,
+            -11.8
+          ],
+          "target": [
+            4.0,
+            3.9,
+            -17.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "CAD Shell Hall Cutaway",
+          "pos": [
+            -24.0,
+            22.45,
+            14.0
+          ],
+          "target": [
+            0.0,
+            2.65,
+            -12.0
+          ],
+          "slice": 6.2
+        }
+      ]
+    },
+    {
+      "id": "hero_john_harvard_yard",
+      "name": "John Harvard Statue & University Hall \u00b7 Harvard Yard (Hero ArchViz)",
+      "rank": 29,
+      "replaces": [
+        "john_harvard_statue",
+        "university_hall"
+      ],
+      "url": "assets/hero_studio/john_harvard_yard.glb",
+      "filename": "john_harvard_yard.glb",
+      "kb": 17143.6,
+      "subtitle": "Blender 5.3 Hero ArchViz \u00b7 Sculpted 1884 Daniel Chester French Bronze w/ Gleaming 24K Gold Left Shoe & Bulfinch University Hall",
+      "default_slice_y": null,
+      "highlights": [
+        "Ultra-high-res sculpted 1884 Daniel Chester French bronze John Harvard Statue featuring his draped Puritan cloak, open Bible, plinth, AND iconic gleaming rubbed 24K GOLD LEFT SHOE",
+        "Stepped Quincy granite memorial pedestal w/ real photographed 'JOHN HARVARD \u00b7 FOUNDER \u00b7 1638' carved inscription + bronze Harvard Veritas & Emmanuel College side shields",
+        "Charles Bulfinch's historic 1815 white Chelmsford granite University Hall rising directly behind the statue: 6 giant classical pilasters, tall arched 2nd-floor Georgian windows, dual ceremonial granite staircases & balustraded parapet",
+        "Authentic Old Harvard Yard diorama: red-brick ceremonial walkways, lush emerald Yard lawn, historic black-iron globe lampposts, 6 colorful Harvard Yard Fermob metal chairs & volumetric American Elm shade trees"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_john_harvard_yard/detail_john_harvard_statue.jpg",
+          "label": "Real Carved Quincy Granite 'JOHN HARVARD \u00b7 FOUNDER \u00b7 1638' Inscription"
+        },
+        {
+          "url": "assets/refs/hero_john_harvard_yard/university_hall_canonical.jpg",
+          "label": "Real 1815 Bulfinch White Chelmsford Granite University Hall Forecourt"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_yard",
+          "label": "Old Yard Hero Wide",
+          "pos": [
+            -3.93,
+            2.83,
+            14.025
+          ],
+          "target": [
+            -0.13,
+            3.43,
+            1.625
+          ],
+          "slice": null
+        },
+        {
+          "id": "statue_front",
+          "label": "Statue Portrait",
+          "pos": [
+            0.27,
+            2.83,
+            8.025
+          ],
+          "target": [
+            -0.13,
+            3.03,
+            2.825
+          ],
+          "slice": null
+        },
+        {
+          "id": "gold_shoe",
+          "label": "Gleaming Gold Shoe",
+          "pos": [
+            -1.68,
+            2.33,
+            5.275
+          ],
+          "target": [
+            -0.28,
+            2.43,
+            3.125
+          ],
+          "slice": null
+        },
+        {
+          "id": "statue_side",
+          "label": "Side & Veritas Seal",
+          "pos": [
+            4.07,
+            2.53,
+            5.425
+          ],
+          "target": [
+            -0.13,
+            2.48,
+            2.825
+          ],
+          "slice": null
+        },
+        {
+          "id": "uhall",
+          "label": "University Hall Stairs",
+          "pos": [
+            7.67,
+            3.33,
+            12.625
+          ],
+          "target": [
+            -0.63,
+            4.38,
+            -1.675
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "Aerial Old Yard",
+          "pos": [
+            -0.13,
+            13.68,
+            17.325
+          ],
+          "target": [
+            -0.13,
+            2.18,
+            0.325
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_widener_library",
+      "name": "Widener Memorial Library \u00b7 Harvard Yard (Hero ArchViz)",
+      "rank": 30,
+      "replaces": [
+        "widener_library"
+      ],
+      "url": "assets/hero_studio/widener_library.glb",
+      "filename": "widener_library.glb",
+      "kb": 8912.9,
+      "subtitle": "Blender 5.3 Hero ArchViz \u00b7 12 Corinthian Columns, Carved Veritas Relief & Walk-In Bottecino Marble Rotunda + Gutenberg Bible",
+      "default_slice_y": 11.8,
+      "highlights": [
+        "Monumental 1915 Beaux-Arts Harvard Yard facade: sweeping 22-step weathered Massachusetts granite stairway w/ stepped limestone cheek-walls, twin bronze stair candelabra & 12 smooth Indiana limestone Corinthian columns",
+        "Ashlar-jointed V-carved 'WIDENER \u00b7 MEMORIAL \u00b7 LIBRARY' limestone frieze, continuous dentils, 44 scrolled modillion brackets, balustraded attic parapet & relief-mapped 'VE RI TAS \u00b7 CHRISTO ET ECCLESIAE' central stone plaque",
+        "Deep walk-in honed Italian Bottecino cream marble Vestibule & Grand Ceremonial Staircase carpeted in woven crimson-and-gold runner w/ brass stair rods under coffered ceilings & twin 16-arm gilded chandeliers",
+        "Harry Elkins Widener Memorial Room: 6 recessed 2-story mahogany bookcase bays stocked w/ 600+ real 3D staggered leather-bound books, brass gallery railing, illuminated Gutenberg Bible vitrine & reading tables w/ emerald Harvard banker's lamps"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_widener_library/widener_library.jpg",
+          "label": "Real Widener Corinthian Colonnade, Carved Frieze, Veritas Relief & Bronze Grilles"
+        },
+        {
+          "url": "assets/refs/hero_widener_library/widener_canonical.jpg",
+          "label": "Real Widener Memorial Library Grand Steps & Cheek-Walls"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Grand Portico & Steps",
+          "pos": [
+            0.0,
+            5.78,
+            31.0
+          ],
+          "target": [
+            0.0,
+            8.38,
+            3.8
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_veritas",
+          "label": "Corinthian & Veritas Relief",
+          "pos": [
+            0.0,
+            6.38,
+            15.4
+          ],
+          "target": [
+            0.0,
+            7.78,
+            2.2
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_rotunda",
+          "label": "Walk-In Marble Rotunda",
+          "pos": [
+            0.0,
+            5.73,
+            0.4
+          ],
+          "target": [
+            0.0,
+            7.98,
+            -12.0
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_gutenberg",
+          "label": "Memorial Room & Gutenberg",
+          "pos": [
+            -2.45,
+            7.43,
+            -8.15
+          ],
+          "target": [
+            0.65,
+            7.23,
+            -12.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Library Cutaway",
+          "pos": [
+            0.0,
+            27.18,
+            20.5
+          ],
+          "target": [
+            0.0,
+            5.18,
+            -3.5
+          ],
+          "slice": 12.58
+        }
+      ]
+    },
+    {
+      "id": "hero_memorial_church",
+      "name": "The Memorial Church \u00b7 Harvard Yard (Hero ArchViz)",
+      "rank": 31,
+      "replaces": [
+        "memorial_church"
+      ],
+      "url": "assets/hero_studio/memorial_church.glb",
+      "filename": "memorial_church.glb",
+      "kb": 4646.8,
+      "subtitle": "Blender 5.3 Hero ArchViz \u00b7 Tercentenary Theatre Portico, Robin's-Egg Blue Door, 34m White Spire & Luminous Georgian Sanctuary",
+      "default_slice_y": 8.4,
+      "highlights": [
+        "Iconic 1932 Tercentenary Theatre facade: sweeping 8-step granite terrace w/ silver-white Yard bistro sets, 4 fluted grey-limestone Doric portico columns, carved triglyph-and-metope frieze & recessed triangular pediment",
+        "Signature 6-panel robin's-egg blue Georgian double doors w/ brass knobs, keystone arch radial fanlight, carved World War Memorial tablet & 8 deep 3D recessed arched multi-pane nave windows",
+        "Soaring 34m 4-stage Georgian brick tower, balustraded corner urn finials, white wooden belfry stage, 8-column octagonal open cupola lantern, slender needle spire & gleaming 24K golden orb + weathervane",
+        "Luminous ivory-white wainscoted Walk-In Georgian Sanctuary: fluted white columns, coffered ceiling, white-and-mahogany box pews w/ crimson cushions, wineglass pulpit, altar & 3-tower golden-pipe Fisk Memorial Organ"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_memorial_church/memorial_church.jpg",
+          "label": "Real Memorial Church of Harvard University, Doric Portico, Blue Door & Autumn Trees"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_spire",
+          "label": "Full Spire & Yard",
+          "pos": [
+            1.313,
+            5.88,
+            37.653
+          ],
+          "target": [
+            0.513,
+            16.48,
+            -0.647
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_portico",
+          "label": "Portico & Blue Door",
+          "pos": [
+            -3.887,
+            3.98,
+            13.753
+          ],
+          "target": [
+            0.513,
+            5.18,
+            0.553
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_organ",
+          "label": "Walk-In Sanctuary & Organ",
+          "pos": [
+            0.513,
+            3.93,
+            -0.797
+          ],
+          "target": [
+            0.513,
+            5.43,
+            -11.047
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_pews",
+          "label": "Pews & Colonnade",
+          "pos": [
+            -3.287,
+            3.88,
+            -2.047
+          ],
+          "target": [
+            1.913,
+            4.83,
+            -10.247
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway",
+          "label": "Sanctuary Cutaway",
+          "pos": [
+            0.513,
+            21.18,
+            15.653
+          ],
+          "target": [
+            0.513,
+            3.48,
+            -5.047
+          ],
+          "slice": 9.28
+        }
+      ]
+    }
+  ]
+}

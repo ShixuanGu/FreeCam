@@ -1,0 +1,940 @@
+/**
+ * js/assetViewer.js — Standalone Independent 3D Asset & Interior Studio (`asset.html?id=<asset_id>`).
+ *
+ * Visualizes every single one of the 72 independent Harvard Square & Harvard Yard `.glb` assets
+ * (13 Photo-Detailed Flagships + 51 Core CityAgent Articulated Buildings + 8 Harvard Yard Sculpted Landmarks)
+ * with:
+ *   - Interactive GPU Horizontal Z-Slice Cutaway (peel roof & upper floors to inspect walk-in shop interiors!)
+ *   - Storefront Glass X-Ray / Hide toggle + Warm Interior Inspection Lighting
+ *   - Walk-In Shop Interior & Macro Close-Up Camera Presets (Joe's Pizza 3D Pizzas, Gold Left Shoe, Bookstore Aisles...)
+ *   - CityAgent Look Modes (RGB / Clay / Semantic / Instance) & Live Articulation Slider (0–100% + Play + Highlight Moving)
+ *   - Side-by-Side Real Google Maps / Internet Reference Photo Strip with Click-to-Zoom Lightbox
+ *   - 360° Orbit, Pan, Macro Zoom (down to 0.15m), & WASD/QE Walk-In Navigation
+ */
+
+import * as THREE from "../vendor/three.module.min.js";
+import { parseGLBToThreeGroup, disposeThreeGroup } from "./glbLoader.js";
+import { buildPBRTextureSet } from "./pbrTextures.js";
+import { applyMacroWeathering } from "./macroWeathering.js";
+import { CityAgentLookController, CITY_AGENT_SEMANTICS } from "./cityAgentLook.js";
+
+function buildStudioEnvMap(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  const skyGeo = new THREE.SphereGeometry(50, 32, 20);
+  const pos = skyGeo.attributes.position;
+  const cols = [];
+  const cZenith = new THREE.Color(0x2d74dc);
+  const cHorizon = new THREE.Color(0xd9ecff);
+  const cMid = new THREE.Color(0x52657c);
+  const cGround = new THREE.Color(0x283240);
+  for (let i = 0; i < pos.count; i++) {
+    const ny = pos.getY(i) / 50;
+    const c = new THREE.Color();
+    if (ny > 0.08) c.copy(cHorizon).lerp(cZenith, Math.pow((ny - 0.08) / 0.92, 0.55));
+    else if (ny >= -0.08) c.copy(cMid).lerp(cHorizon, (ny + 0.08) / 0.16);
+    else c.copy(cMid).lerp(cGround, Math.min(1, (-ny - 0.08) * 2.4));
+    cols.push(c.r, c.g, c.b);
+  }
+  skyGeo.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
+  envScene.add(new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+
+  // Soft studio specular key bounce cards so bronze patina, 24K gold shoe, and glass cases catch authentic highlights!
+  const keyCard = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 16),
+    new THREE.MeshBasicMaterial({ color: 0xfff8eb, side: THREE.DoubleSide })
+  );
+  keyCard.position.set(22, 24, 24);
+  keyCard.lookAt(0, 0, 0);
+  envScene.add(keyCard);
+
+  const rimCard = new THREE.Mesh(
+    new THREE.PlaneGeometry(20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xb7dcff, side: THREE.DoubleSide })
+  );
+  rimCard.position.set(-24, 18, -20);
+  rimCard.lookAt(0, 0, 0);
+  envScene.add(rimCard);
+
+  const rt = pmrem.fromScene(envScene, 0.03);
+  pmrem.dispose();
+  return rt.texture;
+}
+
+class IndependentAssetStudio {
+  constructor() {
+    this.canvas = document.getElementById("studio-canvas");
+    this.catalog = [];
+    this.studioMeta = {};
+    this.activeItem = null;
+    this.activeGroup = null;
+    this.activeJoints = [];
+    this.activeSize = new THREE.Vector3(20, 12, 20);
+    this.pbrCache = {};
+    this.filterKind = "all";
+    this.searchQuery = "";
+
+    // Camera & Orbit state
+    this.target = new THREE.Vector3(0, 5, 0);
+    this.spherical = { radius: 28, phi: 1.15, theta: 0.65 };
+    this.camAnim = null;
+    this.autoSpin = false;
+    this.keys = new Set();
+
+    // Interior Cutaway & X-Ray state
+    this.slicePlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 999);
+    this.sliceEnabled = false;
+    this.sliceY = 999;
+    this.glassXray = false;
+    this.interiorLightOn = true;
+
+    // CityAgent Look & Articulation Controller
+    this.lookCtrl = new CityAgentLookController();
+    this._lastFrameMs = performance.now();
+
+    this._initThree();
+    this._bindUI();
+    this._bindNavigation();
+    this._init();
+  }
+
+  _initThree() {
+    this.renderer = new THREE.WebGLRenderer({
+      canvas: this.canvas,
+      antialias: true,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance",
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.10;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.localClippingEnabled = true;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0x132033);
+    this.scene.environment = buildStudioEnvMap(this.renderer);
+
+    this.camera = new THREE.PerspectiveCamera(44, 1.6, 0.05, 1800);
+
+    // Three-point architectural lighting + dedicated warm ground-floor interior lights
+    this.hemiLight = new THREE.HemisphereLight(0xdcedff, 0x3b4452, 1.05);
+    this.scene.add(this.hemiLight);
+
+    this.sunLight = new THREE.DirectionalLight(0xfff6e6, 2.35);
+    this.sunLight.position.set(55, 88, 62);
+    this.sunLight.castShadow = true;
+    this.sunLight.shadow.mapSize.set(2048, 2048);
+    this.sunLight.shadow.bias = -0.0005;
+    this.sunLight.shadow.camera.near = 2;
+    this.sunLight.shadow.camera.far = 260;
+    this.sunLight.shadow.camera.left = -55;
+    this.sunLight.shadow.camera.right = 55;
+    this.sunLight.shadow.camera.top = 55;
+    this.sunLight.shadow.camera.bottom = -55;
+    this.scene.add(this.sunLight);
+
+    this.rimLight = new THREE.DirectionalLight(0x9bc8ff, 0.72);
+    this.rimLight.position.set(-55, 42, -48);
+    this.scene.add(this.rimLight);
+
+    // 3 warm interior fill lights automatically distributed along ground floor span when a building loads!
+    this.interiorLights = [];
+    for (let i = 0; i < 3; i++) {
+      const pl = new THREE.PointLight(0xffebd0, 14.0, 26.0, 1.6);
+      pl.position.set(0, 2.5, 0);
+      this.scene.add(pl);
+      this.interiorLights.push(pl);
+    }
+
+    // Subtle studio architectural turntable plinth + metric grid
+    this.plinth = new THREE.Mesh(
+      new THREE.CylinderGeometry(36, 37.2, 0.36, 64),
+      new THREE.MeshStandardMaterial({ color: 0x202d40, roughness: 0.86, metalness: 0.08 })
+    );
+    this.plinth.position.y = -0.19;
+    this.plinth.receiveShadow = true;
+    this.scene.add(this.plinth);
+
+    this.grid = new THREE.GridHelper(64, 32, 0x3c5a80, 0x22334a);
+    this.grid.position.y = -0.005;
+    this.scene.add(this.grid);
+
+    window.addEventListener("resize", () => this._resize());
+    this._resize();
+  }
+
+  _resize() {
+    const wrap = document.getElementById("viewport-wrap");
+    const rect = wrap.getBoundingClientRect();
+    const w = Math.max(320, Math.round(rect.width));
+    const h = Math.max(240, Math.round(rect.height));
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  }
+
+  _resolveCityAgentMaterial(matName, gmat) {
+    const pbr = gmat?.pbrMetallicRoughness || {};
+    const bc = pbr.baseColorFactor || [0.76, 0.74, 0.70, 1.0];
+    const pbrType = String(gmat?.extras?.pbr_type || "none").toLowerCase();
+    const lname = String(matName || "").toLowerCase();
+    const transparent = (gmat?.alphaMode === "BLEND") || bc[3] < 0.99;
+    const isGlass = transparent || pbrType === "glass" || lname.includes("glass");
+
+    let texKey = null;
+    if (!isGlass) {
+      if (pbrType === "brick" || lname.includes("brick")) texKey = "brick";
+      else if (pbrType === "stone" || pbrType === "limestone" || pbrType === "granite" || lname.includes("stone") || lname.includes("marble") || lname.includes("trim")) texKey = "stone";
+      else if (pbrType === "slate" || lname.includes("slate") || lname.includes("roof")) texKey = "slate";
+      else if (pbrType === "concrete" || lname.includes("concrete")) texKey = "concrete";
+      else if (pbrType === "wood" || lname.includes("wood")) texKey = "clapboard";
+    }
+    let texSet = { normalMap: null, roughnessMap: null };
+    if (texKey) {
+      if (!this.pbrCache[texKey]) this.pbrCache[texKey] = buildPBRTextureSet(texKey);
+      texSet = this.pbrCache[texKey];
+    }
+
+    const col = new THREE.Color(bc[0], bc[1], bc[2]);
+    const rough = pbr.roughnessFactor !== undefined ? pbr.roughnessFactor : (isGlass ? 0.05 : 0.76);
+    const metal = pbr.metallicFactor !== undefined ? pbr.metallicFactor : (isGlass ? 0.12 : 0.05);
+    const nScale = texKey === "brick" ? 1.05 : (texKey === "stone" ? 0.80 : (texKey === "slate" ? 0.95 : 0.65));
+
+    const opts = {
+      color: col,
+      roughness: rough,
+      metalness: metal,
+      normalMap: texSet.normalMap || null,
+      normalScale: new THREE.Vector2(nScale, nScale),
+      roughnessMap: (!isGlass && texSet.roughnessMap) ? texSet.roughnessMap : null,
+      emissive: gmat?.emissiveFactor ? new THREE.Color(...gmat.emissiveFactor) : new THREE.Color(0x000000),
+      emissiveIntensity: gmat?.emissiveFactor ? 1.0 : 0.0,
+      transparent,
+      opacity: isGlass ? Math.max(0.20, bc[3]) : bc[3],
+      depthWrite: !transparent || bc[3] > 0.85,
+      side: (transparent || gmat?.doubleSided) ? THREE.DoubleSide : THREE.FrontSide,
+      envMapIntensity: isGlass ? 2.4 : (metal > 0.4 ? 1.55 : 0.72),
+    };
+    let mat;
+    if (isGlass) {
+      opts.clearcoat = 1.0;
+      opts.clearcoatRoughness = 0.03;
+      opts.reflectivity = 1.0;
+      opts.ior = 1.52;
+      mat = new THREE.MeshPhysicalMaterial(opts);
+    } else {
+      mat = new THREE.MeshStandardMaterial(opts);
+    }
+    if (texKey === "brick" || texKey === "stone" || texKey === "concrete") {
+      applyMacroWeathering(mat, texKey);
+    }
+    return mat;
+  }
+
+  async _init() {
+    // Populate semantic legend chips
+    const legEl = document.getElementById("sem-legend");
+    if (legEl) {
+      legEl.innerHTML = CITY_AGENT_SEMANTICS.filter((s) => s.id > 0)
+        .map((s) => `<span style="display:inline-flex;align-items:center;gap:4px;font-size:9.5px;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,0.06);"><i style="width:7px;height:7px;border-radius:2px;background:${s.hex};display:inline-block;"></i>${s.label}</span>`)
+        .join("");
+    }
+
+    try {
+      const heroResp = await fetch("assets/hero_studio/hero_manifest.json");
+      const heroManifest = (heroResp && heroResp.ok) ? await heroResp.json() : { hero_assets: [] };
+      const manifest = { sculpted_lod_assets: [], buildings: [], city_agent_buildings: [] };
+      const caManifest = { buildings: [] };
+      this.studioMeta = {};
+
+      const items = [];
+      const supersededIds = new Set();
+      // 0. Standalone Blender 5.3 Museum-Grade Hero ArchViz Assets (PINNED FIRST! Automatically supersede coarse duplicates!)
+      for (const h of heroManifest.hero_assets || []) {
+        for (const repId of h.replaces || []) supersededIds.add(repId);
+        this.studioMeta[h.id] = {
+          featured_rank: h.rank ?? 0,
+          subtitle: h.subtitle,
+          default_slice_y: h.default_slice_y ?? 3.5,
+          highlights: h.highlights || [],
+          ref_photos: h.ref_photos || [],
+          views: h.views || [],
+        };
+        items.push({
+          id: h.id,
+          name: h.name,
+          kind: "hero",
+          isHero: true,
+          url: h.url,
+          filename: h.filename || `${h.id}.glb`,
+          kb: h.kb || 0,
+          parts: 0,
+          joints: 0,
+          rank: h.rank ?? 0,
+          subtitle: h.subtitle || "Standalone Blender 5.3 Hero ArchViz",
+          hasInterior: true,
+        });
+      }
+      // 1. Harvard Yard Sculpted Landmarks (filtered so Hero Studio versions cleanly supersede duplicates!)
+      for (const s of manifest.sculpted_lod_assets || []) {
+        if (supersededIds.has(s.id)) continue;
+        const sm = this.studioMeta[s.id] || {};
+        items.push({
+          id: s.id,
+          name: s.name,
+          kind: s.id === "john_harvard_statue" ? "flagship" : "sculpted",
+          isSculpted: true,
+          url: s.url,
+          filename: s.filename || `${s.id}.glb`,
+          kb: s.kb || 0,
+          parts: 0,
+          joints: 0,
+          rank: sm.featured_rank ?? (s.id === "john_harvard_statue" ? 1 : 22),
+          subtitle: sm.subtitle || `Harvard Yard Sculpted Monument · ${s.district || "harvard_yard"}`,
+          hasInterior: false,
+        });
+      }
+
+      // 2. Non-Superseded CityAgent Articulated Harvard Square Buildings (coarse Abbot/Coop/Smith/Brattle duplicates automatically replaced!)
+      const bldgById = {};
+      for (const b of manifest.buildings || []) bldgById[b.id] = b;
+
+      for (const ca of caManifest.buildings || manifest.city_agent_buildings || []) {
+        if (supersededIds.has(ca.id)) continue;
+        const sm = this.studioMeta[ca.id] || {};
+        const mb = bldgById[ca.id] || {};
+        const isFlagship = Boolean(ca.has_photo_interior || sm.featured_rank <= 15);
+        const rawName = ca.name || mb.name || ca.id;
+        items.push({
+          id: ca.id,
+          name: rawName,
+          kind: isFlagship ? "flagship" : "ca",
+          isCityAgent: true,
+          url: ca.url || `assets/city_agent/${ca.id}.glb`,
+          filename: `${ca.id}.glb`,
+          kb: ca.size_kb || 0,
+          parts: ca.part_count || 0,
+          joints: ca.moving_joints || 0,
+          db: ca.shape_diversity_Db || null,
+          tier: ca.tier || "evolve",
+          style: ca.style || mb.style || "",
+          rank: sm.featured_rank ?? (isFlagship ? 15 : 50),
+          subtitle: sm.subtitle || `${String(ca.tier || "evolve").toUpperCase()} · ${ca.storeys || mb.levels || "?"} fl · ${ca.moving_joints || 0} operable joints`,
+          hasInterior: isFlagship,
+        });
+      }
+
+      items.sort((a, b) => (a.rank - b.rank) || a.name.localeCompare(b.name));
+      this.catalog = items;
+      this._renderCatalog();
+
+      // Resolve ?id=<asset_id> from URL (redirect legacy superseded IDs straight to their new Hero Studio replacements!)
+      const params = new URLSearchParams(window.location.search);
+      const reqId = (params.get("id") || "").trim();
+      let initial = items.find((x) => x.id === reqId || x.id === reqId.replace(/^l6_/, ""));
+      if (!initial && reqId) {
+        const repHero = (heroManifest.hero_assets || []).find((h) => (h.replaces || []).includes(reqId));
+        if (repHero) initial = items.find((x) => x.id === repHero.id);
+      }
+      if (!initial) initial = items.find((x) => x.isHero) || items[0];
+      if (initial) {
+        await this.loadAsset(initial.id, params.get("view") || null);
+      }
+
+      this._exposeHandle();
+      this._animate();
+    } catch (err) {
+      console.error("[AssetStudio] init error:", err);
+      document.getElementById("vp-loader-msg").textContent = `Error: ${err.message}`;
+    }
+  }
+
+  _renderCatalog() {
+    const listEl = document.getElementById("cat-list");
+    const q = this.searchQuery.trim().toLowerCase();
+    const filtered = this.catalog.filter((it) => {
+      if (this.filterKind === "hero" && !it.isHero) return false;
+      if (this.filterKind === "flagship" && it.kind !== "flagship" && !it.isHero) return false;
+      if (this.filterKind === "sculpted" && !it.isSculpted) return false;
+      if (this.filterKind === "ca" && !it.isCityAgent) return false;
+      if (q && !(it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || it.subtitle.toLowerCase().includes(q))) {
+        return false;
+      }
+      return true;
+    });
+
+    listEl.innerHTML = filtered
+      .map((it) => {
+        const badgeCls = it.isHero ? "hero" : (it.kind === "flagship" ? "flagship" : (it.isSculpted ? "sculpted" : "ca"));
+        const badgeTxt = it.isHero ? "★ HERO" : (it.kind === "flagship" ? "★ PHOTO" : (it.isSculpted ? "YARD L6" : String(it.tier || "CA").toUpperCase()));
+        const activeCls = this.activeItem?.id === it.id ? " active" : "";
+        return `
+          <div class="cat-item${activeCls}" data-id="${it.id}">
+            <div class="cat-item-top">
+              <div class="cat-name">${it.name}</div>
+              <span class="cat-badge ${badgeCls}">${badgeTxt}</span>
+            </div>
+            <div class="cat-sub">${it.kb ? `${Math.round(it.kb)} KB` : ""}${it.joints ? ` · ${it.joints} joints` : ""} · ${it.subtitle}</div>
+          </div>`;
+      })
+      .join("");
+
+    listEl.querySelectorAll(".cat-item").forEach((el) => {
+      el.addEventListener("click", () => this.loadAsset(el.dataset.id));
+    });
+  }
+
+  async loadAsset(assetId, initialViewId = null) {
+    const item = this.catalog.find((x) => x.id === assetId || x.id === assetId.replace(/^l6_/, ""));
+    if (!item) return;
+    this.activeItem = item;
+    this._renderCatalog();
+
+    // Update shareable URL cleanly without reloading page
+    const url = new URL(window.location.href);
+    url.searchParams.set("id", item.id);
+    window.history.replaceState({}, "", url.toString());
+
+    const loader = document.getElementById("vp-loader");
+    const loaderMsg = document.getElementById("vp-loader-msg");
+    loader.classList.remove("hidden");
+    loaderMsg.textContent = `Loading ${item.name} (${item.filename})…`;
+
+    document.getElementById("asset-title").textContent = item.name;
+    document.getElementById("asset-subtitle").textContent = item.subtitle;
+    const dl = document.getElementById("btn-download");
+    dl.href = item.url;
+    dl.download = item.filename;
+
+    if (this.activeGroup) {
+      disposeThreeGroup(this.activeGroup);
+      this.activeGroup = null;
+      this.activeJoints = [];
+    }
+
+    const resp = await fetch(item.url);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ${item.url}`);
+    const buf = await resp.arrayBuffer();
+    const parsed = parseGLBToThreeGroup(
+      buf,
+      item.isCityAgent ? (mName, gmat) => this._resolveCityAgentMaterial(mName, gmat) : null
+    );
+    const { group, triCount, materialCount, joints } = parsed;
+
+    // Recenter on studio origin with ground plane strictly at y = 0
+    const box = new THREE.Box3().setFromObject(group);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
+    group.position.set(-center.x, -box.min.y, -center.z);
+    group.updateMatrixWorld(true);
+    this.scene.add(group);
+    this.activeGroup = group;
+    this.activeJoints = joints || [];
+    this.activeSize.copy(size);
+
+    // Scale studio plinth, shadow frustum & interior fill lights cleanly to this asset!
+    const hSpan = Math.max(size.x, size.z, 3.0);
+    const span = Math.max(size.x, size.y, size.z, 3.0);
+    const pScale = Math.max(0.14, Math.min(2.6, (hSpan * 0.78) / 36));
+    this.plinth.scale.set(pScale, 1, pScale);
+    this.grid.scale.set(pScale, 1, pScale);
+
+    const sc = Math.max(12, span * 0.95);
+    this.sunLight.shadow.camera.left = -sc;
+    this.sunLight.shadow.camera.right = sc;
+    this.sunLight.shadow.camera.top = sc;
+    this.sunLight.shadow.camera.bottom = -sc;
+    this.sunLight.shadow.camera.updateProjectionMatrix();
+
+    // Distribute 3 warm interior point lights along the asset's longer horizontal axis at ground-floor height!
+    const longX = size.x >= size.z;
+    for (let i = 0; i < this.interiorLights.length; i++) {
+      const f = (i - 1) * 0.28;
+      const pl = this.interiorLights[i];
+      pl.position.set(longX ? f * size.x : 0, Math.min(2.6, size.y * 0.42), longX ? 0 : f * size.z);
+      pl.distance = Math.max(12, hSpan * 0.85);
+      pl.intensity = this.interiorLightOn && !item.isSculpted ? 16.0 : 0.0;
+    }
+
+    // Configure Z-slice slider range to asset height!
+    const maxH = Math.max(2.0, Math.ceil((size.y + 0.5) * 10) / 10);
+    const sSl = document.getElementById("slider-slice");
+    sSl.min = "0.5";
+    sSl.max = String(maxH);
+    sSl.value = String(maxH);
+    this.setSliceY(null);
+    this.setGlassXray(false);
+
+    // Reset CityAgent look & articulation
+    this.lookCtrl.mode = "rgb";
+    this.lookCtrl.articulationQ = 0;
+    this.lookCtrl.highlightMoving = false;
+    this.lookCtrl.isPlaying = false;
+    document.getElementById("btn-art-play").textContent = "▶ Play";
+    document.getElementById("slider-art").value = "0";
+    document.getElementById("val-art").textContent = "0%";
+    document.getElementById("chk-hl-moving").checked = false;
+    document.querySelectorAll("#look-mode-group .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "rgb"));
+    document.getElementById("sem-legend").style.display = "none";
+
+    const caSec = document.getElementById("sec-cityagent");
+    caSec.style.display = item.isCityAgent ? "block" : "none";
+    document.getElementById("ca-joint-pill").textContent = `${this.activeJoints.length} operable joints`;
+
+    // Update top stats pill
+    document.getElementById("asset-stats").textContent =
+      `${triCount.toLocaleString()} tris · ${materialCount} mats · ${size.x.toFixed(1)}×${size.z.toFixed(1)}×${size.y.toFixed(1)}m · ${Math.round(item.kb || buf.byteLength / 1024)} KB`;
+
+    // Populate Highlights & Real Reference Photos
+    const meta = this.studioMeta[item.id] || {};
+    const hiSec = document.getElementById("sec-highlights");
+    const hiList = document.getElementById("hi-list");
+    if (meta.highlights && meta.highlights.length) {
+      hiSec.style.display = "block";
+      hiList.innerHTML = meta.highlights.map((h) => `<li>${h}</li>`).join("");
+    } else {
+      hiSec.style.display = "none";
+    }
+
+    const refSec = document.getElementById("sec-refs");
+    const refGrid = document.getElementById("ref-grid");
+    if (meta.ref_photos && meta.ref_photos.length) {
+      refSec.style.display = "block";
+      refGrid.innerHTML = meta.ref_photos
+        .map(
+          (rp) => `
+          <div class="ref-card" data-src="${rp.url}" data-cap="${rp.label}">
+            <img src="${rp.url}" alt="${rp.label}" loading="lazy" />
+            <div class="ref-cap">${rp.label}</div>
+          </div>`
+        )
+        .join("");
+      refGrid.querySelectorAll(".ref-card").forEach((c) => {
+        c.addEventListener("click", () => this._openLightbox(c.dataset.src, c.dataset.cap));
+      });
+    } else {
+      refSec.style.display = "none";
+    }
+
+    // Build dynamic bottom camera view chips!
+    const views = this._buildViewsForAsset(item, size, meta);
+    this.activeViews = views;
+    const vBar = document.getElementById("view-bar");
+    vBar.innerHTML = views
+      .map((v) => {
+        const isInt = v.slice != null || /walk-in|interior|cutaway|shoe/i.test(v.label);
+        return `<button class="v-chip${isInt ? " interior-chip" : ""}" data-vid="${v.id}">${v.label}</button>`;
+      })
+      .join("");
+    vBar.querySelectorAll(".v-chip").forEach((b) => {
+      b.addEventListener("click", () => this.applyView(b.dataset.vid, false));
+    });
+
+    const pickView = (initialViewId && views.find((v) => v.id === initialViewId)) ? initialViewId : views[0].id;
+    this.applyView(pickView, true);
+
+    loader.classList.add("hidden");
+  }
+
+  _buildViewsForAsset(item, size, meta) {
+    const span = Math.max(size.x, size.y, size.z, 3.0);
+    const h = size.y;
+    const sliceDef = meta.default_slice_y ?? Math.min(3.5, Math.max(2.2, h * 0.35));
+
+    if (meta.views && meta.views.length) {
+      const hasTop = meta.views.some((v) => v.id === "topdown");
+      const out = [...meta.views];
+      if (!hasTop && !item.isSculpted) {
+        out.push({
+          id: "topdown",
+          label: "Top-Down Floorplan",
+          pos: [0.01, Math.max(14, span * 1.15), Math.max(2.5, span * 0.14)],
+          target: [0, 1.0, 0],
+          slice: sliceDef,
+        });
+      }
+      return out;
+    }
+
+    const base = [
+      { id: "ext", label: "Exterior 3/4", pos: [span * 0.95, h * 0.68 + 1.5, span * 1.05], target: [0, h * 0.42, 0], slice: null },
+      { id: "front", label: "Front Elevation", pos: [0, Math.max(2.2, h * 0.45), span * 1.25], target: [0, h * 0.42, 0], slice: null },
+    ];
+    if (!item.isSculpted) {
+      base.push({
+        id: "cutaway",
+        label: `Interior Cutaway (z=${sliceDef.toFixed(1)}m)`,
+        pos: [span * 0.45, Math.max(11, span * 0.78), span * 0.72],
+        target: [0, 1.2, 0],
+        slice: sliceDef,
+      });
+      base.push({
+        id: "topdown",
+        label: "Top-Down Floorplan",
+        pos: [0.01, Math.max(14, span * 1.15), Math.max(2.0, span * 0.12)],
+        target: [0, 1.0, 0],
+        slice: sliceDef,
+      });
+    } else {
+      base.push({
+        id: "closeup",
+        label: "Detail Close-Up",
+        pos: [span * 0.42, h * 0.56, span * 0.48],
+        target: [0, h * 0.48, 0],
+        slice: null,
+      });
+    }
+    return base;
+  }
+
+  applyView(viewId, instant = false) {
+    const v = (this.activeViews || []).find((x) => x.id === viewId);
+    if (!v) return;
+    document.querySelectorAll("#view-bar .v-chip").forEach((c) => c.classList.toggle("active", c.dataset.vid === viewId));
+    this.autoSpin = false;
+    document.getElementById("btn-spin").classList.remove("active");
+
+    if (v.slice !== undefined) {
+      this.setSliceY(v.slice);
+    }
+    if (v.xray_glass !== undefined) {
+      this.setGlassXray(Boolean(v.xray_glass));
+    } else if (v.slice == null) {
+      this.setGlassXray(false);
+    }
+    this.flyTo(v.pos, v.target, instant ? 0 : 0.65);
+  }
+
+  setSliceY(yVal) {
+    const maxH = Number(document.getElementById("slider-slice").max) || 30;
+    const isOff = yVal == null || Number(yVal) >= maxH - 0.15;
+    this.sliceEnabled = !isOff;
+    this.sliceY = isOff ? maxH + 10 : Number(yVal);
+    this.slicePlane.constant = this.sliceY;
+
+    const sSl = document.getElementById("slider-slice");
+    sSl.value = String(isOff ? maxH : this.sliceY);
+    document.getElementById("val-slice").textContent = isOff ? "Full Exterior" : `Cutaway @ ${this.sliceY.toFixed(1)}m`;
+    document.getElementById("val-slice-m").textContent = isOff ? "OFF" : `${this.sliceY.toFixed(1)}m`;
+
+    const planes = this.sliceEnabled ? [this.slicePlane] : [];
+    // Apply clipping planes to EVERY RGB material AND CityAgent mode material cleanly!
+    for (const m of Object.values(this.lookCtrl.modeMaterials)) {
+      m.clippingPlanes = planes;
+      m.clipShadows = true;
+    }
+    this.lookCtrl.movingHighlightMat.clippingPlanes = planes;
+    this.lookCtrl.movingHighlightGlassMat.clippingPlanes = planes;
+    if (this.activeGroup) {
+      this.activeGroup.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const mats = [];
+        if (obj.material) mats.push(obj.material);
+        if (obj.userData.rgbMaterial && obj.userData.rgbMaterial !== obj.material) mats.push(obj.userData.rgbMaterial);
+        for (const m of mats) {
+          m.clippingPlanes = planes;
+          m.clipShadows = true;
+        }
+      });
+    }
+  }
+
+  setGlassXray(on) {
+    this.glassXray = Boolean(on);
+    document.getElementById("chk-glass-xray").checked = this.glassXray;
+    if (!this.activeGroup) return;
+    this.activeGroup.traverse((obj) => {
+      if (!obj.isMesh) return;
+      const mat = obj.userData.rgbMaterial || obj.material;
+      const nm = String(mat?.name || "").toLowerCase();
+      const isTransGlass = Boolean(mat?.transparent && !mat?.map) || nm.includes("glass_clear") || nm.includes("glass_window");
+      if (isTransGlass) {
+        obj.visible = !this.glassXray;
+      }
+    });
+  }
+
+  setLookMode(mode) {
+    if (!this.activeItem?.isCityAgent) return;
+    this.lookCtrl.mode = mode;
+    document.querySelectorAll("#look-mode-group .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+    document.getElementById("sem-legend").style.display = mode === "semantic" ? "flex" : "none";
+    this.lookCtrl.applyLookToGroup(this.activeGroup);
+    this.setSliceY(this.sliceEnabled ? this.sliceY : null);
+  }
+
+  setArticulation(q) {
+    const clamped = Math.max(0, Math.min(1, Number(q) || 0));
+    this.lookCtrl.articulationQ = clamped;
+    const pct = Math.round(clamped * 100);
+    document.getElementById("val-art").textContent = `${pct}%`;
+    document.getElementById("slider-art").value = String(pct);
+    this.lookCtrl.applyArticulationToJoints(this.activeJoints, clamped);
+  }
+
+  setSunAngle(deg) {
+    const rad = (Number(deg) * Math.PI) / 180;
+    const r = 82;
+    this.sunLight.position.set(Math.sin(rad) * r, 86, Math.cos(rad) * r);
+    document.getElementById("val-sun").textContent = `${Math.round(deg)}°`;
+  }
+
+  _openLightbox(src, cap) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox-cap").textContent = cap || "";
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  _bindUI() {
+    document.getElementById("btn-toggle-cat").addEventListener("click", (e) => {
+      const p = document.getElementById("catalog-panel");
+      p.classList.toggle("collapsed");
+      e.currentTarget.classList.toggle("active", !p.classList.contains("collapsed"));
+      setTimeout(() => this._resize(), 220);
+    });
+    document.getElementById("btn-toggle-insp").addEventListener("click", (e) => {
+      const p = document.getElementById("inspector-panel");
+      p.classList.toggle("collapsed");
+      e.currentTarget.classList.toggle("active", !p.classList.contains("collapsed"));
+      setTimeout(() => this._resize(), 220);
+    });
+    document.getElementById("btn-spin").addEventListener("click", (e) => {
+      this.autoSpin = !this.autoSpin;
+      e.currentTarget.classList.toggle("active", this.autoSpin);
+    });
+    document.getElementById("cat-search").addEventListener("input", (e) => {
+      this.searchQuery = e.target.value || "";
+      this._renderCatalog();
+    });
+    document.querySelectorAll(".cf-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        this.filterKind = b.dataset.filter;
+        document.querySelectorAll(".cf-btn").forEach((x) => x.classList.toggle("active", x === b));
+        this._renderCatalog();
+      });
+    });
+
+    // Z-Slice Cutaway Controls
+    document.getElementById("slider-slice").addEventListener("input", (e) => {
+      this.setSliceY(Number(e.target.value));
+    });
+    document.getElementById("btn-peel-interior").addEventListener("click", () => {
+      const meta = this.studioMeta[this.activeItem?.id] || {};
+      const y = meta.default_slice_y ?? Math.min(3.5, Math.max(2.2, this.activeSize.y * 0.35));
+      this.setSliceY(y);
+      const cutV = (this.activeViews || []).find((v) => v.id === "cutaway");
+      if (cutV) this.flyTo(cutV.pos, cutV.target, 0.55);
+    });
+    document.getElementById("btn-full-exterior").addEventListener("click", () => {
+      this.setSliceY(null);
+      this.setGlassXray(false);
+    });
+    document.getElementById("chk-glass-xray").addEventListener("change", (e) => {
+      this.setGlassXray(e.target.checked);
+    });
+    document.getElementById("chk-int-light").addEventListener("change", (e) => {
+      this.interiorLightOn = e.target.checked;
+      for (const pl of this.interiorLights) {
+        pl.intensity = this.interiorLightOn && !this.activeItem?.isSculpted ? 16.0 : 0.0;
+      }
+    });
+
+    // CityAgent Controls
+    document.querySelectorAll("#look-mode-group .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => this.setLookMode(b.dataset.mode));
+    });
+    document.getElementById("slider-art").addEventListener("input", (e) => {
+      this.lookCtrl.isPlaying = false;
+      document.getElementById("btn-art-play").textContent = "▶ Play";
+      this.setArticulation(Number(e.target.value) / 100);
+    });
+    document.getElementById("btn-art-play").addEventListener("click", () => {
+      this.lookCtrl.isPlaying = !this.lookCtrl.isPlaying;
+      document.getElementById("btn-art-play").textContent = this.lookCtrl.isPlaying ? "⏸ Pause" : "▶ Play";
+    });
+    document.getElementById("chk-hl-moving").addEventListener("change", (e) => {
+      this.lookCtrl.highlightMoving = e.target.checked;
+      this.lookCtrl.applyLookToGroup(this.activeGroup);
+      this.setSliceY(this.sliceEnabled ? this.sliceY : null);
+    });
+    document.getElementById("slider-sun").addEventListener("input", (e) => {
+      this.setSunAngle(Number(e.target.value));
+    });
+
+    document.getElementById("lightbox").addEventListener("click", () => {
+      document.getElementById("lightbox").classList.remove("open");
+    });
+  }
+
+  // ---------------- Camera Orbit, Pan, Macro Zoom (0.15m) & WASD Walk-In ----------------
+  _setSphericalFromPos(pos, tgt) {
+    const off = pos.clone().sub(tgt);
+    const r = Math.max(0.15, off.length());
+    this.spherical.radius = r;
+    this.spherical.phi = Math.max(0.03, Math.min(Math.PI * 0.92, Math.acos(Math.max(-1, Math.min(1, off.y / r)))));
+    this.spherical.theta = Math.atan2(off.x, off.z);
+  }
+
+  _syncCamera() {
+    const { radius, phi, theta } = this.spherical;
+    const sinP = Math.sin(phi);
+    this.camera.position.set(
+      this.target.x + radius * sinP * Math.sin(theta),
+      Math.max(0.12, this.target.y + radius * Math.cos(phi)),
+      this.target.z + radius * sinP * Math.cos(theta)
+    );
+    const targetNear = Math.max(0.03, Math.min(0.65, radius * 0.012));
+    if (Math.abs(targetNear - this.camera.near) > 0.003) {
+      this.camera.near = targetNear;
+      this.camera.updateProjectionMatrix();
+    }
+    this.camera.lookAt(this.target);
+  }
+
+  flyTo(posArr, tgtArr, durationSec = 0.65) {
+    const dstPos = new THREE.Vector3(posArr[0], posArr[1], posArr[2]);
+    const dstTgt = new THREE.Vector3(tgtArr[0], tgtArr[1], tgtArr[2]);
+    if (durationSec <= 0.01) {
+      this.camAnim = null;
+      this.target.copy(dstTgt);
+      this._setSphericalFromPos(dstPos, dstTgt);
+      this._syncCamera();
+      return;
+    }
+    this.camAnim = {
+      t0: performance.now(),
+      dur: durationSec * 1000,
+      srcPos: this.camera.position.clone(),
+      srcTgt: this.target.clone(),
+      dstPos,
+      dstTgt,
+    };
+  }
+
+  _bindNavigation() {
+    let dragging = false;
+    let mode = "orbit";
+    let lastX = 0, lastY = 0;
+
+    this.canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+    this.canvas.addEventListener("pointerdown", (e) => {
+      this.camAnim = null;
+      this.autoSpin = false;
+      document.getElementById("btn-spin").classList.remove("active");
+      dragging = true;
+      mode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
+      lastX = e.clientX;
+      lastY = e.clientY;
+      this.canvas.setPointerCapture(e.pointerId);
+    });
+    this.canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (mode === "orbit") {
+        this.spherical.theta -= dx * 0.006;
+        this.spherical.phi = Math.max(0.03, Math.min(Math.PI * 0.92, this.spherical.phi - dy * 0.0055));
+      } else {
+        const ps = Math.max(0.0025, this.spherical.radius * 0.0014);
+        const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 0);
+        const up = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 1);
+        this.target.addScaledVector(right, -dx * ps);
+        this.target.addScaledVector(up, dy * ps);
+      }
+      this._syncCamera();
+    });
+    this.canvas.addEventListener("pointerup", () => { dragging = false; });
+
+    this.canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      this.camAnim = null;
+      const factor = Math.pow(1.0016, e.deltaY);
+      this.spherical.radius = Math.max(0.15, Math.min(260, this.spherical.radius * factor));
+      this._syncCamera();
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      this.keys.add(e.key.toLowerCase());
+    });
+    window.addEventListener("keyup", (e) => this.keys.delete(e.key.toLowerCase()));
+  }
+
+  _animate() {
+    requestAnimationFrame(() => this._animate());
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - this._lastFrameMs) / 1000));
+    this._lastFrameMs = now;
+
+    if (this.camAnim) {
+      const t = Math.min(1, (now - this.camAnim.t0) / this.camAnim.dur);
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const pos = this.camAnim.srcPos.clone().lerp(this.camAnim.dstPos, ease);
+      const tgt = this.camAnim.srcTgt.clone().lerp(this.camAnim.dstTgt, ease);
+      this.target.copy(tgt);
+      this._setSphericalFromPos(pos, tgt);
+      this._syncCamera();
+      if (t >= 1) this.camAnim = null;
+    } else if (this.autoSpin) {
+      this.spherical.theta += dt * 0.45;
+      this._syncCamera();
+    }
+
+    // Smooth WASD / QE walk-in camera translation
+    if (this.keys.size > 0) {
+      const spd = Math.max(1.2, this.spherical.radius * 0.45) * dt;
+      const fwd = new THREE.Vector3();
+      this.camera.getWorldDirection(fwd);
+      fwd.y = 0;
+      if (fwd.lengthSq() > 1e-4) fwd.normalize();
+      const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+      let moved = false;
+      if (this.keys.has("w")) { this.target.addScaledVector(fwd, spd); moved = true; }
+      if (this.keys.has("s")) { this.target.addScaledVector(fwd, -spd); moved = true; }
+      if (this.keys.has("d")) { this.target.addScaledVector(right, spd); moved = true; }
+      if (this.keys.has("a")) { this.target.addScaledVector(right, -spd); moved = true; }
+      if (this.keys.has("e")) { this.target.y += spd * 0.65; moved = true; }
+      if (this.keys.has("q")) { this.target.y = Math.max(0.2, this.target.y - spd * 0.65); moved = true; }
+      if (moved) this._syncCamera();
+    }
+
+    const q = this.lookCtrl.tick(dt);
+    if (q !== null) {
+      this.setArticulation(q);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  _exposeHandle() {
+    window.__assetStudio = {
+      loadAsset: (id, viewId) => this.loadAsset(id, viewId),
+      applyView: (vid, instant = true) => this.applyView(vid, instant),
+      setSliceY: (y) => this.setSliceY(y),
+      setGlassXray: (on) => this.setGlassXray(on),
+      setLookMode: (m) => this.setLookMode(m),
+      setArticulation: (q) => this.setArticulation(q),
+      flyTo: (p, t) => this.flyTo(p, t, 0),
+      getCatalogCount: () => this.catalog.length,
+      getActive: () => ({
+        id: this.activeItem?.id,
+        name: this.activeItem?.name,
+        joints: this.activeJoints.length,
+        views: (this.activeViews || []).map((v) => v.id),
+        sliceEnabled: this.sliceEnabled,
+        sliceY: this.sliceY,
+      }),
+    };
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  new IndependentAssetStudio();
+});
