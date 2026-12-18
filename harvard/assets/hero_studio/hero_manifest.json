@@ -2,197 +2,208 @@
   "hero_assets": [
     {
       "id": "hero_harvard_sec",
-      "name": "Harvard Science and Engineering Complex (SEC \u00b7 150 Western Ave, Allston \u00b7 6-Story Flagship Hero)",
+      "name": "Harvard Science and Engineering Complex (SEC \u00b7 150 Western Ave \u00b7 Structural Skeleton L1\u2013L6)",
       "rank": 0,
       "replaces": [],
       "url": "assets/hero_studio/harvard_sec.glb",
       "filename": "harvard_sec.glb",
-      "kb": 68488.1,
-      "subtitle": "Blender 5.3 Hierarchical Floor-by-Floor CAD Flagship \u00b7 Calibrated Behnisch Plans L1\u2013L6 \u00b7 8-Critic Gemini 3.1 Pro + 50-Stem 4K PBR ($1,001 USD)",
+      "kb": 7567.2,
+      "subtitle": "Blender 5.3 Clean Structural Skeleton Only \u00b7 Sub-Pixel Registered Behnisch CAD L1\u2013L6 \u00b7 Zero Furniture \u00b7 19 Walk-Through L1 Gates \u00b7 42 Verified Floor-to-Floor Stairs",
       "default_slice_y": null,
       "highlights": [
-        "ALL 7 EXTERIOR & INTERIOR LEVEL-1 GATES: Revolving glass drum at Gate 01 (150 Western Ave) w/ cantilevered LED canopy & crimson SEAS blade plaques, slider/swing South courtyard gates, West Stadium bicycle pavilion & sunken SE loading dock retaining ramp.",
-        "360\u00b0 FLUSH TYPE 316L HYDROFORMED STAINLESS-STEEL SCREEN: Sculpted 3D bmesh inverted-U solar hoods w/ perforated baffles (South), open 36\u00b0 oblique C-fins (East/West), faceted wave louver ribs (North), mitered corner pilasters & 12 flanged rooftop exhaust stacks.",
-        "FULL L1\u2013L6 INTERLOCKING ATRIUM STAIRCASES & SILVER DIAMOND-MESH BALUSTRADES: Main/East grand L1->L2 oak stair & L2->L6 crisscross flights, West Atrium L1->L6 shaft, recessed LED soffits, white steel frames, oak inner handrails, sky bridges, slatted ceiling baffles & circular skylight oculi.",
-        "MODULAR CAD-CALIBRATED L1\u2013L6 ROOMS & SPLAYED COURTYARD: Winokur origami auditorium, REEF octopus makerspace, Commons Cafe, Mark I museum exhibit, L2 Wojcicki Library, L3\u2013L4 clipped sedum green-roof terraces, wet fume-hood labs, L5/L6 faculty offices & organic courtyard trees."
+        "PURE ARCHITECTURAL STRUCTURAL SKELETON (ZERO FURNITURE / CLUTTER): Clean slabs, transparent glazed structural perimeter w/ mullions, single-wall room partitions, and open stairs built directly from sub-pixel registered Behnisch Architekten CAD plans L1\u2013L6 (<= 0.14m core vertical lock).",
+        "ALL 19 LEVEL-1 EXTERIOR DOORS & RECESSED VESTIBULES: Flush ground-level thresholds along Western Ave (main revolving & wing portals), South Courtyard, West Stadium Way, East Plaza Commons Cafe, SW/SE wings, and SE Loading Dock.",
+        "LAYER-BY-LAYER L1\u2013L6 SLABS, TERRACES & EXACT PER-FLOOR VOIDS: Unique trapezoidal Main Atrium, West Atrium, Center-West (L4\u2013L5), NW-Center (L3\u2013L6), NW (L3), and NE (L2\u2013L6) cutouts plus L3/L4 open-air wing terrace roof slabs & gapped atrium balustrades.",
+        "STAIRS FIRST \u2014 42 VERIFIED FLOOR-TO-FLOOR CONNECTIONS: All 17 open atrium/lightwell stairs (oak treads, stepped risers, twin stringers, dogleg landings & flush aprons) + 25 vertical core switchbacks with 0 slab/rail collisions."
       ],
       "ref_photos": [
         {
           "url": "assets/refs/hero_harvard_sec/SEC-14_ad_ext_360_plates_corners.jpg",
-          "label": "SEC 360\u00b0 Hydroformed Plates, Corners & SE Loading Dock Ramp"
-        },
-        {
-          "url": "assets/refs/hero_harvard_sec/gate_01_north_crimson1.jpg",
-          "label": "150 Western Ave Gate 01 Revolving Drum & Canopy"
+          "label": "SEC Exterior Volume Reference"
         },
         {
           "url": "assets/refs/hero_harvard_sec/SEC-01_main_atrium_stairs_up.jpg",
-          "label": "Main Atrium L1\u2013L6 Interlocking Oak & White Steel Stairs"
-        },
-        {
-          "url": "assets/refs/hero_harvard_sec/SEC-05_ad_atrium_handrails.jpg",
-          "label": "White Steel Frame, Silver Diamond Mesh & Oak Handrails"
+          "label": "Main Atrium L1\u2013L6 Stair Geometry Reference"
         },
         {
           "url": "assets/refs/hero_harvard_sec/SEC-06_west_atrium_crisscross.jpg",
-          "label": "West Atrium Full-Height Crisscrossing Staircases"
+          "label": "West Atrium Crisscrossing Stairs Reference"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/SEC-17_crimson_yard_amphitheater.jpg",
-          "label": "Splayed South Courtyard Amphitheater Lawn & Stepped Terraces"
+          "url": "assets/refs/hero_harvard_sec/ad_26.jpg",
+          "label": "Official Behnisch Level 1 CAD Plan"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/gate_06_int_reef_doors.jpg",
-          "label": "REEF Makerspace Octopus Mural & Interior Doors"
+          "url": "assets/refs/hero_harvard_sec/ad_27.jpg",
+          "label": "Official Behnisch Level 2 CAD Plan"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/ad_01.jpg",
-          "label": "Winokur Auditorium Honey-Oak Origami Baffle Ceiling"
+          "url": "assets/refs/hero_harvard_sec/ad_28.jpg",
+          "label": "Official Behnisch Level 3 CAD Plan"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/ad_15.jpg",
-          "label": "Commons Cafe & L2 Atrium Study Booths"
+          "url": "assets/refs/hero_harvard_sec/ad_29.jpg",
+          "label": "Official Behnisch Level 4 CAD Plan"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/ad_16.jpg",
-          "label": "L4/L5 NovaGuard Fume-Hood Wet Research Labs & MEP"
+          "url": "assets/refs/hero_harvard_sec/ad_30.jpg",
+          "label": "Official Behnisch Level 5 CAD Plan"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_31.jpg",
+          "label": "Official Behnisch Level 6 CAD Plan"
         }
       ],
       "views": [
         {
-          "id": "ext_south_hero",
-          "label": "South Courtyard & 360\u00b0 Plates Hero",
+          "id": "ext_south_structure",
+          "label": "Full Structural Skeleton (South Courtyard)",
           "pos": [
-            12.0,
-            25.208,
-            81.0
+            22.0,
+            44.42,
+            98.0
           ],
           "target": [
-            2.0,
-            15.208,
-            -9.0
+            -2.0,
+            10.42,
+            -8.0
           ],
           "slice": null
         },
         {
-          "id": "ext_north_gate",
-          "label": "150 Western Ave North Gate 01",
+          "id": "ext_north_gates",
+          "label": "150 Western Ave L1 North Gates",
           "pos": [
-            -13.4,
-            5.708,
-            -49.84
+            -7.0,
+            6.42,
+            -58.0
           ],
           "target": [
-            -18.01,
-            5.008,
-            -38.89
+            -3.5,
+            2.42,
+            -36.0
           ],
           "slice": null
         },
         {
-          "id": "plates_corner_360",
-          "label": "SE Corner 360\u00b0 Hydroformed Plates",
+          "id": "walk_main_stairs",
+          "label": "Main Atrium L1\u2013L6 Stair Connections",
           "pos": [
-            106.0,
-            27.208,
-            53.0
+            6.0,
+            12.42,
+            4.0
           ],
           "target": [
-            50.0,
-            18.208,
-            3.0
-          ],
-          "slice": null
-        },
-        {
-          "id": "walk_main_atrium",
-          "label": "Main Atrium L1\u2013L6 Grand Stair",
-          "pos": [
-            -6.0,
-            5.008,
-            -6.0
-          ],
-          "target": [
-            9.0,
-            13.708,
-            -13.0
+            14.0,
+            11.42,
+            -14.0
           ],
           "slice": null
         },
         {
           "id": "walk_west_stairs",
-          "label": "West Atrium Crisscrossing Stairs",
+          "label": "West Atrium L1\u2013L6 Stair Connections",
           "pos": [
-            -30.5,
-            14.208,
-            -14.0
+            -29.5,
+            16.92,
+            -13.0
           ],
           "target": [
-            -40.0,
-            18.208,
-            -10.0
+            -39.5,
+            13.92,
+            -11.5
           ],
           "slice": null
         },
         {
-          "id": "cut_l1_gates",
-          "label": "L1 Cutaway \u00b7 All 7 Gates & Winokur",
+          "id": "cut_l1",
+          "label": "L1 Cutaway \u00b7 Gates, Rooms & Stairs",
           "pos": [
-            -1.0,
-            71.208,
-            67.0
+            -2.0,
+            74.42,
+            62.0
           ],
           "target": [
-            -1.0,
-            5.208,
-            -7.0
+            -2.0,
+            1.92,
+            -6.0
           ],
-          "slice": 6.81
+          "slice": 3.82
         },
         {
           "id": "cut_l2",
-          "label": "L2 Cutaway \u00b7 Library & Classrooms",
+          "label": "L2 Cutaway \u00b7 Rooms, Voids & Stairs",
           "pos": [
-            -41.0,
-            61.208,
-            70.0
+            -2.0,
+            78.42,
+            62.0
           ],
           "target": [
-            -4.0,
-            9.208,
-            -10.0
+            -2.0,
+            6.42,
+            -6.0
           ],
-          "slice": 11.41
+          "slice": 8.42
+        },
+        {
+          "id": "cut_l3",
+          "label": "L3 Cutaway \u00b7 Rooms, Voids & Stairs",
+          "pos": [
+            -2.0,
+            82.42,
+            62.0
+          ],
+          "target": [
+            -2.0,
+            10.92,
+            -8.0
+          ],
+          "slice": 12.92
         },
         {
           "id": "cut_l4",
-          "label": "L4 Cutaway \u00b7 Offices, Labs & Terraces",
+          "label": "L4 Cutaway \u00b7 Rooms, Voids & Stairs",
           "pos": [
-            49.0,
-            67.208,
-            70.0
+            -2.0,
+            80.42,
+            52.0
           ],
           "target": [
-            -1.0,
-            17.208,
-            -15.0
+            -6.0,
+            15.42,
+            -18.0
           ],
-          "slice": 20.71
+          "slice": 17.42
         },
         {
-          "id": "walk_l5_office_plates",
-          "label": "L5 Faculty Office Looking Out Through Plates",
+          "id": "cut_l5",
+          "label": "L5 Cutaway \u00b7 Rooms, Voids & Stairs",
           "pos": [
-            -63.67,
-            23.028,
-            -25.75
+            -2.0,
+            84.42,
+            52.0
           ],
           "target": [
-            -60.92,
-            22.688,
-            -34.72
+            -6.0,
+            19.92,
+            -18.0
           ],
-          "slice": null
+          "slice": 21.92
+        },
+        {
+          "id": "cut_l6",
+          "label": "L6 Cutaway \u00b7 Rooms, Voids & Stairs",
+          "pos": [
+            -2.0,
+            88.42,
+            52.0
+          ],
+          "target": [
+            -6.0,
+            24.42,
+            -18.0
+          ],
+          "slice": 26.42
         }
       ]
     },
@@ -203,7 +214,7 @@
       "replaces": [],
       "url": "assets/hero_studio/harvard_mbta_plaza.glb",
       "filename": "harvard_mbta_plaza.glb",
-      "kb": 4702.4,
+      "kb": 42248.4,
       "subtitle": "Blender 5.3 GSD CAD Hero \u00b7 5+ Matched-Pair Gemini 3.1 Pro Rounds \u00b7 Verdigris Visitor Dome, Descending Red Line Stairs & Escalators, Mirror-Copper Elevator & 1380 Mass Ave Pressed/Starbucks!",
       "default_slice_y": 4.2,
       "highlights": [
@@ -333,7 +344,7 @@
       "replaces": [],
       "url": "assets/hero_studio/harvard_lampoon.glb",
       "filename": "harvard_lampoon.glb",
-      "kb": 7748.2,
+      "kb": 38530.6,
       "subtitle": "Blender 5.3 GSD CAD Hero \u00b7 5+ Matched-Pair Gemini 3.1 Pro Rounds \u00b7 Flemish-Bond Face Turret, Purple/Gold Saltire Doors, Filigree Copper Ibis Dome & 1876/1909 Crow-Stepped Gables!",
       "default_slice_y": null,
       "highlights": [
@@ -443,7 +454,7 @@
       "replaces": [],
       "url": "assets/hero_studio/jfk_massave_block.glb",
       "filename": "jfk_massave_block.glb",
-      "kb": 32539.6,
+      "kb": 72435.6,
       "subtitle": "Blender 5.3 GSD Standalone-First 4-Building Block \u00b7 100% Composed From Multi-Round Audited Heroes \u00b7 Full Walk-In Shops Across Both Sides of JFK St!",
       "default_slice_y": 4.2,
       "highlights": [
@@ -578,7 +589,7 @@
       "replaces": [],
       "url": "assets/hero_studio/russell_house_tavern.glb",
       "filename": "russell_house_tavern.glb",
-      "kb": 9953.8,
+      "kb": 23938.3,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 4 Gemini 3.1 Pro Rounds \u00b7 5-Bay Federal Brick, Baroque Iron Courtyard Arch, 3-Story Glass Atrium & Backlit Amber Marble Bar!",
       "default_slice_y": 3.7,
       "highlights": [
@@ -709,7 +720,7 @@
       "replaces": [],
       "url": "assets/hero_studio/capital_one_cafe.glb",
       "filename": "capital_one_cafe.glb",
-      "kb": 4743.9,
+      "kb": 10859.6,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 3 Gemini 3.1 Pro Rounds \u00b7 4 Smooth Brownstone Arches, Verve Coffee Bar & Sweeping Cove-Lit Acoustic Baffle Ceiling!",
       "default_slice_y": 4.05,
       "highlights": [
@@ -870,7 +881,7 @@
       "replaces": [],
       "url": "assets/hero_studio/harvard_triangle_corner.glb",
       "filename": "harvard_triangle_corner.glb",
-      "kb": 11214.6,
+      "kb": 24305.1,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero (R6 \u00b7 0 Collisions) \u00b7 Rebuilt 1:1 Chase Bank & sweetgreen, Read Block Flatiron Nose, SoBol, Comedy Studio, El Jefe's, Union Sq Donuts & Central Rock Gym Exterior!",
       "default_slice_y": 4.4,
       "highlights": [
@@ -1049,7 +1060,7 @@
       "replaces": [],
       "url": "assets/hero_studio/abbot_coop_block.glb",
       "filename": "abbot_coop_block.glb",
-      "kb": 54858.5,
+      "kb": 116625.1,
       "subtitle": "Blender 5.3 GSD CAD 4-Building Block (R13) \u00b7 True 0\u00b0 Collinear Joe's/Coop Seam & 124\u00b0 Obtuse Joe's Corner \u00b7 Modernist BofA + R6 Zero-Floating Charles Schwab!",
       "default_slice_y": 4.05,
       "highlights": [
@@ -1161,7 +1172,7 @@
       "replaces": [],
       "url": "assets/hero_studio/brattle_block.glb",
       "filename": "brattle_block.glb",
-      "kb": 8456.9,
+      "kb": 10496.9,
       "subtitle": "Blender 5.3 GSD Standalone-First Composed Block \u00b7 32 Brattle St + Sweeping Sunken Downstairs Stairs + Monolith Pulp Fiction Kiosk + Green Standing-Seam Gambrel Roof!",
       "default_slice_y": 3.45,
       "highlights": [
@@ -1275,7 +1286,7 @@
       ],
       "url": "assets/hero_studio/smith_campus_center.glb",
       "filename": "smith_campus_center.glb",
-      "kb": 14837.3,
+      "kb": 32621.4,
       "subtitle": "Blender 5.3 GSD CAD Hero (R8 \u00b7 0 Collisions) \u00b7 2K Sert Concrete Tower, Volumetric Slatted Wood Atrium Ceiling, Rebuilt 1F Kiosks & Full 2F Study Center w/ Fireplaces!",
       "default_slice_y": 7.6,
       "highlights": [
@@ -1454,7 +1465,7 @@
       "replaces": [],
       "url": "assets/hero_studio/arrow_st_block.glb",
       "filename": "arrow_st_block.glb",
-      "kb": 10206.1,
+      "kb": 11509.7,
       "subtitle": "Blender 5.3 GSD Enlarged Block (R4 Flush Back-to-Back Topology) \u00b7 Faro R12 + BerryLine R7 + Arrow St Pocket Park + Zinneken's on Raised Mass Ave Grade!",
       "default_slice_y": 3.15,
       "highlights": [
@@ -1562,7 +1573,7 @@
       "replaces": [],
       "url": "assets/hero_studio/joes_pizza.glb",
       "filename": "joes_pizza.glb",
-      "kb": 10078.1,
+      "kb": 31065.3,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 10.0/10.0 Gemini 3.1 Pro Pass \u00b7 4K Real Rectified Signboard, Single-Sided Outer-Only Decals & 36 Real Celebrity Frames",
       "default_slice_y": 3.55,
       "highlights": [
@@ -1694,7 +1705,7 @@
       "replaces": [],
       "url": "assets/hero_studio/faro_cafe.glb",
       "filename": "faro_cafe.glb",
-      "kb": 5800.7,
+      "kb": 7616.1,
       "subtitle": "Blender 5.3 CAD Hero (R12) \u00b7 Transverse Limewash Brick Partition w/ Botanical Print, 4-Story Exterior w/ FACP Plaque & Ladder, Pay-It-Forward Board & Chessboard Nook!",
       "default_slice_y": 3.15,
       "highlights": [
@@ -1822,7 +1833,7 @@
       "replaces": [],
       "url": "assets/hero_studio/alden_harlow.glb",
       "filename": "alden_harlow.glb",
-      "kb": 2150.5,
+      "kb": 3009.1,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 8.5/10 Layout & 9.0/10 Exterior Gemini 3.1 Pro Pass \u00b7 Sunken Red-Umbrella Courtyard, Linear Veined-Marble Bar & Timber Columns!",
       "default_slice_y": 2.45,
       "highlights": [
@@ -1922,7 +1933,7 @@
       ],
       "url": "assets/hero_studio/palmer_bofa.glb",
       "filename": "palmer_bofa.glb",
-      "kb": 3370.4,
+      "kb": 3855.2,
       "subtitle": "Blender 5.3 Ground-Up Modernist Rebuild \u00b7 Vertical-Ribbed Limestone Grid, Cantilevered Canopy, X-Curved Vault Ceiling & Real Charles River Photo Mural!",
       "default_slice_y": 4.35,
       "highlights": [
@@ -2014,7 +2025,7 @@
       "replaces": [],
       "url": "assets/hero_studio/charles_schwab_1426.glb",
       "filename": "charles_schwab_1426.glb",
-      "kb": 3807.4,
+      "kb": 4200.3,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero (R6 \u00b7 Zero Floating Geometry) \u00b7 5 Blind + 4 Glass 2F Bays, Red Fire Bell, Slate Mansard & Walk-In Brokerage Lobby!",
       "default_slice_y": 4.35,
       "highlights": [
@@ -2133,7 +2144,7 @@
       "replaces": [],
       "url": "assets/hero_studio/one_brattle_optical.glb",
       "filename": "one_brattle_optical.glb",
-      "kb": 2765.3,
+      "kb": 4463.0,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 2-Story Pale Limestone Commercial Base, 3rd-Story Cambridge Red Brick & Walk-In GNC / Eastern Bank Interiors!",
       "default_slice_y": 4.55,
       "highlights": [
@@ -2202,7 +2213,7 @@
       "replaces": [],
       "url": "assets/hero_studio/zinnekens_1154.glb",
       "filename": "zinnekens_1154.glb",
-      "kb": 2037.6,
+      "kb": 5576.8,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 2.5-Story Colonial Clapboard on Brick Plinth, 4 Roof Dormers, 8 Shuttered Windows & 3 Walk-In Shops!",
       "default_slice_y": 3.45,
       "highlights": [
@@ -2265,7 +2276,7 @@
       "replaces": [],
       "url": "assets/hero_studio/topdrawer.glb",
       "filename": "topdrawer.glb",
-      "kb": 4358.6,
+      "kb": 4782.8,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 9.0/10 Layout & 9.8/10 Exterior \u00b7 Blonde Chevron Slipper Wall, Fountain-Pen Ink Station & \u6700\u4e0a Kanji Lightbox",
       "default_slice_y": 3.85,
       "highlights": [
@@ -2397,7 +2408,7 @@
       "replaces": [],
       "url": "assets/hero_studio/cardullos.glb",
       "filename": "cardullos.glb",
-      "kb": 5849.4,
+      "kb": 6245.7,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 12 Real Photos \u00b7 9.5/10 Layout & 9.5/10 Exterior \u00b7 Splayed Vestibules, Curved Deli/Cookie Cases & Illuminated Wine Coolers",
       "default_slice_y": 3.85,
       "highlights": [
@@ -2529,7 +2540,7 @@
       "replaces": [],
       "url": "assets/hero_studio/tatte_bakery.glb",
       "filename": "tatte_bakery.glb",
-      "kb": 8102.5,
+      "kb": 42287.9,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 24 Real Photos \u00b7 7 Gemini 3.1 Pro Rounds \u00b7 Exact 90\u00b0 Right-Wall Espresso Bar, ATO Clock & HARVARD SQUARE Mosaic",
       "default_slice_y": 3.85,
       "highlights": [
@@ -2667,7 +2678,7 @@
       ],
       "url": "assets/hero_studio/harvard_coop.glb",
       "filename": "harvard_coop.glb",
-      "kb": 12299.1,
+      "kb": 39373.5,
       "subtitle": "Blender 5.3 CAD Hero (R14 \u00b7 0 Collisions \u00b7 8.0 Iconic Score) \u00b7 Pier-Anchored Flagpoles, 2K Georgian Brick & Dark Walnut, Coffered Atrium & 3D Bookshelves!",
       "default_slice_y": 7.6,
       "highlights": [
@@ -2816,7 +2827,7 @@
       ],
       "url": "assets/hero_studio/harvard_book_store.glb",
       "filename": "harvard_book_store.glb",
-      "kb": 2895.0,
+      "kb": 4270.7,
       "subtitle": "Blender 5.3 2-Level CAD Hero \u00b7 1902 Hampden Hall Corner, Deep Splayed Vestibule, Staff Recommendations & Walk-In Used Books Basement!",
       "default_slice_y": 4.05,
       "highlights": [
@@ -2954,7 +2965,7 @@
       ],
       "url": "assets/hero_studio/out_of_town_news.glb",
       "filename": "out_of_town_news.glb",
-      "kb": 1818.5,
+      "kb": 3055.4,
       "subtitle": "Blender 5.3 Historic 1928 Kiosk Hero \u00b7 Curved Verdigris Copper Roof, 180\u00b0 'HARVARD SQUARE' Arch, Red Neon & Cylindrical Cashier Booth",
       "default_slice_y": null,
       "highlights": [
@@ -3063,7 +3074,7 @@
       "replaces": [],
       "url": "assets/hero_studio/berryline.glb",
       "filename": "berryline.glb",
-      "kb": 3319.1,
+      "kb": 3891.0,
       "subtitle": "Blender 5.3 CAD Hero (R7) \u00b7 Exact 1:1 Photo Match w/ Connected 2-Story Zinneken's East L-Wing, Bren Bataclan Mural Alcove & 24 3D Topping Pans!",
       "default_slice_y": 3.15,
       "highlights": [
@@ -3199,7 +3210,7 @@
       "replaces": [],
       "url": "assets/hero_studio/cvs_pharmacy.glb",
       "filename": "cvs_pharmacy.glb",
-      "kb": 9893.7,
+      "kb": 22040.3,
       "subtitle": "Blender 5.3 v7 Hero (0 Collisions) \u00b7 Polished-Copper MBTA Elevator Pavilion w/ Yellow Guardrails, Full Walk-In Harvard Shop, Outward Traffic Signals & 2K VCT CVS!",
       "default_slice_y": 3.9,
       "highlights": [
@@ -3347,7 +3358,7 @@
       ],
       "url": "assets/hero_studio/brattle_theatre.glb",
       "filename": "brattle_theatre.glb",
-      "kb": 7764.7,
+      "kb": 9676.1,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 9.0/10 Layout \u00b7 Sunken S-Curve Courtyard Stairs, 'CINEMA' Awning, Casablanca Mural & Barrel-Vault Auditorium",
       "default_slice_y": 3.65,
       "highlights": [
@@ -3495,7 +3506,7 @@
       "replaces": [],
       "url": "assets/hero_studio/weeks_footbridge.glb",
       "filename": "weeks_footbridge.glb",
-      "kb": 2595.5,
+      "kb": 3379.7,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 1927 McKim, Mead & White Georgian Revival \u00b7 3 Hollow Arches, Carved Pier Medallions & 45\u00b0 Herringbone Deck",
       "default_slice_y": null,
       "highlights": [
@@ -3600,7 +3611,7 @@
       "replaces": [],
       "url": "assets/hero_studio/anderson_bridge.glb",
       "filename": "anderson_bridge.glb",
-      "kb": 2206.4,
+      "kb": 2805.0,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 1913 Beaux-Arts \u00b7 Banded Red-Brick Quoin Pilasters, 2-Step Arch Rings, Bike Lanes & 1913 Memorial Tablets",
       "default_slice_y": null,
       "highlights": [
@@ -3709,7 +3720,7 @@
       "replaces": [],
       "url": "assets/hero_studio/weld_boathouse.glb",
       "filename": "weld_boathouse.glb",
-      "kb": 3310.3,
+      "kb": 3678.2,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 1906 Peabody & Stearns \u00b7 9 Boat Portals, Twin Launch Ramps & Walk-In Rowing Shell Storage Hall (15 3D Shells!)",
       "default_slice_y": 5.75,
       "highlights": [
@@ -3837,7 +3848,7 @@
       ],
       "url": "assets/hero_studio/john_harvard_yard.glb",
       "filename": "john_harvard_yard.glb",
-      "kb": 17143.6,
+      "kb": 17990.3,
       "subtitle": "Blender 5.3 Hero ArchViz \u00b7 Sculpted 1884 Daniel Chester French Bronze w/ Gleaming 24K Gold Left Shoe & Bulfinch University Hall",
       "default_slice_y": null,
       "highlights": [
@@ -3958,7 +3969,7 @@
       ],
       "url": "assets/hero_studio/widener_library.glb",
       "filename": "widener_library.glb",
-      "kb": 8912.9,
+      "kb": 9851.6,
       "subtitle": "Blender 5.3 Hero ArchViz \u00b7 12 Corinthian Columns, Carved Veritas Relief & Walk-In Bottecino Marble Rotunda + Gutenberg Bible",
       "default_slice_y": 11.8,
       "highlights": [
@@ -4064,7 +4075,7 @@
       ],
       "url": "assets/hero_studio/memorial_church.glb",
       "filename": "memorial_church.glb",
-      "kb": 4646.8,
+      "kb": 4888.5,
       "subtitle": "Blender 5.3 Hero ArchViz \u00b7 Tercentenary Theatre Portico, Robin's-Egg Blue Door, 34m White Spire & Luminous Georgian Sanctuary",
       "default_slice_y": 8.4,
       "highlights": [
