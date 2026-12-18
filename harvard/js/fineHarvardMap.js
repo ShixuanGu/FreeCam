@@ -19,7 +19,8 @@
  */
 
 import * as THREE from "../vendor/three.module.min.js";
-import { parseGLBToThreeGroup } from "./glbLoader.js";
+import { parseGLBToThreeGroup, disposeThreeGroup } from "./glbLoader.js";
+import { mountContributePhotoUI } from "./photoVerifier.js";
 
 // =============================================================================
 // 1. EXACT REAL-WORLD OSM GPS REGISTRY (17 CURATED FINE .GLB HEROES — ZERO COARSE PROXIES!)
@@ -37,6 +38,8 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [1.0, 0.06, -24.0],
     rotYDeg: -18.0,
     tier: 1,
+    lat: 42.37359, lon: -71.11897, levels: 1,
+    proxySize: [14, 5.5, 14],
     summary: "1928 National Register polygonal verdigris copper-roofed Harvard Square transit plaza kiosk & brick pedestrian oasis.",
   },
   {
@@ -49,7 +52,9 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [34.0, -0.02, 10.0],
     rotYDeg: 158.0,
     tier: 1,
-    summary: "Cambridge Visitor's Information Center verdigris copper dome, descending MBTA Red Line underground stairs & escalators, mirror-polished copper elevator, 1380 Mass Ave Pressed Juicery & Starbucks Coffee (solid demising wall), 8-part glowing red-hand pedestrian signal & Bluebikes bike.",
+    lat: 42.37329, lon: -71.11857, levels: 4,
+    proxySize: [34, 15, 26],
+    summary: "Cambridge Visitor's Information Center verdigris copper dome, descending MBTA Red Line underground stairs & escalators, mirror-polished copper elevator, 1380 Mass Ave Pressed Juicery & Starbucks Coffee (solid demising wall), newspaper dispensers & Bluebikes bike.",
   },
   {
     id: "hero_jfk_massave_block",
@@ -61,7 +66,9 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [-32.0, -0.02, 66.0],
     rotYDeg: -121.5,
     tier: 1,
-    summary: "True 2-floor CVS Pharmacy (6 JFK St, sealed by solid demising wall from separate Starbucks/Pressed), 14 JFK Russell House Tavern (wide unobstructed brick walkway + curbside parklet), 18–26 JFK Life Alive Organic Café / Lovepop / Capital One Café, & across JFK St the Read Block / Chase Bank / Union Sq Donuts / sweetgreen.",
+    lat: 42.37279, lon: -71.11937, levels: 3,
+    proxySize: [48, 14, 34],
+    summary: "True 2-floor CVS Pharmacy (6 JFK St, sealed by solid demising wall from separate Harvard Shop/Pressed), 14 JFK Russell House Tavern (wide unobstructed brick walkway + curbside parklet), 18–26 JFK Life Alive Organic Café / Lovepop / Capital One Café, & across JFK St the Read Block / Chase Bank.",
   },
   {
     id: "hero_abbot_coop_block",
@@ -73,19 +80,23 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [-68.0, -0.04, -76.0],
     rotYDeg: 112.0,
     tier: 1,
-    summary: "4-building flagship Mass Ave corner block: Cardullo's, Topdrawer & Joe's Pizza (124° obtuse corner), 1400 Mass Ave Harvard Coop (aligned granite bollards, glowing red-hand signal & 8-column Ionic atrium), Modernist Bank of America & 1426 Charles Schwab.",
+    lat: 42.37406, lon: -71.11981, levels: 4,
+    proxySize: [64, 17, 36],
+    summary: "4-building flagship Mass Ave corner block: Cardullo's, Topdrawer & Joe's Pizza (124° obtuse corner), 1400 Mass Ave Harvard Coop (aligned granite bollards, S-scroll Juliet balcony, pediment bronze clock & 8-column Ionic atrium), Modernist Bank of America & 1426 Charles Schwab.",
   },
   {
     id: "hero_smith_campus_center",
     glb: "assets/hero_studio/smith_campus_center.glb",
-    name: "Richard A. & Susan F. Smith Campus Center",
+    name: "Richard A. & Susan F. Smith Campus Center (CAD-Exact L1)",
     address: "1350 Massachusetts Ave",
     zone: "Smith Center & Arcade",
     color: "#f0a030",
     pos: [52.0, -0.04, 84.0],
     rotYDeg: 158.0,
     tier: 1,
-    summary: "10-story Josep Lluís Sert Brutalist concrete tower + rebuilt 1F/1.5F/2F Harvard Commons: Pavement, Swissbakers, Saloniki, Bon Me, Whole Heart, Blackbird Doughnuts, volumetric slatted oak atrium ceiling, 2F Study Center w/ fireplaces & Holyoke red-chair terrace.",
+    lat: 42.37262, lon: -71.11835, levels: 1,
+    proxySize: [34, 4.6, 64],
+    summary: "CAD-exact Level 1 reconstruction matched 1:1 to Official Harvard L1 Floorplan (Z=0–4.5 m, open top): Holyoke Brick Arcade, Safra Welcome Pavilion, Cambridge Trust, HUHS, Harvard Commons, 7 vendors, NE Birch Pocket & grounded chess plaza.",
   },
   {
     id: "hero_brattle_block",
@@ -97,11 +108,13 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [-203.5, -0.04, -24.2],
     rotYDeg: 32.0,
     tier: 1,
-    summary: "32 Brattle St (GNC / Eastern Bank) across the brick cinema alley from 1889 40 Brattle Hall (green metal gambrel roof, Longfellow neon, 90°-rotated left-shifted Pulp Fiction monolith kiosk, relocated curb sign, sunken Brattle Theatre stairs & Alden & Harlow).",
+    lat: 42.37360, lon: -71.12145, levels: 3,
+    proxySize: [38, 13, 28],
+    summary: "32 Brattle St (GNC / Eastern Bank) across the brick cinema alley from 1889 40 Brattle Hall (green metal gambrel roof, Longfellow neon, sidewalk-cheek monolith kiosk & whiteboard A-frame, 45° bottom-right CINEMA arrow, sunken Brattle Theatre stairs & Alden & Harlow).",
   },
   {
     id: "hero_one_brattle_optical",
-    glb: "assets/hero_studio/one_brattle_optical.glb",
+    glb: "assets/hero_studio/components/one_brattle_optical.glb",
     name: "One Brattle Square · Harvard Square Optical",
     address: "1 Brattle Square",
     zone: "Brattle Street",
@@ -109,6 +122,8 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [-206.0, -0.06, 18.0],
     rotYDeg: -148.0,
     tier: 1,
+    lat: 42.37322, lon: -71.12148, levels: 3,
+    proxySize: [22, 13, 18],
     summary: "Corner Brattle Square storefront directly opposite 40 Brattle Hall with walk-in retail & angled brick commercial upper elevation.",
   },
 
@@ -123,7 +138,9 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [144.0, -0.03, 199.0],
     rotYDeg: -106.5,
     tier: 2,
-    summary: "1909 Edmund March Wheelwright Flemish-Renaissance wedge castle: circular brick face turret, purple-and-yellow saltire double doors, 4 oeil-de-boeuf porthole eyes, verdigris dome w/ openwork filigree lattice lantern & 4-ft copper ibis, 1876/1909 crow-stepped gables & East wrought-iron balcony.",
+    lat: 42.37159, lon: -71.11723, levels: 4,
+    proxySize: [24, 18, 20],
+    summary: "1909 Edmund March Wheelwright Flemish-Renaissance wedge castle: circular brick face turret, purple-and-yellow saltire double doors, dark slate pitched cross-roofs, 4 oeil-de-boeuf porthole eyes, verdigris dome w/ continuous filigree lantern & copper ibis.",
   },
   {
     id: "hero_tatte_bakery",
@@ -135,7 +152,9 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [162.0, -0.02, 82.0],
     rotYDeg: 158.0,
     tier: 2,
-    summary: "Parisian black-and-white bistro storefront, outdoor patio seating, tiled walk-in pastry vitrine & 90° espresso bar.",
+    lat: 42.37264, lon: -71.11701, levels: 2,
+    proxySize: [20, 9, 18],
+    summary: "Parisian black-and-white bistro storefront, outdoor patio seating, 90° L-shaped tiled walk-in pastry vitrine & espresso bar.",
   },
   {
     id: "hero_harvard_book_store",
@@ -147,6 +166,8 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [220.0, -0.02, 106.0],
     rotYDeg: 159.5,
     tier: 2,
+    lat: 42.37243, lon: -71.11631, levels: 4,
+    proxySize: [26, 16, 22],
     summary: "Iconic 1902 Hampden Hall dark-green & gold historic independent bookstore with multi-aisle timber bookcases, Staff Recommendations & walk-in Used Books basement.",
   },
   {
@@ -159,7 +180,9 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [352.0, -0.03, 236.0],
     rotYDeg: 142.0,
     tier: 2,
-    summary: "Composed block uniting Faro Café (interior, Pay-It-Forward board & courtyard), BerryLine frozen yogurt clapboard house & murals, Arrow St pocket park & Zinneken's Belgian Waffles.",
+    lat: 42.37126, lon: -71.11471, levels: 3,
+    proxySize: [40, 12, 30],
+    summary: "Composed block uniting Faro Café, BerryLine frozen yogurt clapboard house & unobstructed stairs, Arrow St landscaped pocket park w/ central brick walk & 1154–1158 Mass Ave Zinneken's Belgian Waffles.",
   },
 
   // --- TIER 3: HARVARD YARD ---
@@ -173,6 +196,8 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [157.0, 0.02, -118.0],
     rotYDeg: -103.0,
     tier: 3,
+    lat: 42.37444, lon: -71.11707, levels: 3,
+    proxySize: [42, 14, 24],
     summary: "Daniel Chester French's sculpted seated bronze John Harvard Statue with gleaming 24K gold left shoe on granite pedestal before Charles Bulfinch's 1815 University Hall.",
   },
   {
@@ -185,6 +210,8 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [206.0, -0.10, -12.0],
     rotYDeg: 167.0,
     tier: 3,
+    lat: 42.37349, lon: -71.11648, levels: 5,
+    proxySize: [68, 22, 54],
     summary: "Monumental 1915 Beaux-Arts brick & 12-column Corinthian-colonnade flagship library facing North across Tercentenary Theatre toward Memorial Church.",
   },
   {
@@ -197,10 +224,12 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [240.0, -0.06, -169.0],
     rotYDeg: -13.0,
     tier: 3,
+    lat: 42.37490, lon: -71.11607, levels: 3,
+    proxySize: [44, 34, 28],
     summary: "1932 Georgian Revival red-brick sanctuary w/ robin's-egg blue doors & 34m white timber spire directly opposite Widener Library.",
   },
 
-  // --- TIER 4: CHARLES RIVER CROSSINGS & BOATHOUSE ---
+  // --- TIER 4: CHARLES RIVER & ALLSTON SEC ---
   {
     id: "hero_anderson_bridge",
     glb: "assets/hero_studio/anderson_bridge.glb",
@@ -211,6 +240,8 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [-336.0, -0.35, 473.0],
     rotYDeg: 58.0,
     tier: 4,
+    lat: 42.36912, lon: -71.12306, levels: 1,
+    proxySize: [96, 8, 22],
     summary: "1913 Wheelwright, Haven & Hoyt 3-arch Harvard brick & granite masonry bridge carrying JFK Street across the Charles River.",
   },
   {
@@ -223,6 +254,8 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [-204.0, -0.32, 412.0],
     rotYDeg: 22.0,
     tier: 4,
+    lat: 42.36967, lon: -71.12146, levels: 2,
+    proxySize: [38, 12, 26],
     summary: "1906 Peabody & Stearns crimson-shuttered Harvard rowing boathouse, 9 river portals, twin launch ramps & walk-in 15-shell storage hall.",
   },
   {
@@ -235,7 +268,23 @@ export const FINE_HERO_PLACEMENTS = [
     pos: [69.0, -0.35, 544.0],
     rotYDeg: 52.0,
     tier: 4,
+    lat: 42.36848, lon: -71.11814, levels: 1,
+    proxySize: [92, 9, 12],
     summary: "1927 McKim, Mead & White Georgian brick & limestone 3-arch pedestrian footbridge spanning the Charles River connecting Harvard Houses to HBS.",
+  },
+  {
+    id: "hero_harvard_sec",
+    glb: "assets/hero_studio/harvard_sec.glb",
+    name: "Harvard Science & Engineering Complex (SEC · CAD-Exact L1)",
+    address: "150 Western Ave · Allston Campus",
+    zone: "Allston Campus",
+    color: "#14b8a6",
+    pos: [-556.0, -0.02, 1140.0],
+    rotYDeg: -10.0,
+    tier: 4,
+    lat: 42.36312, lon: -71.12573, levels: 1,
+    proxySize: [148, 4.6, 80],
+    summary: "CAD-exact Level 1 Behnisch ad_26.jpg reconstruction (Z=0–4.5 m, open top): 600 verified interior partition walls, 5 verified L1 stairs, Main Atrium café, auditorium & South Courtyard lawn.",
   },
 ];
 
@@ -251,6 +300,7 @@ const CAMERA_PRESETS = [
   { id: "east_ave",    label: "Tatte, Book Store & Faro", pos: [215, 42, 42],     target: [206, 6, 112] },
   { id: "yard",        label: "Harvard Yard",             pos: [115, 36, -110],   target: [195, 10, -85] },
   { id: "river",       label: "Charles River Bridges",    pos: [-285, 58, 590],   target: [-215, 4, 455] },
+  { id: "sec",         label: "SEC Allston (L1)",         pos: [-580, 72, 1240],  target: [-556, 2, 1140] },
 ];
 
 // =============================================================================
@@ -299,7 +349,7 @@ function buildDaylightEnvMap() {
 }
 scene.environment = buildDaylightEnvMap();
 
-const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.25, 2800);
+const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.25, 6000);
 camera.position.set(-110, 145, 195);
 
 const ambLight = new THREE.AmbientLight(0xdceaff, 0.34);
@@ -378,9 +428,9 @@ function buildUnifiedGroundFabric() {
 
   // Subtle dark Cambridge slate/parkland ground apron
   const baseMat = new THREE.MeshStandardMaterial({ color: 0x3b4448, roughness: 0.94, metalness: 0.02 });
-  const basePlane = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), baseMat);
+  const basePlane = new THREE.Mesh(new THREE.PlaneGeometry(3600, 3600), baseMat);
   basePlane.rotation.x = -Math.PI / 2;
-  basePlane.position.set(30, -0.58, 160);
+  basePlane.position.set(-140, -0.58, 420);
   basePlane.receiveShadow = true;
   g.add(basePlane);
 
@@ -600,15 +650,30 @@ async function loadAndRenderOSMRoads(parentGroup) {
 buildUnifiedGroundFabric();
 
 // =============================================================================
-// 4. PROGRESSIVE FINE-HERO STREAMING LOADER (17 CURATED FINE .GLB HEROES ONLY!)
+// 4. MEMORY-EFFICIENT LOD0 PROXY + ON-DEMAND HD STREAMING & LRU VRAM EVICTION
 // =============================================================================
+export const STREAM_PROFILES = {
+  eco:   { label: "Eco",   maxHD: 3,  loadR: 150,  unloadR: 220,  dprCap: 1.0 },
+  auto:  { label: "Auto",  maxHD: 6,  loadR: 260,  unloadR: 360,  dprCap: 1.5 },
+  ultra: { label: "Ultra", maxHD: 18, loadR: 2400, unloadR: 3000, dprCap: 1.75 },
+};
+let streamModeKey = "auto";
+let streamProfile = STREAM_PROFILES.auto;
+
+const proxyRoot = new THREE.Group();
+proxyRoot.name = "lod0_proxies_root";
+scene.add(proxyRoot);
+
 const heroRoot = new THREE.Group();
 heroRoot.name = "fine_heroes_root";
 scene.add(heroRoot);
 
-const loadedHeroes = new Map();
-const pickables = [];
-let ecoMode = false;
+const loadedHeroes = new Map();   // id -> { spec, group, center, box, lastUsed, gpuBytes, triangles }
+const proxyEntries = new Map();   // id -> { spec, group, mesh, center, box }
+const loadingHeroes = new Set();
+const failedHeroes = new Set();
+const priorityQueue = [];
+let pickables = [];
 
 const elLoadMsg = document.getElementById("loader-msg");
 const elLoader = document.getElementById("loader");
@@ -627,75 +692,210 @@ function applyClipToGroup(group, clipPlaneOrNull) {
   });
 }
 
-async function loadFineHero(spec) {
-  const resp = await fetch(spec.glb);
-  if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${spec.glb}`);
-  const buf = await resp.arrayBuffer();
-  const { group: glbGroup } = parseGLBToThreeGroup(buf, () => null);
-
-  glbGroup.traverse((obj) => {
-    if (!obj.isMesh) return;
-    obj.userData.heroId = spec.id;
-    obj.castShadow = true;
-    obj.receiveShadow = true;
-    obj.frustumCulled = true;
-    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-    for (const m of mats) {
-      if (m && m.isMeshStandardMaterial) {
-        m.envMapIntensity = Math.max(m.envMapIntensity || 1.0, 1.05);
-      }
-    }
-    pickables.push(obj);
-  });
-
-  const wrapper = new THREE.Group();
-  wrapper.name = spec.id;
-  wrapper.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
-  wrapper.rotation.y = THREE.MathUtils.degToRad(spec.rotYDeg);
-  wrapper.add(glbGroup);
-  heroRoot.add(wrapper);
-
-  if (cutawayHeight !== null) {
-    applyClipToGroup(wrapper, globalClipPlane);
+function rebuildPickables() {
+  const next = [];
+  for (const p of proxyEntries.values()) {
+    if (p.group.visible) next.push(p.mesh);
   }
-
-  wrapper.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(wrapper);
-  const center = new THREE.Vector3();
-  box.getCenter(center);
-
-  loadedHeroes.set(spec.id, { spec, group: wrapper, center, box });
-  updateHeroListUI();
+  for (const h of loadedHeroes.values()) {
+    h.group.traverse((obj) => {
+      if (obj.isMesh) next.push(obj);
+    });
+  }
+  pickables = next;
 }
 
-async function streamAllFineHeroes() {
-  const total = FINE_HERO_PLACEMENTS.length;
-  let loaded = 0;
-  const sorted = [...FINE_HERO_PLACEMENTS].sort((a, b) => a.tier - b.tier);
+function buildLOD0Proxies() {
+  for (const spec of FINE_HERO_PLACEMENTS) {
+    const [pw, ph, pd] = spec.proxySize || [28, 14, 22];
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(spec.color || "#5898e6"),
+      roughness: 0.72,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0.86,
+    });
+    const geo = new THREE.BoxGeometry(pw, ph, pd);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.y = ph * 0.5;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData.heroId = spec.id;
 
-  let idx = 0;
-  async function worker() {
-    while (idx < sorted.length) {
-      const spec = sorted[idx++];
-      try {
-        await loadFineHero(spec);
-        loaded++;
-        const pct = Math.round((loaded / total) * 100);
-        if (elStreamBadge) elStreamBadge.textContent = `${loaded}/${total} Fine Heroes (${pct}%)`;
-        if (elStats) elStats.textContent = `Fine-Assets-Only Exact OSM GPS Map · ${loaded}/${total} Curated GSD CAD .GLB Heroes · Zero Coarse Proxies`;
-        if (elLoadMsg) elLoadMsg.textContent = `Loaded ${spec.name} (${loaded}/${total})…`;
-        if (loaded >= 5 && elLoader && !elLoader.classList.contains("hidden")) {
-          elLoader.classList.add("hidden");
+    // Subtle crisp architectural wireframe crown
+    const edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(geo),
+      new THREE.LineBasicMaterial({ color: 0xe6f2ff, transparent: true, opacity: 0.45 })
+    );
+    edges.position.y = ph * 0.5;
+
+    const grp = new THREE.Group();
+    grp.name = `lod0_${spec.id}`;
+    grp.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+    grp.rotation.y = THREE.MathUtils.degToRad(spec.rotYDeg);
+    grp.add(mesh, edges);
+    proxyRoot.add(grp);
+    grp.updateMatrixWorld(true);
+
+    const box = new THREE.Box3().setFromObject(grp);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+    proxyEntries.set(spec.id, { spec, group: grp, mesh, center, box });
+  }
+  rebuildPickables();
+}
+
+function updateStreamingHUD() {
+  let totalGpu = 0;
+  for (const h of loadedHeroes.values()) totalGpu += h.gpuBytes || 0;
+  const vramMB = (totalGpu / (1024 * 1024)).toFixed(0);
+  const total = FINE_HERO_PLACEMENTS.length;
+  if (elStreamBadge) {
+    elStreamBadge.textContent = `HD ${loadedHeroes.size}/${streamProfile.maxHD} · ~${vramMB} MB VRAM · ${total} LOD0`;
+  }
+  if (elStats) {
+    elStats.textContent = `LOD0+HD LRU Streaming (${streamProfile.label}) · ${loadedHeroes.size}/${total} Resident HD .GLB · ~${vramMB} MB GPU VRAM`;
+  }
+}
+
+async function loadFineHero(spec) {
+  if (loadedHeroes.has(spec.id) || loadingHeroes.has(spec.id)) return;
+  loadingHeroes.add(spec.id);
+  try {
+    const resp = await fetch(spec.glb);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${spec.glb}`);
+    const buf = await resp.arrayBuffer();
+    const { group: glbGroup, triCount, gpuBytes } = parseGLBToThreeGroup(buf, () => null);
+
+    glbGroup.traverse((obj) => {
+      if (!obj.isMesh) return;
+      obj.userData.heroId = spec.id;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      obj.frustumCulled = true;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of mats) {
+        if (m && m.isMeshStandardMaterial) {
+          m.envMapIntensity = Math.max(m.envMapIntensity || 1.0, 1.05);
         }
-      } catch (err) {
-        console.error(`[FineHarvardMap] Failed to load ${spec.id}:`, err);
       }
-    }
+    });
+
+    const wrapper = new THREE.Group();
+    wrapper.name = spec.id;
+    wrapper.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+    wrapper.rotation.y = THREE.MathUtils.degToRad(spec.rotYDeg);
+    wrapper.add(glbGroup);
+    heroRoot.add(wrapper);
+
+    if (cutawayHeight !== null) applyClipToGroup(wrapper, globalClipPlane);
+
+    wrapper.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(wrapper);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+
+    loadedHeroes.set(spec.id, {
+      spec,
+      group: wrapper,
+      center,
+      box,
+      lastUsed: performance.now(),
+      gpuBytes: gpuBytes || Math.round(buf.byteLength * 2.1),
+      triangles: triCount || 0,
+    });
+    const px = proxyEntries.get(spec.id);
+    if (px) px.group.visible = false;
+    rebuildPickables();
+    updateHeroListUI();
+    updateStreamingHUD();
+  } catch (err) {
+    failedHeroes.add(spec.id);
+    console.error(`[FineHarvardMap] Failed to load ${spec.id}:`, err);
+  } finally {
+    loadingHeroes.delete(spec.id);
+  }
+}
+
+function evictHeroLRU(heroId) {
+  const entry = loadedHeroes.get(heroId);
+  if (!entry) return false;
+  disposeThreeGroup(entry.group);
+  loadedHeroes.delete(heroId);
+  const px = proxyEntries.get(heroId);
+  if (px) px.group.visible = true;
+  rebuildPickables();
+  updateHeroListUI();
+  updateStreamingHUD();
+  return true;
+}
+
+function stepLODStreaming(now) {
+  // 1. Update lastUsed timestamps for heroes inside unload radius
+  for (const h of loadedHeroes.values()) {
+    const d = camera.position.distanceTo(h.center);
+    if (d <= streamProfile.loadR) h.lastUsed = now;
   }
 
-  await Promise.all([worker(), worker()]);
+  // 2. Evict beyond unloadR or over LRU maxHD budget
+  for (const [id, h] of [...loadedHeroes.entries()]) {
+    if (loadedHeroes.size <= streamProfile.maxHD && camera.position.distanceTo(h.center) <= streamProfile.unloadR) continue;
+    if (camera.position.distanceTo(h.center) > streamProfile.unloadR && !priorityQueue.includes(id)) {
+      evictHeroLRU(id);
+    }
+  }
+  while (loadedHeroes.size > streamProfile.maxHD) {
+    let victimId = null;
+    let oldest = Infinity;
+    for (const [id, h] of loadedHeroes.entries()) {
+      const score = h.lastUsed - camera.position.distanceTo(h.center) * 40;
+      if (score < oldest) {
+        oldest = score;
+        victimId = id;
+      }
+    }
+    if (!victimId) break;
+    evictHeroLRU(victimId);
+  }
+
+  // 3. Queue nearest unloaded heroes within loadR (max 2 concurrent fetches)
+  if (loadingHeroes.size >= 2) return;
+  const candidates = [];
+  while (priorityQueue.length > 0 && loadingHeroes.size + candidates.length < 2) {
+    const pid = priorityQueue.shift();
+    const spec = FINE_HERO_PLACEMENTS.find((s) => s.id === pid);
+    if (spec && !loadedHeroes.has(pid) && !loadingHeroes.has(pid) && !failedHeroes.has(pid)) {
+      candidates.push(spec);
+    }
+  }
+  if (loadingHeroes.size + candidates.length < 2) {
+    const near = [];
+    for (const spec of FINE_HERO_PLACEMENTS) {
+      if (loadedHeroes.has(spec.id) || loadingHeroes.has(spec.id) || failedHeroes.has(spec.id)) continue;
+      const px = proxyEntries.get(spec.id);
+      const d = px ? camera.position.distanceTo(px.center) : 9999;
+      if (d <= streamProfile.loadR) near.push({ spec, d });
+    }
+    near.sort((a, b) => a.d - b.d);
+    for (const n of near) {
+      if (loadingHeroes.size + candidates.length >= 2) break;
+      candidates.push(n.spec);
+    }
+  }
+  for (const spec of candidates) loadFineHero(spec);
+}
+
+async function initLODStreamingWorld() {
+  buildLOD0Proxies();
+  updateStreamingHUD();
+  if (elLoadMsg) elLoadMsg.textContent = "Streaming local HD buildings around Harvard Square…";
+  // Boot first 2 core heroes near default camera, then hand control immediately (<1s)
+  const nearFirst = [...FINE_HERO_PLACEMENTS]
+    .map((spec) => ({ spec, d: camera.position.distanceTo(proxyEntries.get(spec.id).center) }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 2);
+  await Promise.all(nearFirst.map((n) => loadFineHero(n.spec)));
   if (elLoader) elLoader.classList.add("hidden");
-  if (elStreamBadge) elStreamBadge.textContent = `${loaded}/${total} Fine Heroes Ready`;
   window.__FINE_MAP_READY__ = true;
 }
 
@@ -766,7 +966,7 @@ canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
   flyAnim = null;
   const factor = Math.exp(e.deltaY * 0.0011);
-  spherical.radius = THREE.MathUtils.clamp(spherical.radius * factor, 1.5, 950);
+  spherical.radius = THREE.MathUtils.clamp(spherical.radius * factor, 1.5, 1600);
   camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(spherical));
   camera.lookAt(target);
 }, { passive: false });
@@ -835,10 +1035,15 @@ function computeHeroStreetCam(entry) {
   return { camPos, tgtPos };
 }
 
+function getHeroEntryOrProxy(heroId) {
+  return loadedHeroes.get(heroId) || proxyEntries.get(heroId) || null;
+}
+
 function showInspector(heroId) {
-  const entry = loadedHeroes.get(heroId);
+  const entry = getHeroEntryOrProxy(heroId);
   if (!entry) return;
   selectedHeroId = heroId;
+  if (!loadedHeroes.has(heroId) && !priorityQueue.includes(heroId)) priorityQueue.unshift(heroId);
   inspTitle.textContent = entry.spec.name;
   inspAddr.textContent = `${entry.spec.address} · ${entry.spec.zone}`;
   inspDesc.textContent = entry.spec.summary;
@@ -862,8 +1067,9 @@ function handleClickInspect(cx, cy) {
 
 document.getElementById("insp-close")?.addEventListener("click", () => inspCard.classList.remove("open"));
 inspFlyBtn?.addEventListener("click", () => {
-  const entry = loadedHeroes.get(selectedHeroId);
+  const entry = getHeroEntryOrProxy(selectedHeroId);
   if (!entry) return;
+  if (!loadedHeroes.has(selectedHeroId) && !priorityQueue.includes(selectedHeroId)) priorityQueue.unshift(selectedHeroId);
   const { camPos, tgtPos } = computeHeroStreetCam(entry);
   flyTo(camPos, tgtPos);
 });
@@ -898,9 +1104,10 @@ function updateHeroListUI() {
       <div class="ri-sub">${spec.address} · ${isLoaded ? "Fine .GLB" : "Streaming…"}</div>
     `;
     row.addEventListener("click", () => {
-      if (!loadedHeroes.has(spec.id)) return;
+      const entry = getHeroEntryOrProxy(spec.id);
+      if (!entry) return;
       showInspector(spec.id);
-      const { camPos, tgtPos } = computeHeroStreetCam(loadedHeroes.get(spec.id));
+      const { camPos, tgtPos } = computeHeroStreetCam(entry);
       flyTo(camPos, tgtPos);
     });
     heroListEl.appendChild(row);
@@ -942,10 +1149,17 @@ sliderSun?.addEventListener("input", () => {
   sunLight.color.setRGB(1.0, 0.96 - warmth * 0.14, 0.89 - warmth * 0.28);
 });
 
-document.getElementById("chk-eco")?.addEventListener("change", (e) => {
-  ecoMode = e.target.checked;
-  if (!ecoMode) loadedHeroes.forEach((h) => { h.group.visible = true; });
-});
+const selStreamMode = document.getElementById("sel-stream-mode");
+function setStreamMode(modeKey) {
+  if (!STREAM_PROFILES[modeKey]) return;
+  streamModeKey = modeKey;
+  streamProfile = STREAM_PROFILES[modeKey];
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, streamProfile.dprCap));
+  if (selStreamMode) selStreamMode.value = modeKey;
+  updateStreamingHUD();
+  stepLODStreaming(performance.now());
+}
+selStreamMode?.addEventListener("change", (e) => setStreamMode(e.target.value));
 
 document.getElementById("btn-toggle-roster")?.addEventListener("click", (e) => {
   const panel = document.getElementById("roster-panel");
@@ -956,7 +1170,7 @@ document.getElementById("btn-toggle-roster")?.addEventListener("click", (e) => {
 // Interactive 2D Real-World OSM Mini-Map
 const mmCanvas = document.getElementById("minimap-canvas");
 const mmCtx = mmCanvas ? mmCanvas.getContext("2d") : null;
-const MM_MIN_X = -400, MM_MAX_X = 430, MM_MIN_Z = -220, MM_MAX_Z = 600;
+const MM_MIN_X = -660, MM_MAX_X = 450, MM_MIN_Z = -240, MM_MAX_Z = 1260;
 
 function worldToMM(wx, wz) {
   const u = (wx - MM_MIN_X) / (MM_MAX_X - MM_MIN_X);
@@ -1056,8 +1270,9 @@ window.__FINE_MAP_FLY__ = (presetId) => {
 };
 
 window.__FINE_MAP_FLY_HERO__ = (heroId) => {
-  const entry = loadedHeroes.get(heroId);
+  const entry = getHeroEntryOrProxy(heroId);
   if (!entry) return false;
+  if (!loadedHeroes.has(heroId) && !priorityQueue.includes(heroId)) priorityQueue.unshift(heroId);
   flyAnim = null;
   const { camPos, tgtPos } = computeHeroStreetCam(entry);
   camera.position.set(...camPos);
@@ -1068,6 +1283,7 @@ window.__FINE_MAP_FLY_HERO__ = (heroId) => {
   return true;
 };
 
+window.__FINE_MAP_SET_STREAM_MODE__ = (modeKey) => setStreamMode(modeKey);
 window.__FINE_MAP_GET_HERO_IDS__ = () => FINE_HERO_PLACEMENTS.map((h) => h.id);
 
 // =============================================================================
@@ -1080,6 +1296,7 @@ window.addEventListener("resize", () => {
 });
 
 let prevTime = performance.now();
+let lastStreamStep = 0;
 function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - prevTime) * 0.001);
@@ -1097,10 +1314,9 @@ function animate(now) {
     updateWASD(dt);
   }
 
-  if (ecoMode) {
-    for (const h of loadedHeroes.values()) {
-      h.group.visible = camera.position.distanceTo(h.center) < 340;
-    }
+  if (now - lastStreamStep > 350) {
+    lastStreamStep = now;
+    stepLODStreaming(now);
   }
 
   renderer.render(scene, camera);
@@ -1109,4 +1325,29 @@ function animate(now) {
 
 camera.lookAt(target);
 requestAnimationFrame(animate);
-streamAllFineHeroes();
+initLODStreamingWorld();
+
+// Wire Crowdsourced Photo Upload & Conflict Verification Modal
+mountContributePhotoUI(() => {
+  const dir = new THREE.Vector3();
+  camera.getWorldDirection(dir);
+  const az = ((Math.atan2(dir.x, -dir.z) * 180) / Math.PI + 360) % 360;
+  const pitch = (Math.asin(THREE.MathUtils.clamp(dir.y, -1, 1)) * 180) / Math.PI;
+  // Find selected hero or closest hero to camera target
+  let best = FINE_HERO_PLACEMENTS.find((h) => h.id === selectedHeroId) || FINE_HERO_PLACEMENTS[0];
+  if (!selectedHeroId) {
+    let bestD = Infinity;
+    for (const h of FINE_HERO_PLACEMENTS) {
+      const d = Math.hypot(target.x - h.pos[0], target.z - h.pos[2]);
+      if (d < bestD) { bestD = d; best = h; }
+    }
+  }
+  return {
+    buildings: FINE_HERO_PLACEMENTS,
+    activeBuilding: best,
+    azimuthDeg: Math.round(az),
+    pitchDeg: Math.round(pitch),
+    cameraPos: [Number(camera.position.x.toFixed(1)), Number(camera.position.y.toFixed(1)), Number(camera.position.z.toFixed(1))],
+    canvasEl: canvas,
+  };
+});

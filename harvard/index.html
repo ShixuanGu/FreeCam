@@ -46,7 +46,7 @@
 
     #preset-bar {
       display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 2px 0;
-      scrollbar-width: none;
+      scrollbar-width: none; flex: 1; min-width: 0;
     }
     #preset-bar::-webkit-scrollbar { display: none; }
     .preset-btn {
@@ -183,7 +183,7 @@
       <div class="brand-dot"></div>
       <div>
         <h1>Harvard Square &amp; Yard · Fine Hero Map</h1>
-        <small id="stats-line">Fine-Assets-Only Exact OSM GPS Map · 17 Curated GSD CAD .GLB Heroes · Zero Coarse Proxies</small>
+        <small id="stats-line">LOD0+HD LRU Streaming · 18 Curated GSD CAD .GLB Heroes · Zero Coarse Proxies</small>
       </div>
     </div>
 
@@ -191,8 +191,9 @@
 
     <div class="top-actions">
       <a class="btn" href="../">← FreeCam Studio</a>
-      <span class="pill" id="stream-badge">Streaming 0/17…</span>
-      <button id="btn-toggle-roster" class="btn active">17 Fine Heroes</button>
+      <span class="pill" id="stream-badge">HD 0/6 · 18 LOD0</span>
+      <button id="btn-contribute-photo" class="btn" title="Upload Street Photo & Coordinates to Refine/Extend">📷 Contribute Photo</button>
+      <button id="btn-toggle-roster" class="btn active">18 Fine Heroes</button>
       <a class="btn primary" href="asset.html" target="_blank" rel="noopener">Standalone 3D Studio ↗</a>
     </div>
   </header>
@@ -200,7 +201,7 @@
   <aside id="roster-panel">
     <div class="rp-head">
       <h2>Curated Fine Heroes Only</h2>
-      <span class="rp-tag">17 .GLB</span>
+      <span class="rp-tag">18 .GLB</span>
     </div>
     <div id="hero-roster-list"></div>
   </aside>
@@ -215,10 +216,12 @@
       <input type="range" id="slider-sun" min="7.5" max="18.0" step="0.25" value="14.5" />
     </div>
     <div class="ctrl-row">
-      <label class="chk-row">
-        <input type="checkbox" id="chk-eco" />
-        <span>Eco View-Radius Culling (Low RAM)</span>
-      </label>
+      <label for="sel-stream-mode"><span>Streaming Memory Mode (LOD0→HD)</span></label>
+      <select id="sel-stream-mode" style="width:100%;padding:5px 8px;border-radius:7px;background:#0f192b;color:#e6f0ff;border:1px solid var(--border);font-size:11px;font-weight:600;cursor:pointer;">
+        <option value="eco">Eco (Max 3 HD · 150m · Low VRAM)</option>
+        <option value="auto" selected>Auto (Max 6 HD · 260m · Balanced)</option>
+        <option value="ultra">Ultra (All 18 HD · Full Campus)</option>
+      </select>
     </div>
     <div style="font-size:10px;color:var(--muted);line-height:1.35;">
       Left-drag Orbit · Shift/Right-drag Pan · Scroll Zoom · WASD/QE Walk-In · Click any building to inspect

@@ -17,6 +17,7 @@ import { parseGLBToThreeGroup, disposeThreeGroup } from "./glbLoader.js";
 import { buildPBRTextureSet } from "./pbrTextures.js";
 import { applyMacroWeathering } from "./macroWeathering.js";
 import { CityAgentLookController, CITY_AGENT_SEMANTICS } from "./cityAgentLook.js";
+import { mountContributePhotoUI } from "./photoVerifier.js";
 
 function buildStudioEnvMap(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -244,13 +245,18 @@ class IndependentAssetStudio {
     }
 
     try {
-      const heroResp = await fetch("assets/hero_studio/hero_manifest.json");
+      const [heroResp, compResp] = await Promise.all([
+        fetch("assets/hero_studio/hero_manifest.json"),
+        fetch("assets/hero_studio/components_manifest.json").catch(() => null),
+      ]);
       const heroManifest = (heroResp && heroResp.ok) ? await heroResp.json() : { hero_assets: [] };
+      const compManifest = (compResp && compResp.ok) ? await compResp.json() : { component_assets: [] };
       const manifest = { sculpted_lod_assets: [], buildings: [], city_agent_buildings: [] };
       const caManifest = { buildings: [] };
       this.studioMeta = {};
 
       const items = [];
+      const componentItems = [];
       const supersededIds = new Set();
       // 0. Standalone Blender 5.3 Museum-Grade Hero ArchViz Assets (PINNED FIRST! Automatically supersede coarse duplicates!)
       for (const h of heroManifest.hero_assets || []) {
@@ -278,6 +284,32 @@ class IndependentAssetStudio {
           hasInterior: true,
         });
       }
+      for (const c of compManifest.component_assets || []) {
+        this.studioMeta[c.id] = {
+          featured_rank: c.rank ?? 50,
+          subtitle: c.subtitle,
+          default_slice_y: c.default_slice_y ?? 3.5,
+          highlights: c.highlights || [],
+          ref_photos: c.ref_photos || [],
+          views: c.views || [],
+        };
+        componentItems.push({
+          id: c.id,
+          name: c.name,
+          kind: "component",
+          isHero: false,
+          isComponent: true,
+          url: c.url,
+          filename: c.filename || `${c.id}.glb`,
+          kb: c.kb || 0,
+          parts: 0,
+          joints: 0,
+          rank: c.rank ?? 50,
+          subtitle: c.subtitle || "Block Component .GLB",
+          hasInterior: true,
+        });
+      }
+      this.componentCatalog = componentItems;
       // 1. Harvard Yard Sculpted Landmarks (filtered so Hero Studio versions cleanly supersede duplicates!)
       for (const s of manifest.sculpted_lod_assets || []) {
         if (supersededIds.has(s.id)) continue;
@@ -329,18 +361,25 @@ class IndependentAssetStudio {
 
       items.sort((a, b) => (a.rank - b.rank) || a.name.localeCompare(b.name));
       this.catalog = items;
+      const statsEl = document.getElementById("asset-stats");
+      if (statsEl) {
+        const heroCount = items.filter((x) => x.isHero).length;
+        statsEl.textContent = `${heroCount} Curated Heroes · ${componentItems.length} Parts`;
+      }
       this._renderCatalog();
 
       // Resolve ?id=<asset_id> from URL (redirect legacy superseded IDs straight to their new Hero Studio replacements!)
       const params = new URLSearchParams(window.location.search);
       const reqId = (params.get("id") || "").trim();
-      let initial = items.find((x) => x.id === reqId || x.id === reqId.replace(/^l6_/, ""));
+      let initial = items.find((x) => x.id === reqId || x.id === reqId.replace(/^l6_/, ""))
+        || componentItems.find((x) => x.id === reqId);
       if (!initial && reqId) {
         const repHero = (heroManifest.hero_assets || []).find((h) => (h.replaces || []).includes(reqId));
         if (repHero) initial = items.find((x) => x.id === repHero.id);
       }
       if (!initial) initial = items.find((x) => x.isHero) || items[0];
       if (initial) {
+        if (initial.isComponent) this.filterKind = "component";
         await this.loadAsset(initial.id, params.get("view") || null);
       }
 
@@ -355,10 +394,11 @@ class IndependentAssetStudio {
   _renderCatalog() {
     const listEl = document.getElementById("cat-list");
     const q = this.searchQuery.trim().toLowerCase();
-    const filtered = this.catalog.filter((it) => {
+    const pool = this.filterKind === "component" ? (this.componentCatalog || []) : this.catalog;
+    const filtered = pool.filter((it) => {
       if (this.filterKind === "hero" && !it.isHero) return false;
       if (this.filterKind === "flagship" && it.kind !== "flagship" && !it.isHero) return false;
-      if (this.filterKind === "sculpted" && !it.isSculpted) return false;
+      if (this.filterKind === "sculpted" && !it.isSculpted && !String(it.id).includes("yard") && !String(it.id).includes("widener") && !String(it.id).includes("memorial")) return false;
       if (this.filterKind === "ca" && !it.isCityAgent) return false;
       if (q && !(it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || it.subtitle.toLowerCase().includes(q))) {
         return false;
@@ -368,8 +408,8 @@ class IndependentAssetStudio {
 
     listEl.innerHTML = filtered
       .map((it) => {
-        const badgeCls = it.isHero ? "hero" : (it.kind === "flagship" ? "flagship" : (it.isSculpted ? "sculpted" : "ca"));
-        const badgeTxt = it.isHero ? "★ HERO" : (it.kind === "flagship" ? "★ PHOTO" : (it.isSculpted ? "YARD L6" : String(it.tier || "CA").toUpperCase()));
+        const badgeCls = it.isHero ? "hero" : (it.isComponent ? "flagship" : (it.kind === "flagship" ? "flagship" : (it.isSculpted ? "sculpted" : "ca")));
+        const badgeTxt = it.isHero ? "★ HERO" : (it.isComponent ? "PART" : (it.kind === "flagship" ? "★ PHOTO" : (it.isSculpted ? "YARD L6" : String(it.tier || "CA").toUpperCase())));
         const activeCls = this.activeItem?.id === it.id ? " active" : "";
         return `
           <div class="cat-item${activeCls}" data-id="${it.id}">
@@ -388,7 +428,8 @@ class IndependentAssetStudio {
   }
 
   async loadAsset(assetId, initialViewId = null) {
-    const item = this.catalog.find((x) => x.id === assetId || x.id === assetId.replace(/^l6_/, ""));
+    const item = this.catalog.find((x) => x.id === assetId || x.id === assetId.replace(/^l6_/, ""))
+      || (this.componentCatalog || []).find((x) => x.id === assetId);
     if (!item) return;
     this.activeItem = item;
     this._renderCatalog();
@@ -944,5 +985,23 @@ class IndependentAssetStudio {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  new IndependentAssetStudio();
+  const studio = new IndependentAssetStudio();
+  mountContributePhotoUI(() => {
+    const dir = new THREE.Vector3();
+    studio.camera.getWorldDirection(dir);
+    const az = ((Math.atan2(dir.x, -dir.z) * 180) / Math.PI + 360) % 360;
+    const pitch = (Math.asin(THREE.MathUtils.clamp(dir.y, -1, 1)) * 180) / Math.PI;
+    return {
+      buildings: studio.catalog || [],
+      activeBuilding: studio.activeItem || null,
+      azimuthDeg: Math.round(az),
+      pitchDeg: Math.round(pitch),
+      cameraPos: [
+        Number(studio.camera.position.x.toFixed(1)),
+        Number(studio.camera.position.y.toFixed(1)),
+        Number(studio.camera.position.z.toFixed(1)),
+      ],
+      canvasEl: studio.canvas,
+    };
+  });
 });
