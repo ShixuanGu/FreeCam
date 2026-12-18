@@ -7,324 +7,190 @@
       "replaces": [],
       "url": "assets/hero_studio/harvard_sec.glb",
       "filename": "harvard_sec.glb",
-      "kb": 64101.4,
-      "subtitle": "Blender 5.3 GSD CAD Flagship \u00b7 10 Matched-Pair Gemini 3.1 Pro Rounds ($1,000 USD) \u00b7 Hydroformed Type 316L Stainless-Steel Screen, L1\u2013L6 Walk-In Labs, Winokur Auditorium, REEF Makerspace & Multi-Story Atria",
+      "kb": 68488.1,
+      "subtitle": "Blender 5.3 Hierarchical Floor-by-Floor CAD Flagship \u00b7 Calibrated Behnisch Plans L1\u2013L6 \u00b7 8-Critic Gemini 3.1 Pro + 50-Stem 4K PBR ($1,001 USD)",
       "default_slice_y": null,
       "highlights": [
-        "WORLD-FIRST HYDROFORMED TYPE 316L STAINLESS-STEEL BRISES-SOLEIL: 3D sculpted inverted-U & oblique C-fin shading screen w/ laser-perforated edge panels, stainless tension-rod exoskeleton, standoff clevis brackets & dark spandrel fascia concealing slabs across 3 four-story cantilevered volumes.",
-        "SOARING 6-STORY MAIN & EAST ATRIA: Sunflower-yellow structural columns, crisscrossed oak-tread steel bridges, twin circular rooftop oculi, Winokur tiered auditorium w/ origami acoustic ceiling, Commons Cafe & REEF octopus mural makerspace.",
-        "L2\u2013L6 SPECIALIZED ACADEMIC INTERIORS: Susan Wojcicki Library w/ draped yellow/orange study booths & book stacks, L3 vegetated sedum green-roof terraces w/ Adirondack lounge, NovaGuard fume-hood wet labs w/ overhead MEP ducts & perimeter faculty offices looking through the steel screen."
+        "ALL 7 EXTERIOR & INTERIOR LEVEL-1 GATES: Revolving glass drum at Gate 01 (150 Western Ave) w/ cantilevered LED canopy & crimson SEAS blade plaques, slider/swing South courtyard gates, West Stadium bicycle pavilion & sunken SE loading dock retaining ramp.",
+        "360\u00b0 FLUSH TYPE 316L HYDROFORMED STAINLESS-STEEL SCREEN: Sculpted 3D bmesh inverted-U solar hoods w/ perforated baffles (South), open 36\u00b0 oblique C-fins (East/West), faceted wave louver ribs (North), mitered corner pilasters & 12 flanged rooftop exhaust stacks.",
+        "FULL L1\u2013L6 INTERLOCKING ATRIUM STAIRCASES & SILVER DIAMOND-MESH BALUSTRADES: Main/East grand L1->L2 oak stair & L2->L6 crisscross flights, West Atrium L1->L6 shaft, recessed LED soffits, white steel frames, oak inner handrails, sky bridges, slatted ceiling baffles & circular skylight oculi.",
+        "MODULAR CAD-CALIBRATED L1\u2013L6 ROOMS & SPLAYED COURTYARD: Winokur origami auditorium, REEF octopus makerspace, Commons Cafe, Mark I museum exhibit, L2 Wojcicki Library, L3\u2013L4 clipped sedum green-roof terraces, wet fume-hood labs, L5/L6 faculty offices & organic courtyard trees."
       ],
       "ref_photos": [
         {
-          "url": "assets/refs/hero_harvard_sec/ad_04.jpg",
-          "label": "SEC SE Stepped Terraces & Hydroformed Stainless Screen"
+          "url": "assets/refs/hero_harvard_sec/SEC-14_ad_ext_360_plates_corners.jpg",
+          "label": "SEC 360\u00b0 Hydroformed Plates, Corners & SE Loading Dock Ramp"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/ad_06.jpg",
-          "label": "Hydroformed Type 316L Stainless-Steel C-Fin & U-Arch Facade"
+          "url": "assets/refs/hero_harvard_sec/gate_01_north_crimson1.jpg",
+          "label": "150 Western Ave Gate 01 Revolving Drum & Canopy"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/ad_08.jpg",
-          "label": "East Atrium Mission Wall & Multi-Story Glazed Bridge"
+          "url": "assets/refs/hero_harvard_sec/SEC-01_main_atrium_stairs_up.jpg",
+          "label": "Main Atrium L1\u2013L6 Interlocking Oak & White Steel Stairs"
         },
         {
-          "url": "assets/refs/hero_harvard_sec/ad_09.jpg",
-          "label": "6-Story Main Atrium Yellow Columns & Crisscross Bridges"
+          "url": "assets/refs/hero_harvard_sec/SEC-05_ad_atrium_handrails.jpg",
+          "label": "White Steel Frame, Silver Diamond Mesh & Oak Handrails"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/SEC-06_west_atrium_crisscross.jpg",
+          "label": "West Atrium Full-Height Crisscrossing Staircases"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/SEC-17_crimson_yard_amphitheater.jpg",
+          "label": "Splayed South Courtyard Amphitheater Lawn & Stepped Terraces"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/gate_06_int_reef_doors.jpg",
+          "label": "REEF Makerspace Octopus Mural & Interior Doors"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sec/ad_01.jpg",
+          "label": "Winokur Auditorium Honey-Oak Origami Baffle Ceiling"
         },
         {
           "url": "assets/refs/hero_harvard_sec/ad_15.jpg",
-          "label": "L2 Atrium Overlook Study Booths & Dining Pavilion"
+          "label": "Commons Cafe & L2 Atrium Study Booths"
         },
         {
           "url": "assets/refs/hero_harvard_sec/ad_16.jpg",
-          "label": "L4/L5 Wet Research Labs, Optima Benches & Overhead MEP"
-        },
-        {
-          "url": "assets/refs/hero_harvard_sec/ad_18.jpg",
-          "label": "Fume Hood Chemistry Bays & Corridor Safety Glazing"
-        },
-        {
-          "url": "assets/refs/hero_harvard_sec/ad_20.jpg",
-          "label": "Perimeter Faculty Office Behind Hydroformed Facade Screen"
-        },
-        {
-          "url": "assets/refs/hero_harvard_sec/ad_23.jpg",
-          "label": "South Courtyard Amphitheater Lawn & Loading Dock Plaza"
-        },
-        {
-          "url": "assets/refs/hero_harvard_sec/ad_05.jpg",
-          "label": "Level 3 Planted Sedum Green-Roof Terrace & Lounge"
+          "label": "L4/L5 NovaGuard Fume-Hood Wet Research Labs & MEP"
         }
       ],
       "views": [
         {
           "id": "ext_south_hero",
-          "label": "South Courtyard Hero (155m)",
+          "label": "South Courtyard & 360\u00b0 Plates Hero",
           "pos": [
-            -7.463,
-            16.279,
-            66.25
+            12.0,
+            25.208,
+            81.0
           ],
           "target": [
-            4.537,
-            14.779,
-            -9.75
+            2.0,
+            15.208,
+            -9.0
           ],
           "slice": null
         },
         {
-          "id": "plates_macro_u",
-          "label": "Hydroformed Inverted-U Macro",
+          "id": "ext_north_gate",
+          "label": "150 Western Ave North Gate 01",
           "pos": [
-            42.537,
-            18.279,
-            10.75
+            -13.4,
+            5.708,
+            -49.84
           ],
           "target": [
-            42.537,
-            19.279,
-            4.25
+            -18.01,
+            5.008,
+            -38.89
           ],
           "slice": null
         },
         {
-          "id": "plates_macro_cfin",
-          "label": "Oblique C-Fin Facade Macro",
+          "id": "plates_corner_360",
+          "label": "SE Corner 360\u00b0 Hydroformed Plates",
           "pos": [
-            60.037,
-            19.579,
-            16.25
+            106.0,
+            27.208,
+            53.0
           ],
           "target": [
-            54.037,
-            19.779,
-            5.25
+            50.0,
+            18.208,
+            3.0
           ],
           "slice": null
-        },
-        {
-          "id": "ext_se_terraces",
-          "label": "SE Stepped Wings & Lawn",
-          "pos": [
-            60.537,
-            16.779,
-            48.25
-          ],
-          "target": [
-            16.537,
-            13.779,
-            -3.75
-          ],
-          "slice": null
-        },
-        {
-          "id": "ext_north_western",
-          "label": "Western Ave North Entrance",
-          "pos": [
-            0.537,
-            10.279,
-            -69.75
-          ],
-          "target": [
-            0.537,
-            10.779,
-            -34.25
-          ],
-          "slice": null
-        },
-        {
-          "id": "aerial_rooftop",
-          "label": "Full Site & Rooftop Aerial",
-          "pos": [
-            -1.463,
-            97.779,
-            60.25
-          ],
-          "target": [
-            0.537,
-            9.779,
-            -11.75
-          ],
-          "slice": null
-        },
-        {
-          "id": "cut_l1",
-          "label": "Level 1 Plan Cutaway",
-          "pos": [
-            0.537,
-            57.779,
-            40.25
-          ],
-          "target": [
-            0.537,
-            3.279,
-            -11.75
-          ],
-          "slice": 5.18
-        },
-        {
-          "id": "cut_l2",
-          "label": "Level 2 Plan Cutaway",
-          "pos": [
-            6.537,
-            61.779,
-            40.25
-          ],
-          "target": [
-            6.537,
-            7.279,
-            -11.75
-          ],
-          "slice": 9.38
-        },
-        {
-          "id": "cut_l3",
-          "label": "Level 3 Terraces Cutaway",
-          "pos": [
-            0.537,
-            65.779,
-            40.25
-          ],
-          "target": [
-            0.537,
-            11.579,
-            -9.75
-          ],
-          "slice": 13.38
-        },
-        {
-          "id": "cut_l4",
-          "label": "Level 4 Wet Labs Cutaway",
-          "pos": [
-            0.537,
-            69.779,
-            40.25
-          ],
-          "target": [
-            0.537,
-            15.779,
-            -11.75
-          ],
-          "slice": 17.58
-        },
-        {
-          "id": "cut_l5",
-          "label": "Level 5 Offices Cutaway",
-          "pos": [
-            4.537,
-            73.779,
-            40.25
-          ],
-          "target": [
-            4.537,
-            19.979,
-            -11.75
-          ],
-          "slice": 21.78
-        },
-        {
-          "id": "cut_l6",
-          "label": "Level 6 Penthouse Cutaway",
-          "pos": [
-            4.537,
-            77.779,
-            40.25
-          ],
-          "target": [
-            4.537,
-            24.179,
-            -11.75
-          ],
-          "slice": 26.18
         },
         {
           "id": "walk_main_atrium",
-          "label": "Walk-In Main 6-Story Atrium",
+          "label": "Main Atrium L1\u2013L6 Grand Stair",
           "pos": [
-            17.037,
-            3.579,
-            -1.25
+            -6.0,
+            5.008,
+            -6.0
           ],
           "target": [
-            24.537,
-            14.779,
-            -16.25
+            9.0,
+            13.708,
+            -13.0
           ],
           "slice": null
         },
         {
-          "id": "walk_east_cafe",
-          "label": "Walk-In East Atrium & Cafe",
+          "id": "walk_west_stairs",
+          "label": "West Atrium Crisscrossing Stairs",
           "pos": [
-            43.337,
-            3.629,
-            -3.95
+            -30.5,
+            14.208,
+            -14.0
           ],
           "target": [
-            37.537,
-            3.979,
-            -15.95
+            -40.0,
+            18.208,
+            -10.0
           ],
           "slice": null
         },
         {
-          "id": "walk_reef_maker",
-          "label": "Walk-In REEF Makerspace",
+          "id": "cut_l1_gates",
+          "label": "L1 Cutaway \u00b7 All 7 Gates & Winokur",
           "pos": [
-            -36.063,
-            3.729,
-            -18.35
+            -1.0,
+            71.208,
+            67.0
           ],
           "target": [
-            -46.663,
-            3.479,
-            -21.75
+            -1.0,
+            5.208,
+            -7.0
           ],
-          "slice": null
+          "slice": 6.81
         },
         {
-          "id": "walk_winokur_hall",
-          "label": "Walk-In Winokur Auditorium",
+          "id": "cut_l2",
+          "label": "L2 Cutaway \u00b7 Library & Classrooms",
           "pos": [
-            -28.963,
-            3.979,
-            -15.25
+            -41.0,
+            61.208,
+            70.0
           ],
           "target": [
-            -15.463,
-            3.379,
-            -4.75
+            -4.0,
+            9.208,
+            -10.0
           ],
-          "slice": null
+          "slice": 11.41
         },
         {
-          "id": "walk_l2_library",
-          "label": "Walk-In L2 Library Booths",
+          "id": "cut_l4",
+          "label": "L4 Cutaway \u00b7 Offices, Labs & Terraces",
           "pos": [
-            40.537,
-            7.879,
-            -4.25
+            49.0,
+            67.208,
+            70.0
           ],
           "target": [
-            48.737,
-            7.679,
-            -12.25
+            -1.0,
+            17.208,
+            -15.0
           ],
-          "slice": null
+          "slice": 20.71
         },
         {
           "id": "walk_l5_office_plates",
-          "label": "Walk-In L5 Office & Screen",
+          "label": "L5 Faculty Office Looking Out Through Plates",
           "pos": [
-            40.537,
-            19.779,
-            -1.55
+            -63.67,
+            23.028,
+            -25.75
           ],
           "target": [
-            42.737,
-            20.179,
-            6.05
+            -60.92,
+            22.688,
+            -34.72
           ],
           "slice": null
         }
