@@ -7,7 +7,7 @@
       "replaces": [],
       "url": "assets/hero_studio/components/le_macaron_pastries.glb",
       "filename": "le_macaron_pastries.glb",
-      "kb": 1222.4,
+      "kb": 7892.0,
       "subtitle": "Sep 2026 Standalone Shop Hero \u00b7 Fluted Limestone Bank Pier, Macaron Showcase & Blade Sign",
       "default_slice_y": 3.8,
       "highlights": [
@@ -39,7 +39,7 @@
       "replaces": [],
       "url": "assets/hero_studio/components/blank_street_coffee.glb",
       "filename": "blank_street_coffee.glb",
-      "kb": 1459.1,
+      "kb": 10226.6,
       "subtitle": "Sep 2026 Standalone Shop Hero \u00b7 Mint Espresso & Matcha Bar, Menu Board, Blade Sign & Sidewalk A-Frame",
       "default_slice_y": 3.8,
       "highlights": [
@@ -71,7 +71,7 @@
       "replaces": [],
       "url": "assets/hero_studio/components/the_harvard_shop.glb",
       "filename": "the_harvard_shop.glb",
-      "kb": 1608.7,
+      "kb": 13033.8,
       "subtitle": "Sep 2026 Standalone Shop Hero \u00b7 Crimson Fascia, Circular 'H' Blade Sign, Map Mural & Collegiate Hoodies",
       "default_slice_y": 3.8,
       "highlights": [
@@ -103,7 +103,7 @@
       "replaces": [],
       "url": "assets/hero_studio/components/the_garage_tasty_burger.glb",
       "filename": "the_garage_tasty_burger.glb",
-      "kb": 1962.1,
+      "kb": 7173.2,
       "subtitle": "Sep 2026 Standalone Block3 South Hero \u00b7 Vertical Crimson Marquee, 2F Studio Interior, Bar Downstairs & Diner Booths",
       "default_slice_y": 4.2,
       "highlights": [
@@ -115,14 +115,14 @@
           "id": "front",
           "label": "30\u201340 JFK Front",
           "pos": [
-            0.0,
-            3.04,
-            23.5
+            8.0,
+            3.2,
+            44.0
           ],
           "target": [
-            1.0,
-            4.44,
-            7.0
+            9.0,
+            5.2,
+            28.5
           ],
           "slice": null
         },
@@ -130,14 +130,14 @@
           "id": "tasty",
           "label": "Tasty Burger Corner",
           "pos": [
-            18.5,
-            2.84,
-            21.0
+            28.0,
+            3.0,
+            42.0
           ],
           "target": [
-            7.5,
-            3.44,
-            5.0
+            16.0,
+            4.0,
+            27.0
           ],
           "slice": null
         }
@@ -150,7 +150,7 @@
       "replaces": [],
       "url": "assets/hero_studio/components/central_rock_abbot.glb",
       "filename": "central_rock_abbot.glb",
-      "kb": 1354.2,
+      "kb": 5773.0,
       "subtitle": "Sep 2026 Standalone Shop Hero \u00b7 Curved Limestone Rotunda, Teal Cornice & 2F Climbing Hold Wall",
       "default_slice_y": 4.2,
       "highlights": [
@@ -162,14 +162,14 @@
           "id": "front",
           "label": "1 JFK Corner",
           "pos": [
-            20.0,
-            2.84,
-            -4.0
+            15.0,
+            2.8,
+            -2.0
           ],
           "target": [
-            4.0,
-            4.44,
-            -2.0
+            -1.0,
+            4.4,
+            0.0
           ],
           "slice": null
         }
@@ -182,7 +182,7 @@
       "replaces": [],
       "url": "assets/hero_studio/components/el_jefes_chase_donuts.glb",
       "filename": "el_jefes_chase_donuts.glb",
-      "kb": 1726.2,
+      "kb": 5377.1,
       "subtitle": "Sep 2026 Standalone Block2 Mid Hero \u00b7 Distinct Masonry Facades, Vertical DONUTS Blade & 3D Steel Map Gate",
       "default_slice_y": 4.2,
       "highlights": [
@@ -194,13 +194,13 @@
           "id": "front",
           "label": "9\u201325 JFK West Front",
           "pos": [
-            24.0,
-            3.04,
+            18.0,
+            3.0,
             -0.0
           ],
           "target": [
+            -2.0,
             4.0,
-            4.04,
             -0.0
           ],
           "slice": null
@@ -214,7 +214,7 @@
       "replaces": [],
       "url": "assets/hero_studio/components/sweetgreen_ben_jerrys.glb",
       "filename": "sweetgreen_ben_jerrys.glb",
-      "kb": 1461.9,
+      "kb": 8082.1,
       "subtitle": "Sep 2026 Standalone Block2 South Hero \u00b7 Red Brick sweetgreen Salad Bar & Cream-Masonry Ben & Jerry's",
       "default_slice_y": 4.2,
       "highlights": [
@@ -240,13 +240,205 @@
       ]
     },
     {
+      "id": "hero_cambridge_savings_macaron",
+      "name": "1374 Mass Ave \u00b7 Cambridge Savings Bank & Le Macaron",
+      "rank": 7,
+      "replaces": [],
+      "url": "assets/hero_studio/components/cambridge_savings_macaron.glb",
+      "filename": "cambridge_savings_macaron.glb",
+      "kb": 5169.8,
+      "subtitle": "Polygon-Exact Standalone Component \u00b7 Fluted Limestone Bank Pier & Le Macaron Showcase",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "Walk-in macaron pastry showcase + 5-story brick & limestone facade."
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "front",
+          "label": "1374 Mass Ave Front",
+          "pos": [
+            2.0,
+            4.7,
+            24.0
+          ],
+          "target": [
+            1.5,
+            5.7,
+            12.5
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_blank_street_harvard_shop",
+      "name": "1380 Mass Ave \u00b7 Blank Street Coffee & The Harvard Shop",
+      "rank": 8,
+      "replaces": [],
+      "url": "assets/hero_studio/components/blank_street_harvard_shop.glb",
+      "filename": "blank_street_harvard_shop.glb",
+      "kb": 8103.0,
+      "subtitle": "Polygon-Exact Standalone Component \u00b7 Mint Espresso Bar, 45\u00b0 Vestibule & 3D Hoodie Shelves",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "Verified 2026 Read Block component (ZERO Starbucks): Blank Street Coffee & The Harvard Shop."
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "front",
+          "label": "1380 Mass Ave Front",
+          "pos": [
+            0.0,
+            3.8,
+            22.0
+          ],
+          "target": [
+            0.0,
+            5.0,
+            9.4
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_jfk_25_map_doors",
+      "name": "25 JFK Map Doors & Union Square Donuts",
+      "rank": 9,
+      "replaces": [],
+      "url": "assets/hero_studio/components/jfk_25_map_doors.glb",
+      "filename": "jfk_25_map_doors.glb",
+      "kb": 5315.2,
+      "subtitle": "Polygon-Exact Standalone Component \u00b7 Cambridge Street-Map Doors, Fire Bell & Donuts Storefront",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "3D gold numerals, red fire alarm bell, blue oval plaque, tan-wood louvers & street-map doors."
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "front",
+          "label": "25 JFK Front",
+          "pos": [
+            -2.0,
+            3.0,
+            30.0
+          ],
+          "target": [
+            -1.0,
+            4.0,
+            21.0
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_sweetgreen_29jfk",
+      "name": "sweetgreen \u00b7 29\u201335 JFK St",
+      "rank": 10,
+      "replaces": [],
+      "url": "assets/hero_studio/components/sweetgreen_29jfk.glb",
+      "filename": "sweetgreen_29jfk.glb",
+      "kb": 4822.3,
+      "subtitle": "Polygon-Exact Standalone Component \u00b7 3D Pin-Mounted Channel Letters, Folding Doors & Salad Bar",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "Warm modern red brick w/ continuous ribbon windows & oak salad bar."
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "front",
+          "label": "sweetgreen Front",
+          "pos": [
+            0.0,
+            3.2,
+            18.5
+          ],
+          "target": [
+            0.0,
+            5.0,
+            7.5
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_ben_jerrys_37jfk",
+      "name": "Ben & Jerry's \u00b7 37\u201339 JFK St",
+      "rank": 11,
+      "replaces": [],
+      "url": "assets/hero_studio/components/ben_jerrys_37jfk.glb",
+      "filename": "ben_jerrys_37jfk.glb",
+      "kb": 4886.8,
+      "subtitle": "Polygon-Exact Standalone Component \u00b7 45\u00b0 Chamfered Corner, Circular Drum Sign & Dipping Cabinet",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "45\u00b0 chamfered Mt Auburn St corner, double-sided circular drum blade sign & ice cream tubs."
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "front",
+          "label": "Ben & Jerry's Corner",
+          "pos": [
+            -16.0,
+            3.4,
+            16.0
+          ],
+          "target": [
+            -3.0,
+            4.7,
+            5.0
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_garage_annex_30jfk",
+      "name": "30\u201334 JFK St Brick Annex",
+      "rank": 12,
+      "replaces": [],
+      "url": "assets/hero_studio/components/garage_annex_30jfk.glb",
+      "filename": "garage_annex_30jfk.glb",
+      "kb": 4382.4,
+      "subtitle": "Polygon-Exact Standalone Component \u00b7 4-Story Brick Annex Bridging Capital One & The Garage",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "Flush stone-trimmed windows, glazed double doors & sandstone stringcourses."
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "front",
+          "label": "30 JFK Annex Front",
+          "pos": [
+            0.0,
+            3.2,
+            24.0
+          ],
+          "target": [
+            0.0,
+            5.7,
+            14.3
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
       "id": "hero_porcellian_j_august",
       "name": "Porcellian Club, J. August Co. & 1326 Corner \u00b7 1324\u20131326 Mass Ave",
-      "rank": 7,
+      "rank": 13,
       "replaces": [],
       "url": "assets/hero_studio/components/porcellian_j_august.glb",
       "filename": "porcellian_j_august.glb",
-      "kb": 1330.0,
+      "kb": 8090.3,
       "subtitle": "Sep 2026 Standalone Shop Hero \u00b7 Cream Georgian Divided-Light Transoms, Broken Pediment & Red Adirondack Chairs",
       "default_slice_y": 4.2,
       "highlights": [
@@ -274,11 +466,11 @@
     {
       "id": "hero_leavitt_peirce",
       "name": "Leavitt & Peirce \u00b7 1316 Mass Ave (Est. 1883)",
-      "rank": 8,
+      "rank": 14,
       "replaces": [],
       "url": "assets/hero_studio/components/leavitt_peirce.glb",
       "filename": "leavitt_peirce.glb",
-      "kb": 1279.5,
+      "kb": 8019.5,
       "subtitle": "Sep 2026 Standalone Shop Hero \u00b7 Victorian Black & Gold Storefront, Chessboards & Havana Cases Under Fairfax Hall",
       "default_slice_y": 4.2,
       "highlights": [
@@ -306,11 +498,11 @@
     {
       "id": "hero_jp_licks_gnomon",
       "name": "J.P. Licks, Gnomon Copy & Santander Bank \u00b7 1294\u20131312 Mass Ave",
-      "rank": 9,
+      "rank": 15,
       "replaces": [],
       "url": "assets/hero_studio/components/jp_licks_gnomon.glb",
       "filename": "jp_licks_gnomon.glb",
-      "kb": 1568.7,
+      "kb": 8532.9,
       "subtitle": "Sep 2026 Standalone Shop Hero \u00b7 Purple/Gold J.P. Licks Tub Counter, Gnomon Print Shop & 4-Story Santander Step-Down",
       "default_slice_y": 4.2,
       "highlights": [
@@ -338,11 +530,11 @@
     {
       "id": "hero_russell_house_tavern",
       "name": "Russell House Tavern \u00b7 14 John F. Kennedy St (Standalone GSD Hero)",
-      "rank": 10,
+      "rank": 16,
       "replaces": [],
       "url": "assets/hero_studio/components/russell_house_tavern.glb",
       "filename": "russell_house_tavern.glb",
-      "kb": 9953.8,
+      "kb": 5282.6,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 4 Gemini 3.1 Pro Rounds \u00b7 5-Bay Federal Brick, Baroque Iron Courtyard Arch, 3-Story Glass Atrium & Backlit Amber Marble Bar!",
       "default_slice_y": 3.7,
       "highlights": [
@@ -378,14 +570,14 @@
           "id": "ext_front",
           "label": "14 JFK St Federal Front",
           "pos": [
-            3.6,
-            3.84,
-            21.0
+            12.8,
+            3.8,
+            19.5
           ],
           "target": [
-            0.4,
-            5.64,
-            1.3
+            9.6,
+            5.6,
+            -0.2
           ],
           "slice": null
         },
@@ -393,14 +585,14 @@
           "id": "ext_portal",
           "label": "Striped Awnings & Patio",
           "pos": [
-            -1.8,
-            2.24,
-            9.3
+            7.4,
+            2.2,
+            7.8
           ],
           "target": [
-            -1.8,
-            2.84,
-            1.1
+            7.4,
+            2.8,
+            -0.4
           ],
           "slice": null
         },
@@ -408,14 +600,14 @@
           "id": "ext_courtyard",
           "label": "Baroque Arch & Glass Atrium",
           "pos": [
-            7.2,
-            2.34,
-            10.7
+            16.4,
+            2.3,
+            9.2
           ],
           "target": [
-            6.6,
-            3.44,
-            0.3
+            15.8,
+            3.4,
+            -1.2
           ],
           "slice": null
         },
@@ -423,14 +615,14 @@
           "id": "int_dining",
           "label": "Walk-In Dining & Banquettes",
           "pos": [
-            -4.4,
-            1.79,
-            -0.4
+            4.8,
+            1.75,
+            -1.9
           ],
           "target": [
-            -7.2,
-            1.69,
-            -6.7
+            2.0,
+            1.65,
+            -8.2
           ],
           "slice": null
         },
@@ -438,14 +630,14 @@
           "id": "int_bar",
           "label": "Backlit Amber Marble Bar",
           "pos": [
-            -2.6,
-            1.82,
-            -2.3
+            6.6,
+            1.78,
+            -3.8
           ],
           "target": [
-            2.0,
-            1.76,
-            -6.3
+            11.2,
+            1.72,
+            -7.8
           ],
           "slice": null
         },
@@ -453,27 +645,27 @@
           "id": "cutaway",
           "label": "Tavern CAD Floorplan Cutaway",
           "pos": [
-            11.3,
-            16.04,
-            11.5
+            20.5,
+            16.0,
+            10.0
           ],
           "target": [
-            0.0,
-            1.24,
-            -4.7
+            9.2,
+            1.2,
+            -6.2
           ],
-          "slice": 3.94
+          "slice": 3.9
         }
       ]
     },
     {
       "id": "hero_capital_one_cafe",
       "name": "Capital One Caf\u00e9 & 18\u201326 JFK St Romanesque Block (Standalone GSD Hero)",
-      "rank": 11,
+      "rank": 17,
       "replaces": [],
       "url": "assets/hero_studio/components/capital_one_cafe.glb",
       "filename": "capital_one_cafe.glb",
-      "kb": 4743.9,
+      "kb": 12717.0,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 3 Gemini 3.1 Pro Rounds \u00b7 4 Smooth Brownstone Arches, Verve Coffee Bar & Sweeping Cove-Lit Acoustic Baffle Ceiling!",
       "default_slice_y": 4.05,
       "highlights": [
@@ -509,14 +701,14 @@
           "id": "ext_wide",
           "label": "18\u201326 JFK Romanesque Block",
           "pos": [
-            3.5,
-            4.64,
-            26.9
+            16.5,
+            4.6,
+            24.5
           ],
           "target": [
-            0.0,
-            6.44,
-            2.2
+            13.0,
+            6.4,
+            -0.2
           ],
           "slice": null
         },
@@ -524,14 +716,14 @@
           "id": "ext_arches",
           "label": "Capital One Arches & Oak Door",
           "pos": [
-            7.8,
-            2.44,
-            12.9
+            20.8,
+            2.4,
+            10.5
           ],
           "target": [
-            7.2,
-            2.74,
-            2.0
+            20.2,
+            2.7,
+            -0.4
           ],
           "slice": null
         },
@@ -539,14 +731,14 @@
           "id": "int_verve",
           "label": "Verve Bar & Curved Baffles",
           "pos": [
-            7.2,
-            1.84,
-            0.6
+            20.2,
+            1.8,
+            -1.8
           ],
           "target": [
-            10.4,
-            2.09,
-            -3.8
+            23.4,
+            2.05,
+            -6.2
           ],
           "slice": null
         },
@@ -554,14 +746,14 @@
           "id": "int_exit",
           "label": "Arched Exit & Brick Seating",
           "pos": [
-            5.8,
-            1.79,
-            -8.2
+            18.8,
+            1.75,
+            -10.6
           ],
           "target": [
-            8.6,
-            1.99,
-            1.2
+            21.6,
+            1.95,
+            -1.2
           ],
           "slice": null
         },
@@ -569,14 +761,14 @@
           "id": "int_lounge",
           "label": "Part Bank / Part Cafe ATMs",
           "pos": [
-            3.5,
-            1.82,
-            -0.4
+            16.5,
+            1.78,
+            -2.8
           ],
           "target": [
-            6.6,
-            2.04,
-            -11.1
+            19.6,
+            2.0,
+            -13.5
           ],
           "slice": null
         },
@@ -584,14 +776,14 @@
           "id": "int_lifealive",
           "label": "Walk-In Life Alive Organic Caf\u00e9",
           "pos": [
-            -3.4,
-            1.79,
-            1.0
+            9.6,
+            1.75,
+            -1.4
           ],
           "target": [
-            -2.6,
-            1.69,
-            -5.2
+            10.4,
+            1.65,
+            -7.6
           ],
           "slice": null
         },
@@ -599,14 +791,14 @@
           "id": "int_lovepop",
           "label": "Walk-In Lovepop Origami Boutique",
           "pos": [
-            -9.4,
-            1.79,
-            1.0
+            3.6,
+            1.75,
+            -1.4
           ],
           "target": [
-            -9.4,
-            1.74,
-            -5.4
+            3.6,
+            1.7,
+            -7.8
           ],
           "slice": null
         },
@@ -614,27 +806,27 @@
           "id": "cutaway",
           "label": "Caf\u00e9 CAD Floorplan Cutaway",
           "pos": [
-            12.0,
-            16.74,
-            11.9
+            25.0,
+            16.7,
+            9.5
           ],
           "target": [
-            4.5,
-            1.44,
-            -4.1
+            17.5,
+            1.4,
+            -6.5
           ],
-          "slice": 4.29
+          "slice": 4.25
         }
       ]
     },
     {
       "id": "hero_harvard_triangle_corner",
       "name": "Harvard Square Flatiron & Triangle Corner \u00b7 1\u201325 JFK / 1\u201319 Brattle St (Standalone GSD Hero)",
-      "rank": 12,
+      "rank": 18,
       "replaces": [],
       "url": "assets/hero_studio/components/harvard_triangle_corner.glb",
       "filename": "harvard_triangle_corner.glb",
-      "kb": 11214.6,
+      "kb": 24305.1,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero (R6 \u00b7 0 Collisions) \u00b7 Rebuilt 1:1 Chase Bank & sweetgreen, Read Block Flatiron Nose, SoBol, Comedy Studio, El Jefe's, Union Sq Donuts & Central Rock Gym Exterior!",
       "default_slice_y": 4.4,
       "highlights": [
@@ -809,11 +1001,11 @@
     {
       "id": "hero_faro_cafe",
       "name": "Faro Caf\u00e9 \u00b7 5 Arrow St (Hero ArchViz \u00b7 R12 Partition, 4-Story Exterior & Pay-It-Forward Board)",
-      "rank": 13,
+      "rank": 19,
       "replaces": [],
       "url": "assets/hero_studio/components/faro_cafe.glb",
       "filename": "faro_cafe.glb",
-      "kb": 5800.7,
+      "kb": 7616.1,
       "subtitle": "Blender 5.3 CAD Hero (R12) \u00b7 Transverse Limewash Brick Partition w/ Botanical Print, 4-Story Exterior w/ FACP Plaque & Ladder, Pay-It-Forward Board & Chessboard Nook!",
       "default_slice_y": 3.15,
       "highlights": [
@@ -937,11 +1129,11 @@
     {
       "id": "hero_alden_harlow",
       "name": "Alden & Harlow \u00b7 40 Brattle St (Subterranean Walk-In Restaurant Hero)",
-      "rank": 14,
+      "rank": 20,
       "replaces": [],
       "url": "assets/hero_studio/components/alden_harlow.glb",
       "filename": "alden_harlow.glb",
-      "kb": 2150.5,
+      "kb": 3009.1,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 8.5/10 Layout & 9.0/10 Exterior Gemini 3.1 Pro Pass \u00b7 Sunken Red-Umbrella Courtyard, Linear Veined-Marble Bar & Timber Columns!",
       "default_slice_y": 2.45,
       "highlights": [
@@ -1035,13 +1227,13 @@
     {
       "id": "hero_palmer_bofa",
       "name": "Bank of America Financial Center \u00b7 1408\u20131414 Mass Ave (Modernist GSD Rebuild)",
-      "rank": 15,
+      "rank": 21,
       "replaces": [
         "bldg_0805"
       ],
       "url": "assets/hero_studio/components/palmer_bofa.glb",
       "filename": "palmer_bofa.glb",
-      "kb": 3370.4,
+      "kb": 3855.2,
       "subtitle": "Blender 5.3 Ground-Up Modernist Rebuild \u00b7 Vertical-Ribbed Limestone Grid, Cantilevered Canopy, X-Curved Vault Ceiling & Real Charles River Photo Mural!",
       "default_slice_y": 4.35,
       "highlights": [
@@ -1129,11 +1321,11 @@
     {
       "id": "hero_charles_schwab_1426",
       "name": "Charles Schwab / College House \u00b7 1416\u20131430 Mass Ave (Standalone GSD Hero)",
-      "rank": 16,
+      "rank": 22,
       "replaces": [],
       "url": "assets/hero_studio/components/charles_schwab_1426.glb",
       "filename": "charles_schwab_1426.glb",
-      "kb": 3807.4,
+      "kb": 4200.3,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero (R6 \u00b7 Zero Floating Geometry) \u00b7 5 Blind + 4 Glass 2F Bays, Red Fire Bell, Slate Mansard & Walk-In Brokerage Lobby!",
       "default_slice_y": 4.35,
       "highlights": [
@@ -1248,11 +1440,11 @@
     {
       "id": "hero_one_brattle_optical",
       "name": "32 Brattle Street \u00b7 GNC + Eastern Bank \u00b7 One Brattle Square (Standalone GSD Hero)",
-      "rank": 17,
+      "rank": 23,
       "replaces": [],
       "url": "assets/hero_studio/components/one_brattle_optical.glb",
       "filename": "one_brattle_optical.glb",
-      "kb": 2765.3,
+      "kb": 4463.0,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 2-Story Pale Limestone Commercial Base, 3rd-Story Cambridge Red Brick & Walk-In GNC / Eastern Bank Interiors!",
       "default_slice_y": 4.55,
       "highlights": [
@@ -1317,11 +1509,11 @@
     {
       "id": "hero_zinnekens_1154",
       "name": "1154\u20131158 Mass Ave \u00b7 Zinneken's Waffles + Tibets Jinten + Coming Tea (Standalone GSD Hero)",
-      "rank": 18,
+      "rank": 24,
       "replaces": [],
       "url": "assets/hero_studio/components/zinnekens_1154.glb",
       "filename": "zinnekens_1154.glb",
-      "kb": 2037.6,
+      "kb": 5576.8,
       "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 2.5-Story Colonial Clapboard on Brick Plinth, 4 Roof Dormers, 8 Shuttered Windows & 3 Walk-In Shops!",
       "default_slice_y": 3.45,
       "highlights": [
@@ -1380,11 +1572,11 @@
     {
       "id": "hero_topdrawer",
       "name": "Topdrawer \u00b7 5 Brattle St (Hero ArchViz)",
-      "rank": 19,
+      "rank": 25,
       "replaces": [],
       "url": "assets/hero_studio/components/topdrawer.glb",
       "filename": "topdrawer.glb",
-      "kb": 4358.6,
+      "kb": 4782.8,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 9.0/10 Layout & 9.8/10 Exterior \u00b7 Blonde Chevron Slipper Wall, Fountain-Pen Ink Station & \u6700\u4e0a Kanji Lightbox",
       "default_slice_y": 3.85,
       "highlights": [
@@ -1512,11 +1704,11 @@
     {
       "id": "hero_cardullos",
       "name": "Cardullo's Gourmet Shoppe \u00b7 6 Brattle St (Hero ArchViz)",
-      "rank": 20,
+      "rank": 26,
       "replaces": [],
       "url": "assets/hero_studio/components/cardullos.glb",
       "filename": "cardullos.glb",
-      "kb": 5849.4,
+      "kb": 6245.7,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 12 Real Photos \u00b7 9.5/10 Layout & 9.5/10 Exterior \u00b7 Splayed Vestibules, Curved Deli/Cookie Cases & Illuminated Wine Coolers",
       "default_slice_y": 3.85,
       "highlights": [
@@ -1644,7 +1836,7 @@
     {
       "id": "hero_harvard_coop",
       "name": "The Harvard Coop \u00b7 1400 Mass Ave (Hero ArchViz)",
-      "rank": 21,
+      "rank": 27,
       "replaces": [
         "bldg_0804",
         "bldg_0807",
@@ -1653,7 +1845,7 @@
       ],
       "url": "assets/hero_studio/components/harvard_coop.glb",
       "filename": "harvard_coop.glb",
-      "kb": 12465.5,
+      "kb": 37488.0,
       "subtitle": "Blender 5.3 CAD Hero (R14 \u00b7 0 Collisions \u00b7 8.0 Iconic Score) \u00b7 Pier-Anchored Flagpoles, 2K Georgian Brick & Dark Walnut, Coffered Atrium & 3D Bookshelves!",
       "default_slice_y": 7.6,
       "highlights": [
@@ -1796,11 +1988,11 @@
     {
       "id": "hero_berryline",
       "name": "BerryLine Frozen Yogurt \u00b7 3 Arrow St (Hero ArchViz \u00b7 R7 Photo-Exact)",
-      "rank": 22,
+      "rank": 28,
       "replaces": [],
       "url": "assets/hero_studio/components/berryline.glb",
       "filename": "berryline.glb",
-      "kb": 3319.1,
+      "kb": 3891.0,
       "subtitle": "Blender 5.3 CAD Hero (R7) \u00b7 Exact 1:1 Photo Match w/ Connected 2-Story Zinneken's East L-Wing, Bren Bataclan Mural Alcove & 24 3D Topping Pans!",
       "default_slice_y": 3.15,
       "highlights": [
@@ -1932,11 +2124,11 @@
     {
       "id": "hero_cvs_pharmacy",
       "name": "CVS Pharmacy, The Harvard Shop & Copper MBTA Elevator \u00b7 6 JFK St (v7 GSD Hero)",
-      "rank": 23,
+      "rank": 29,
       "replaces": [],
       "url": "assets/hero_studio/components/cvs_pharmacy.glb",
       "filename": "cvs_pharmacy.glb",
-      "kb": 9408.5,
+      "kb": 6068.1,
       "subtitle": "Blender 5.3 v7 Hero (0 Collisions) \u00b7 Polished-Copper MBTA Elevator Pavilion w/ Yellow Guardrails, Full Walk-In Harvard Shop, Outward Traffic Signals & 2K VCT CVS!",
       "default_slice_y": 3.9,
       "highlights": [
@@ -1972,14 +2164,14 @@
           "id": "ext_wide",
           "label": "6 JFK Curved Corner Wide",
           "pos": [
-            -23.0,
-            4.44,
-            19.45
+            -9.5,
+            4.4,
+            18.5
           ],
           "target": [
-            -3.0,
-            6.04,
-            0.45
+            10.5,
+            6.0,
+            -0.5
           ],
           "slice": null
         },
@@ -1987,14 +2179,14 @@
           "id": "ext_mbta",
           "label": "Copper MBTA & Adjacent Shops",
           "pos": [
-            -22.0,
-            2.54,
-            0.45
+            -8.5,
+            2.5,
+            -0.5
           ],
           "target": [
-            -13.7,
-            2.44,
-            -6.45
+            -0.2,
+            2.4,
+            -7.4
           ],
           "slice": null
         },
@@ -2002,14 +2194,14 @@
           "id": "int_aisles",
           "label": "Walk-In 1F CVS Retail Aisles",
           "pos": [
-            2.3,
-            1.82,
-            1.35
+            15.8,
+            1.78,
+            0.4
           ],
           "target": [
-            4.3,
-            1.89,
-            -7.85
+            17.8,
+            1.85,
+            -8.8
           ],
           "slice": null
         },
@@ -2017,14 +2209,14 @@
           "id": "int_stairs",
           "label": "1F->2F CVS Staircase & Wall",
           "pos": [
-            -2.1,
-            1.99,
-            -0.45
+            11.4,
+            1.95,
+            -1.4
           ],
           "target": [
-            1.5,
-            3.69,
-            -7.05
+            15.0,
+            3.65,
+            -8.0
           ],
           "slice": null
         },
@@ -2032,14 +2224,14 @@
           "id": "int_2f_rx",
           "label": "Walk-In 2F CVS Pharmacy & Beauty",
           "pos": [
-            0.5,
-            6.04,
-            0.45
+            14.0,
+            6.0,
+            -0.5
           ],
           "target": [
-            4.7,
-            5.99,
-            -8.25
+            18.2,
+            5.95,
+            -9.2
           ],
           "slice": null
         },
@@ -2047,29 +2239,29 @@
           "id": "cutaway",
           "label": "2-Floor CVS CAD Cutaway",
           "pos": [
-            13.5,
-            18.74,
-            18.95
+            27.0,
+            18.7,
+            18.0
           ],
           "target": [
-            0.5,
-            1.44,
-            -2.55
+            14.0,
+            1.4,
+            -3.5
           ],
-          "slice": 4.34
+          "slice": 4.3
         }
       ]
     },
     {
       "id": "hero_brattle_theatre",
       "name": "The Brattle Theatre / Brattle Hall \u00b7 40 Brattle St (Hero ArchViz)",
-      "rank": 24,
+      "rank": 30,
       "replaces": [
         "bldg_0839"
       ],
       "url": "assets/hero_studio/components/brattle_theatre.glb",
       "filename": "brattle_theatre.glb",
-      "kb": 7764.7,
+      "kb": 9676.1,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 9.0/10 Layout \u00b7 Sunken S-Curve Courtyard Stairs, 'CINEMA' Awning, Casablanca Mural & Barrel-Vault Auditorium",
       "default_slice_y": 3.65,
       "highlights": [

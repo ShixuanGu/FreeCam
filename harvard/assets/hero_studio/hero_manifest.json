@@ -7,7 +7,7 @@
       "replaces": [],
       "url": "assets/hero_studio/harvard_sec.glb",
       "filename": "harvard_sec.glb",
-      "kb": 68498.8,
+      "kb": 69166.1,
       "subtitle": "Full 1:1 6-Story Architectural Miniature \u00b7 Behnisch Type 316L Hydroformed Stainless-Steel Screens, Stepped Green Terraces, 13 L1\u2013L6 Interior Suites, Atrium Stairs & Skylight Roof",
       "default_slice_y": null,
       "highlights": [
@@ -118,26 +118,35 @@
       "replaces": [],
       "url": "assets/hero_studio/harvard_sq_3blocks.glb",
       "filename": "harvard_sq_3blocks.glb",
-      "kb": 74932.0,
+      "kb": 70655.0,
       "subtitle": "20-Round Bird's-Eye Gemini 3.1 Pro OSM-Aligned Core \u00b7 Block 1 (Joe's Pizza & Coop) + Block 2 (1\u201339 JFK West) + Block 3 (MBTA Plaza, 1374\u20131380 Mass Ave & 6\u201340 JFK East)",
       "default_slice_y": null,
       "highlights": [
         "EXACT 252-SEGMENT OSM STREET NETWORK & 20-ROUND GEMINI ALIGNMENT (`0.00 m` ROAD ENCROACHMENT): Mass Ave, Brattle St, JFK St, Mt Auburn St, Church St, Palmer St & Dunster St with herringbone sidewalks & crosswalks.",
         "2024\u20132026 STREET VIEW VERIFIED TENANTS (ZERO STARBUCKS): Block 1 Abbot/Joe's Pizza/Coop across Brattle & Mass Ave from Block 2 (Central Rock, El Jefe's, Chase, Union Sq Donuts, 25 JFK Map Doors, sweetgreen, Ben & Jerry's) & Block 3 (Visitor Dome, Barrel-Vault Red Line, Cambridge Savings, Le Macaron, Blank Street Coffee, Harvard Shop, 2F CVS, Russell House, Capital One, The Garage & Tasty Burger)."
       ],
-      "ref_photos": [],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_harvard_sq_3blocks/master_layout_map_2k.jpg",
+          "label": "2D Polygon Master Map & Per-Edge Orientation Layout"
+        },
+        {
+          "url": "assets/refs/hero_harvard_sq_3blocks/bev_overlay_check.jpg",
+          "label": "3-Block BEV Footprint Alignment Verification (IoU >= 0.91)"
+        }
+      ],
       "views": [
         {
           "id": "birdseye",
           "label": "OSM Bird's-Eye 3-Block",
           "pos": [
             -29.051,
-            213.85,
+            213.86,
             -11.918
           ],
           "target": [
             -29.051,
-            3.85,
+            3.86,
             -11.918
           ],
           "slice": null
@@ -147,12 +156,12 @@
           "label": "Harvard Sq 3/4 Aerial",
           "pos": [
             -142.051,
-            118.85,
+            118.86,
             108.082
           ],
           "target": [
             -25.051,
-            7.85,
+            7.86,
             -21.918
           ],
           "slice": null
@@ -162,12 +171,12 @@
           "label": "JFK St Corridor South",
           "pos": [
             -22.051,
-            8.05,
+            8.06,
             -28.918
           ],
           "target": [
             -45.051,
-            8.85,
+            8.86,
             35.082
           ],
           "slice": null
@@ -177,12 +186,12 @@
           "label": "MBTA & 1380 Mass Ave Plaza",
           "pos": [
             18.949,
-            6.85,
+            6.86,
             -42.918
           ],
           "target": [
             6.949,
-            8.05,
+            8.06,
             -22.918
           ],
           "slice": null
@@ -196,7 +205,7 @@
       "replaces": [],
       "url": "assets/hero_studio/block2_jfk_west.glb",
       "filename": "block2_jfk_west.glb",
-      "kb": 2668.7,
+      "kb": 9772.5,
       "subtitle": "Sep 2026 Street View Verified \u00b7 1 JFK Curved Limestone Rotunda, 25 JFK 3D Lattice Map Doors & Walk-In Shop Interiors",
       "default_slice_y": 4.2,
       "highlights": [
@@ -209,13 +218,13 @@
           "id": "north",
           "label": "1 JFK -> El Jefe's -> Chase",
           "pos": [
-            28.0,
-            3.44,
-            -28.0
+            46.0,
+            3.62,
+            -42.0
           ],
           "target": [
-            4.0,
-            5.44,
+            12.0,
+            5.42,
             -18.0
           ],
           "slice": null
@@ -224,13 +233,13 @@
           "id": "mid",
           "label": "25 JFK Map Doors & Donuts",
           "pos": [
-            28.0,
-            3.24,
-            -2.0
+            30.0,
+            3.42,
+            8.0
           ],
           "target": [
-            4.0,
-            4.74,
+            -4.0,
+            5.02,
             -2.0
           ],
           "slice": null
@@ -239,14 +248,14 @@
           "id": "south",
           "label": "sweetgreen & Ben & Jerry's",
           "pos": [
-            28.0,
-            3.24,
-            24.0
+            18.0,
+            3.62,
+            48.0
           ],
           "target": [
-            4.0,
-            4.74,
-            18.0
+            -12.0,
+            5.02,
+            28.0
           ],
           "slice": null
         },
@@ -254,14 +263,76 @@
           "id": "aerial",
           "label": "Full Block 2 Aerial",
           "pos": [
-            58.0,
-            42.24,
-            -0.0
+            68.0,
+            56.22,
+            10.0
           ],
           "target": [
-            1.0,
-            4.24,
-            -6.0
+            -2.0,
+            4.22,
+            4.0
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_block3_east_jfk",
+      "name": "Block 3 East \u00b7 6\u201340 JFK St (CVS -> Russell House -> Capital One -> 30 JFK Annex -> The Garage & Tasty Burger)",
+      "rank": 3,
+      "replaces": [],
+      "url": "assets/hero_studio/block3_east_jfk.glb",
+      "filename": "block3_east_jfk.glb",
+      "kb": 19617.9,
+      "subtitle": "Polygon-Exact 3D-Printable Corridor \u00b7 3D Extruded Signage, True Romanesque Brownstone Arches, Copper Pediments & Walk-In Shops",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "EXACT 5-BUILDING EAST JFK CORRIDOR BUILT ON OSM POLYGONS: 6 JFK curved CVS Read Block -> 14 JFK Russell House Tavern (arched entry + plank patio) -> 18\u201328 JFK Lovepop / Life Alive / Capital One Caf\u00e9 (Romanesque stone arches + copper pediments) -> 30\u201334 JFK Annex -> 36\u201340 JFK The Garage / Barre & Soul / Bar Downstairs / Tasty Burger!"
+      ],
+      "ref_photos": [],
+      "views": [
+        {
+          "id": "north",
+          "label": "CVS & Russell House",
+          "pos": [
+            -14.517,
+            4.42,
+            -47.799
+          ],
+          "target": [
+            13.483,
+            5.42,
+            -27.799
+          ],
+          "slice": null
+        },
+        {
+          "id": "south",
+          "label": "Capital One -> Tasty Burger",
+          "pos": [
+            -40.517,
+            4.42,
+            0.201
+          ],
+          "target": [
+            -4.517,
+            5.22,
+            16.201
+          ],
+          "slice": null
+        },
+        {
+          "id": "aerial",
+          "label": "Full Block 3 East Aerial",
+          "pos": [
+            -62.517,
+            58.22,
+            -13.799
+          ],
+          "target": [
+            1.483,
+            4.22,
+            -3.799
           ],
           "slice": null
         }
@@ -270,11 +341,11 @@
     {
       "id": "hero_mass_ave_east_block",
       "name": "Mass Ave East \u00b7 1326\u20131294 Mass Ave (J. August Co. \u00b7 Leavitt & Peirce \u00b7 J.P. Licks \u00b7 Gnomon \u00b7 Santander)",
-      "rank": 3,
+      "rank": 4,
       "replaces": [],
       "url": "assets/hero_studio/mass_ave_east_block.glb",
       "filename": "mass_ave_east_block.glb",
-      "kb": 2289.4,
+      "kb": 9540.9,
       "subtitle": "Sep 2026 Street View Verified \u00b7 Cream Georgian J. August Storefront, 1883 Leavitt & Peirce, Fairfax Hall Fire Escapes & J.P. Licks",
       "default_slice_y": 4.2,
       "highlights": [
@@ -348,11 +419,11 @@
     {
       "id": "hero_harvard_mbta_plaza",
       "name": "Harvard Sq MBTA Red Line Entrance, Visitor Dome & 1374\u20131380 Mass Ave (2026 Verified)",
-      "rank": 4,
+      "rank": 5,
       "replaces": [],
       "url": "assets/hero_studio/harvard_mbta_plaza.glb",
       "filename": "harvard_mbta_plaza.glb",
-      "kb": 3658.5,
+      "kb": 15895.5,
       "subtitle": "Sep 2026 Street View Verified \u00b7 Curved Barrel-Vault MBTA Canopy, Visitor Dome, Copper Elevator w/ Brick Base & 1374\u20131380 Mass Ave (Cambridge Savings -> Le Macaron -> Blank Street Coffee -> Harvard Shop)",
       "default_slice_y": 4.2,
       "highlights": [
@@ -366,74 +437,44 @@
           "id": "user_match",
           "label": "Full Transit Plaza Match",
           "pos": [
-            -0.9,
-            5.8,
-            19.375
+            -11.886,
+            9.06,
+            -29.567
           ],
           "target": [
-            -0.7,
-            6.85,
-            -1.825
+            3.114,
+            7.66,
+            -4.567
           ],
           "slice": null
         },
         {
-          "id": "visitor_dome",
-          "label": "Visitor Center Copper Dome",
+          "id": "headhouse_elv",
+          "label": "Headhouse & Copper Elevator",
           "pos": [
-            -14.0,
-            6.45,
-            12.475
+            -10.386,
+            6.26,
+            -15.567
           ],
           "target": [
-            -10.9,
-            7.35,
-            -1.225
-          ],
-          "slice": null
-        },
-        {
-          "id": "redline_stairs",
-          "label": "MBTA Red Line Escalators",
-          "pos": [
-            -4.9,
-            6.65,
-            8.175
-          ],
-          "target": [
-            -4.8,
-            5.65,
-            -6.225
-          ],
-          "slice": null
-        },
-        {
-          "id": "copper_elev",
-          "label": "Mirror-Copper MBTA Elevator",
-          "pos": [
-            -4.0,
-            6.05,
-            9.175
-          ],
-          "target": [
-            0.3,
-            6.25,
-            0.575
+            4.614,
+            6.06,
+            -8.067
           ],
           "slice": null
         },
         {
           "id": "shops_1380",
-          "label": "Le Macaron & Blank Street",
+          "label": "1374\u20131380 Mass Ave Storefronts",
           "pos": [
-            3.5,
-            6.05,
-            12.475
+            -9.886,
+            6.66,
+            -17.567
           ],
           "target": [
-            10.0,
-            7.05,
-            -2.425
+            -3.886,
+            9.36,
+            2.433
           ],
           "slice": null
         },
@@ -441,14 +482,14 @@
           "id": "aerial",
           "label": "Transit Plaza Aerial",
           "pos": [
-            -0.5,
-            23.35,
-            20.475
+            0.114,
+            29.86,
+            -35.567
           ],
           "target": [
-            -0.5,
-            5.85,
-            -2.525
+            0.114,
+            5.36,
+            -4.567
           ],
           "slice": null
         }
@@ -457,11 +498,11 @@
     {
       "id": "hero_mbta_visitor_dome",
       "name": "Cambridge Visitor's Information Center Dome \u00b7 Harvard Sq (Standalone Element)",
-      "rank": 5,
+      "rank": 6,
       "replaces": [],
       "url": "assets/hero_studio/mbta_visitor_dome.glb",
       "filename": "mbta_visitor_dome.glb",
-      "kb": 1187.8,
+      "kb": 8617.2,
       "subtitle": "Decomposed Standalone GSD Asset \u00b7 Octagonal Bronze Kiosk, LED Soffit, Ribbed Verdigris Copper Dome & Floodlights",
       "default_slice_y": null,
       "highlights": [
@@ -510,11 +551,11 @@
     {
       "id": "hero_mbta_redline_headhouse",
       "name": "MBTA Red Line Underground Headhouse \u00b7 Harvard Sq (Standalone Element)",
-      "rank": 6,
+      "rank": 7,
       "replaces": [],
       "url": "assets/hero_studio/mbta_redline_headhouse.glb",
       "filename": "mbta_redline_headhouse.glb",
-      "kb": 1215.9,
+      "kb": 5070.9,
       "subtitle": "Decomposed Standalone GSD Asset \u00b7 18 Granite Stairs, Dual Stainless Escalators & Illuminated Red Line Header",
       "default_slice_y": null,
       "highlights": [
@@ -533,13 +574,13 @@
           "label": "Headhouse Portal",
           "pos": [
             0.0,
-            6.25,
-            10.25
+            6.26,
+            9.8
           ],
           "target": [
             0.0,
-            5.25,
-            -0.75
+            5.26,
+            -1.2
           ],
           "slice": null
         },
@@ -548,13 +589,13 @@
           "label": "Escalator Pit Aerial",
           "pos": [
             6.5,
-            12.35,
-            8.75
+            12.36,
+            8.3
           ],
           "target": [
             0.0,
-            4.65,
-            -0.25
+            4.66,
+            -0.7
           ],
           "slice": null
         }
@@ -563,11 +604,11 @@
     {
       "id": "hero_mbta_copper_elevator",
       "name": "Mirror-Copper MBTA Glass Elevator & News Rack \u00b7 Harvard Sq (Standalone Element)",
-      "rank": 7,
+      "rank": 8,
       "replaces": [],
       "url": "assets/hero_studio/mbta_copper_elevator.glb",
       "filename": "mbta_copper_elevator.glb",
-      "kb": 1188.5,
+      "kb": 4823.7,
       "subtitle": "Decomposed Standalone GSD Asset \u00b7 Mirror-Polished Copper Drum Canopy, Glass Cab & Slanted Newspaper Rack",
       "default_slice_y": null,
       "highlights": [
@@ -586,12 +627,12 @@
           "label": "Copper Elevator & Rack",
           "pos": [
             -0.0,
-            2.34,
+            2.3,
             8.8
           ],
           "target": [
             -0.2,
-            2.44,
+            2.4,
             -0.0
           ],
           "slice": null
@@ -601,12 +642,12 @@
           "label": "Canopy & Cab Oblique",
           "pos": [
             -7.3,
-            3.24,
+            3.2,
             5.5
           ],
           "target": [
             -0.8,
-            2.44,
+            2.4,
             -0.0
           ],
           "slice": null
@@ -616,11 +657,11 @@
     {
       "id": "hero_1380_mass_ave",
       "name": "1374\u20131380 Mass Ave \u00b7 Cambridge Savings, Le Macaron, Blank Street Coffee & The Harvard Shop",
-      "rank": 8,
+      "rank": 9,
       "replaces": [],
       "url": "assets/hero_studio/mass_ave_1380.glb",
       "filename": "mass_ave_1380.glb",
-      "kb": 2168.6,
+      "kb": 9289.2,
       "subtitle": "Sep 2026 Street View Verified Decomposed Block \u00b7 Limestone & Brick Pilasters, ZERO Starbucks, Walk-In Shop Interiors",
       "default_slice_y": 4.2,
       "highlights": [
@@ -634,12 +675,12 @@
           "pos": [
             2.0,
             3.4,
-            18.5
+            14.5
           ],
           "target": [
             1.0,
             4.7,
-            3.0
+            -1.0
           ],
           "slice": null
         },
@@ -649,12 +690,12 @@
           "pos": [
             -2.0,
             14.2,
-            14.5
+            10.5
           ],
           "target": [
             0.0,
             1.7,
-            0.5
+            -3.5
           ],
           "slice": 4.4
         }
@@ -663,11 +704,11 @@
     {
       "id": "hero_harvard_lampoon",
       "name": "The Harvard Lampoon Castle \u00b7 44 Bow St / Mt Auburn St (Standalone GSD Hero)",
-      "rank": 9,
+      "rank": 10,
       "replaces": [],
       "url": "assets/hero_studio/harvard_lampoon.glb",
       "filename": "harvard_lampoon.glb",
-      "kb": 7595.5,
+      "kb": 43773.4,
       "subtitle": "Blender 5.3 GSD CAD Hero \u00b7 5+ Matched-Pair Gemini 3.1 Pro Rounds \u00b7 Flemish-Bond Face Turret, Purple/Gold Saltire Doors, Filigree Copper Ibis Dome & 1876/1909 Crow-Stepped Gables!",
       "default_slice_y": null,
       "highlights": [
@@ -790,11 +831,11 @@
     {
       "id": "hero_jfk_massave_block",
       "name": "Mass Ave & JFK Street Corridor Block \u00b7 CVS + Russell House + Capital One + Harvard Triangle Corner",
-      "rank": 10,
+      "rank": 11,
       "replaces": [],
       "url": "assets/hero_studio/jfk_massave_block.glb",
       "filename": "jfk_massave_block.glb",
-      "kb": 32056.9,
+      "kb": 72152.8,
       "subtitle": "Blender 5.3 GSD Standalone-First 4-Building Block \u00b7 100% Composed From Multi-Round Audited Heroes \u00b7 Full Walk-In Shops Across Both Sides of JFK St!",
       "default_slice_y": 4.2,
       "highlights": [
@@ -925,11 +966,11 @@
     {
       "id": "hero_abbot_coop_block",
       "name": "Enlarged Harvard Sq Corner Block \u00b7 Abbot/Joe's + Coop + BofA + Charles Schwab",
-      "rank": 11,
+      "rank": 12,
       "replaces": [],
       "url": "assets/hero_studio/abbot_coop_block.glb",
       "filename": "abbot_coop_block.glb",
-      "kb": 54778.2,
+      "kb": 113452.3,
       "subtitle": "Blender 5.3 GSD CAD 4-Building Block (R13) \u00b7 True 0\u00b0 Collinear Joe's/Coop Seam & 124\u00b0 Obtuse Joe's Corner \u00b7 Modernist BofA + R6 Zero-Floating Charles Schwab!",
       "default_slice_y": 4.05,
       "highlights": [
@@ -1033,11 +1074,11 @@
     {
       "id": "hero_brattle_block",
       "name": "32\u201342 Brattle St Block \u00b7 Eastern Bank/GNC + Sunken Brattle Theatre + 40 Brattle Hall",
-      "rank": 12,
+      "rank": 13,
       "replaces": [],
       "url": "assets/hero_studio/brattle_block.glb",
       "filename": "brattle_block.glb",
-      "kb": 8988.0,
+      "kb": 14145.1,
       "subtitle": "Blender 5.3 GSD Standalone-First Composed Block \u00b7 32 Brattle St + Sweeping Sunken Downstairs Stairs + Monolith Pulp Fiction Kiosk + Green Standing-Seam Gambrel Roof!",
       "default_slice_y": 3.45,
       "highlights": [
@@ -1145,13 +1186,13 @@
     {
       "id": "hero_smith_campus_center",
       "name": "Smith Campus Center \u00b7 1350 Mass Ave (CAD-Exact Level 1)",
-      "rank": 13,
+      "rank": 14,
       "replaces": [
         "bldg_0264"
       ],
       "url": "assets/hero_studio/smith_campus_center.glb",
       "filename": "smith_campus_center.glb",
-      "kb": 1413.9,
+      "kb": 4675.9,
       "subtitle": "Blender 5.3 CAD-Exact Level 1 (L1) Only \u00b7 Z=0\u20134.5 m (No Roof / No L2\u2013L10 Tower) \u00b7 1:1 Official Harvard L1 Floorplan (`ref_24`) \u00b7 Zero Floating Plaza Chairs",
       "default_slice_y": null,
       "highlights": [
@@ -1254,11 +1295,11 @@
     {
       "id": "hero_arrow_st_block",
       "name": "Enlarged Arrow St & Mass Ave Block \u00b7 Faro Caf\u00e9 + BerryLine + Pocket Park + 1154\u20131158 Mass Ave",
-      "rank": 14,
+      "rank": 15,
       "replaces": [],
       "url": "assets/hero_studio/arrow_st_block.glb",
       "filename": "arrow_st_block.glb",
-      "kb": 10215.4,
+      "kb": 11519.0,
       "subtitle": "Blender 5.3 GSD Enlarged Block (R4 Flush Back-to-Back Topology) \u00b7 Faro R12 + BerryLine R7 + Arrow St Pocket Park + Zinneken's on Raised Mass Ave Grade!",
       "default_slice_y": 3.15,
       "highlights": [
@@ -1362,11 +1403,11 @@
     {
       "id": "hero_tatte_bakery",
       "name": "Tatte Bakery & Cafe \u00b7 1288 Mass Ave (Hero ArchViz)",
-      "rank": 15,
+      "rank": 16,
       "replaces": [],
       "url": "assets/hero_studio/tatte_bakery.glb",
       "filename": "tatte_bakery.glb",
-      "kb": 8493.3,
+      "kb": 18037.1,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 24 Real Photos \u00b7 7 Gemini 3.1 Pro Rounds \u00b7 Exact 90\u00b0 Right-Wall Espresso Bar, ATO Clock & HARVARD SQUARE Mosaic",
       "default_slice_y": 3.85,
       "highlights": [
@@ -1495,13 +1536,13 @@
     {
       "id": "hero_harvard_book_store",
       "name": "Harvard Book Store \u00b7 1256 Mass Ave / Hampden Hall (Hero ArchViz)",
-      "rank": 16,
+      "rank": 17,
       "replaces": [
         "bldg_0890"
       ],
       "url": "assets/hero_studio/harvard_book_store.glb",
       "filename": "harvard_book_store.glb",
-      "kb": 4948.5,
+      "kb": 11923.6,
       "subtitle": "Blender 5.3 2-Level CAD Hero \u00b7 1902 Hampden Hall Corner, Deep Splayed Vestibule, Staff Recommendations & Walk-In Used Books Basement!",
       "default_slice_y": 4.05,
       "highlights": [
@@ -1633,13 +1674,13 @@
     {
       "id": "hero_out_of_town_news",
       "name": "Out of Town News \u00b7 Harvard Square Kiosk (0 Harvard Sq \u00b7 Hero ArchViz)",
-      "rank": 17,
+      "rank": 18,
       "replaces": [
         "bldg_0720"
       ],
       "url": "assets/hero_studio/out_of_town_news.glb",
       "filename": "out_of_town_news.glb",
-      "kb": 2815.3,
+      "kb": 7733.1,
       "subtitle": "Blender 5.3 Historic 1928 Kiosk Hero \u00b7 Curved Verdigris Copper Roof, 180\u00b0 'HARVARD SQUARE' Arch, Red Neon & Cylindrical Cashier Booth",
       "default_slice_y": null,
       "highlights": [
@@ -1744,11 +1785,11 @@
     {
       "id": "hero_weeks_footbridge",
       "name": "John W. Weeks Footbridge \u00b7 Charles River (Hero ArchViz)",
-      "rank": 18,
+      "rank": 19,
       "replaces": [],
       "url": "assets/hero_studio/weeks_footbridge.glb",
       "filename": "weeks_footbridge.glb",
-      "kb": 2595.5,
+      "kb": 3379.7,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 1927 McKim, Mead & White Georgian Revival \u00b7 3 Hollow Arches, Carved Pier Medallions & 45\u00b0 Herringbone Deck",
       "default_slice_y": null,
       "highlights": [
@@ -1849,11 +1890,11 @@
     {
       "id": "hero_anderson_bridge",
       "name": "Anderson Memorial Bridge \u00b7 JFK St / Charles River (Hero ArchViz)",
-      "rank": 19,
+      "rank": 20,
       "replaces": [],
       "url": "assets/hero_studio/anderson_bridge.glb",
       "filename": "anderson_bridge.glb",
-      "kb": 2206.4,
+      "kb": 2805.0,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 1913 Beaux-Arts \u00b7 Banded Red-Brick Quoin Pilasters, 2-Step Arch Rings, Bike Lanes & 1913 Memorial Tablets",
       "default_slice_y": null,
       "highlights": [
@@ -1958,11 +1999,11 @@
     {
       "id": "hero_weld_boathouse",
       "name": "Weld Boathouse \u00b7 971 Memorial Dr (Hero ArchViz)",
-      "rank": 20,
+      "rank": 21,
       "replaces": [],
       "url": "assets/hero_studio/weld_boathouse.glb",
       "filename": "weld_boathouse.glb",
-      "kb": 3310.3,
+      "kb": 3678.2,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 1906 Peabody & Stearns \u00b7 9 Boat Portals, Twin Launch Ramps & Walk-In Rowing Shell Storage Hall (15 3D Shells!)",
       "default_slice_y": 5.75,
       "highlights": [
@@ -2083,14 +2124,14 @@
     {
       "id": "hero_john_harvard_yard",
       "name": "John Harvard Statue & University Hall \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 21,
+      "rank": 22,
       "replaces": [
         "john_harvard_statue",
         "university_hall"
       ],
       "url": "assets/hero_studio/john_harvard_yard.glb",
       "filename": "john_harvard_yard.glb",
-      "kb": 17143.6,
+      "kb": 17990.3,
       "subtitle": "Blender 5.3 Hero ArchViz \u00b7 Sculpted 1884 Daniel Chester French Bronze w/ Gleaming 24K Gold Left Shoe & Bulfinch University Hall",
       "default_slice_y": null,
       "highlights": [
@@ -2205,13 +2246,13 @@
     {
       "id": "hero_widener_library",
       "name": "Widener Memorial Library \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 22,
+      "rank": 23,
       "replaces": [
         "widener_library"
       ],
       "url": "assets/hero_studio/widener_library.glb",
       "filename": "widener_library.glb",
-      "kb": 8912.9,
+      "kb": 9851.6,
       "subtitle": "Blender 5.3 Hero ArchViz \u00b7 12 Corinthian Columns, Carved Veritas Relief & Walk-In Bottecino Marble Rotunda + Gutenberg Bible",
       "default_slice_y": 11.8,
       "highlights": [
@@ -2311,13 +2352,13 @@
     {
       "id": "hero_memorial_church",
       "name": "The Memorial Church \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 23,
+      "rank": 24,
       "replaces": [
         "memorial_church"
       ],
       "url": "assets/hero_studio/memorial_church.glb",
       "filename": "memorial_church.glb",
-      "kb": 4646.8,
+      "kb": 4888.5,
       "subtitle": "Blender 5.3 Hero ArchViz \u00b7 Tercentenary Theatre Portico, Robin's-Egg Blue Door, 34m White Spire & Luminous Georgian Sanctuary",
       "default_slice_y": 8.4,
       "highlights": [

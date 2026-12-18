@@ -48,8 +48,8 @@ export const FINE_HERO_PLACEMENTS = [
     address: "1–39 John F. Kennedy St & 2–20 Brattle St",
     zone: "Block 2 · West JFK St",
     color: "#e68a2e",
-    pos: [-79.75, -0.02, 44.85],
-    rotYDeg: -28.47,
+    pos: [-90.0, -0.02, 38.0],
+    rotYDeg: 0.0,
     tier: 1,
     lat: 42.37298, lon: -71.11995, levels: 4,
     proxySize: [24, 15, 88],
@@ -62,8 +62,8 @@ export const FINE_HERO_PLACEMENTS = [
     address: "0 Harvard Sq & 1374–1380 Massachusetts Ave",
     zone: "Block 3 · MBTA & East JFK",
     color: "#22b8cf",
-    pos: [-8.99, -0.02, 7.17],
-    rotYDeg: -25.18,
+    pos: [0.0, -0.02, 0.0],
+    rotYDeg: 0.0,
     tier: 1,
     lat: 42.37331, lon: -71.11909, levels: 3,
     proxySize: [34, 13, 26],
@@ -76,8 +76,8 @@ export const FINE_HERO_PLACEMENTS = [
     address: "6 John F. Kennedy St",
     zone: "Block 3 · MBTA & East JFK",
     color: "#4da3ff",
-    pos: [-22.0, -0.02, 16.19],
-    rotYDeg: -113.36,
+    pos: [-28.1053, -0.02, 14.4294],
+    rotYDeg: -131.596,
     tier: 1,
     lat: 42.37323, lon: -71.11925, levels: 3,
     proxySize: [25, 13, 18],
@@ -90,8 +90,8 @@ export const FINE_HERO_PLACEMENTS = [
     address: "14 John F. Kennedy St",
     zone: "Block 3 · MBTA & East JFK",
     color: "#d94a5a",
-    pos: [-31.91, -0.02, 39.14],
-    rotYDeg: -113.36,
+    pos: [-31.8598, -0.02, 31.3981],
+    rotYDeg: -120.365,
     tier: 1,
     lat: 42.37303, lon: -71.11937, levels: 3,
     proxySize: [19, 13, 16],
@@ -104,12 +104,26 @@ export const FINE_HERO_PLACEMENTS = [
     address: "18–26 John F. Kennedy St",
     zone: "Block 3 · MBTA & East JFK",
     color: "#5798e6",
-    pos: [-39.21, -0.02, 56.03],
-    rotYDeg: -113.36,
+    pos: [-46.3291, -0.02, 52.4694],
+    rotYDeg: -119.086,
     tier: 1,
     lat: 42.37288, lon: -71.11946, levels: 3,
     proxySize: [26, 13, 16],
     summary: "Romanesque rusticated brownstone 4-arch block housing Lovepop, Life Alive & Capital One Café.",
+  },
+  {
+    id: "hero_garage_annex_30jfk",
+    glb: "assets/hero_studio/components/garage_annex_30jfk.glb",
+    name: "Block 3 · 30–34 JFK St Brick Annex",
+    address: "30–34 John F. Kennedy St",
+    zone: "Block 3 · MBTA & East JFK",
+    color: "#b07d62",
+    pos: [-57.1309, -0.02, 72.2766],
+    rotYDeg: -122.007,
+    tier: 1,
+    lat: 42.37272, lon: -71.11955, levels: 4,
+    proxySize: [14, 16, 14],
+    summary: "4-story brick commercial annex bridging 18–28 JFK and 36–40 JFK The Garage.",
   },
   {
     id: "hero_the_garage_tasty_burger",
@@ -118,8 +132,8 @@ export const FINE_HERO_PLACEMENTS = [
     address: "30–40 John F. Kennedy St",
     zone: "Block 3 · MBTA & East JFK",
     color: "#e65c4f",
-    pos: [-54.28, -0.02, 90.92],
-    rotYDeg: -113.36,
+    pos: [-48.0595, -0.02, 88.765],
+    rotYDeg: -120.312,
     tier: 1,
     lat: 42.37256, lon: -71.11964, levels: 4,
     proxySize: [24, 16, 18],
@@ -293,40 +307,6 @@ function buildUnifiedGroundFabric() {
   sqDeck.position.set(60, -0.18, 95);
   sqDeck.receiveShadow = true;
   g.add(sqDeck);
-
-  // HARVARD YARD — Exact Real-World OSM Textured Emerald Lawn Quad & Historic Red-Brick Perimeter Wall!
-  const lawnMat = new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.92, metalness: 0.0 });
-  const yardLawn = new THREE.Mesh(new THREE.BoxGeometry(230, 0.16, 225), lawnMat);
-  yardLawn.position.set(192, -0.05, -98);
-  yardLawn.rotation.y = THREE.MathUtils.degToRad(-13.0);
-  yardLawn.receiveShadow = true;
-  g.add(yardLawn);
-
-  // Historic Low Red-Brick & Wrought-Iron Harvard Yard Wall along Mass Ave (OSM-aligned!)
-  const wallBrickMat = new THREE.MeshStandardMaterial({ color: 0x7a332a, roughness: 0.82 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x1b1e22, roughness: 0.42, metalness: 0.82 });
-  const graniteMat = new THREE.MeshStandardMaterial({ color: 0x9b9994, roughness: 0.78 });
-  const yardWall = new THREE.Group();
-  yardWall.position.set(174, 0, 26);
-  yardWall.rotation.y = THREE.MathUtils.degToRad(-21.5);
-  const lowWall = new THREE.Mesh(new THREE.BoxGeometry(210, 0.92, 0.42), wallBrickMat);
-  lowWall.position.y = 0.46;
-  lowWall.castShadow = true;
-  lowWall.receiveShadow = true;
-  yardWall.add(lowWall);
-  const topRail = new THREE.Mesh(new THREE.BoxGeometry(210, 0.08, 0.10), ironMat);
-  topRail.position.y = 2.02;
-  yardWall.add(topRail);
-  for (let wx = -100; wx <= 100; wx += 10) {
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(0.68, 2.22, 0.68), wallBrickMat);
-    pier.position.set(wx, 1.11, 0);
-    pier.castShadow = true;
-    yardWall.add(pier);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.14, 0.82), graniteMat);
-    cap.position.set(wx, 2.28, 0);
-    yardWall.add(cap);
-  }
-  g.add(yardWall);
 
   // Sculpted Harvard Yard Branching Elms (strictly clear of University Hall, Widener & Memorial Church!)
   const barkMat = new THREE.MeshStandardMaterial({ color: 0x453528, roughness: 0.92 });
@@ -616,6 +596,10 @@ async function loadFineHero(spec) {
 
     glbGroup.traverse((obj) => {
       if (!obj.isMesh) return;
+      if (/(^|_)(pad|plz_pad|ground_base|sea_pad|sw_pad)$/i.test(obj.name || "")) {
+        obj.visible = false;
+        return;
+      }
       obj.userData.heroId = spec.id;
       obj.castShadow = true;
       obj.receiveShadow = true;
