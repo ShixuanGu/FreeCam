@@ -20,13 +20,14 @@ import { CityAgentLookController, CITY_AGENT_SEMANTICS } from "./cityAgentLook.j
 import { mountContributePhotoUI } from "./photoVerifier.js";
 import { mountFeedbackTool } from "./feedbackTool.js";
 
+const REF_VERDICT_KEY = "harvard_twin_ref_verdicts_v1";
+
 const REVIEW_SECTIONS = [
   {
     key: "A",
-    title: "A. Multi-Building Blocks",
+    title: "A. Connected Multi-Building Blocks",
     ids: [
       "hero_abbot_coop_block",
-      "hero_harvard_sq_3blocks",
       "hero_arrow_st_block",
       "hero_brattle_block",
     ],
@@ -407,6 +408,7 @@ class IndependentAssetStudio {
           kind: "hero",
           category: h.category || "building",
           status: h.status || "ACTIVE",
+          reviewState: h.review_state || (h.status === "LOCKED_GOLD" ? "FINALIZED" : "PENDING"),
           build_rev: h.build_rev || manifestRev,
           isHero: true,
           url: h.url,
@@ -434,6 +436,7 @@ class IndependentAssetStudio {
           kind: "component",
           category: c.category || "building",
           status: c.status || "ACTIVE",
+          reviewState: c.review_state || (c.status === "LOCKED_GOLD" ? "FINALIZED" : "PENDING"),
           build_rev: c.build_rev || manifestRev,
           isHero: true,
           isComponent: true,
@@ -517,18 +520,22 @@ class IndependentAssetStudio {
         const lCount = items.filter((x) => x.category === "landmark").length;
         statsEl.textContent = `${blkCount} Blocks · ${bCount} Buildings · ${lCount} Landmarks`;
       }
-      this._renderCatalog();
-
-      // Resolve ?id=<asset_id> from URL (redirect legacy superseded IDs straight to their new Hero Studio replacements!)
       const params = new URLSearchParams(window.location.search);
       const reqId = (params.get("id") || "").trim();
+      this.filterKind = reqId ? "all" : "fresh";
+      document.querySelectorAll("#catalog-panel .cf-btn").forEach((x) => x.classList.toggle("active", x.dataset.filter === this.filterKind));
+      this._renderCatalog();
+
       let initial = items.find((x) => x.id === reqId || x.id === reqId.replace(/^l6_/, ""))
         || componentItems.find((x) => x.id === reqId);
       if (!initial && reqId) {
         const repHero = (heroManifest.hero_assets || []).find((h) => (h.replaces || []).includes(reqId));
         if (repHero) initial = items.find((x) => x.id === repHero.id);
       }
-      if (!initial) initial = items.find((x) => x.isHero) || items[0];
+      if (!initial) {
+        const freshList = this._getFilteredCatalog();
+        initial = freshList[0] || items.find((x) => x.isHero) || items[0];
+      }
       if (initial) {
         await this.loadAsset(initial.id, params.get("view") || null);
       }
@@ -544,9 +551,13 @@ class IndependentAssetStudio {
   _getFilteredCatalog() {
     const q = this.searchQuery.trim().toLowerCase();
     return this.catalog.filter((it) => {
-      if (this.filterKind === "building" && it.category !== "building") return false;
+      const isFinal = it.status === "LOCKED_GOLD" || it.reviewState === "FINALIZED";
+      const isFresh = it.reviewState === "FRESH_REVIEW" && it.category !== "block" && !isFinal;
+      if (this.filterKind === "fresh" && !isFresh) return false;
+      if (this.filterKind === "finalized" && !isFinal) return false;
+      if (this.filterKind === "building" && (it.category !== "building" || isFinal)) return false;
       if (this.filterKind === "block" && it.category !== "block") return false;
-      if (this.filterKind === "landmark" && it.category !== "landmark") return false;
+      if (this.filterKind === "landmark" && (it.category !== "landmark" || isFinal)) return false;
       if (this.filterKind === "hero" && !it.isHero) return false;
       if (q) {
         const numStr = it.reviewNum != null ? `#${it.reviewNum} ${it.reviewNum}` : "";
@@ -598,23 +609,39 @@ class IndependentAssetStudio {
     const listEl = document.getElementById("cat-list");
     const filtered = this._getFilteredCatalog();
 
+    const wfGroup = (it) => {
+      const isFinal = it.status === "LOCKED_GOLD" || it.reviewState === "FINALIZED";
+      if (this.filterKind === "all") {
+        if (isFinal) return { order: 4, title: "🔒 Finalized (Gold)" };
+        if (it.reviewState === "FRESH_REVIEW" && it.category !== "block") return { order: 0, title: "🆕 Fresh to Review (Individual)" };
+        if (it.category === "landmark") return { order: 2, title: "Harvard Landmarks" };
+        if (it.category === "block") return { order: 3, title: "Connected Multi-Building Blocks" };
+        return { order: 1, title: "Individual Storefronts & Buildings" };
+      }
+      return { order: 0, title: it.reviewSectionTitle || "Other Local Assets" };
+    };
+
+    const grouped = filtered.map((it) => ({ it, g: wfGroup(it) }));
+    if (this.filterKind === "all") {
+      grouped.sort((a, b) => (a.g.order - b.g.order) || ((a.it.reviewNum ?? 999) - (b.it.reviewNum ?? 999)));
+    }
+
     const secCounts = new Map();
-    for (const it of filtered) {
-      const k = it.reviewSectionTitle || "Other Local Assets";
-      secCounts.set(k, (secCounts.get(k) || 0) + 1);
+    for (const row of grouped) {
+      secCounts.set(row.g.title, (secCounts.get(row.g.title) || 0) + 1);
     }
 
     const parts = [];
     let lastSec = null;
-    for (const it of filtered) {
-      const secTitle = it.reviewSectionTitle || "Other Local Assets";
-      if (secTitle !== lastSec) {
-        parts.push(`<div class="cat-sec-hdr">${this._escHtml(secTitle)} (${secCounts.get(secTitle)})</div>`);
-        lastSec = secTitle;
+    for (const { it, g } of grouped) {
+      if (g.title !== lastSec) {
+        parts.push(`<div class="cat-sec-hdr">${this._escHtml(g.title)} (${secCounts.get(g.title)})</div>`);
+        lastSec = g.title;
       }
       const isGold = it.status === "LOCKED_GOLD";
-      const badgeCls = isGold ? "flagship" : (it.category === "block" ? "hero" : (it.category === "landmark" ? "sculpted" : "ca"));
-      const badgeTxt = isGold ? "🔒 GOLD" : (it.category === "block" ? "BLOCK" : (it.category === "landmark" ? "LANDMARK" : "BLDG"));
+      const isFresh = it.reviewState === "FRESH_REVIEW" && !isGold && it.category !== "block";
+      const badgeCls = isGold ? "flagship" : (isFresh ? "sculpted" : (it.category === "block" ? "hero" : (it.category === "landmark" ? "sculpted" : "ca")));
+      const badgeTxt = isGold ? "🔒 GOLD" : (isFresh ? "🆕 FRESH" : (it.category === "block" ? "BLOCK" : (it.category === "landmark" ? "LANDMARK" : "BLDG")));
       const activeCls = this.activeItem?.id === it.id ? " active" : "";
       const numBadge = it.reviewNum != null ? `<span class="cat-num">#${it.reviewNum}</span>` : "";
       parts.push(`
@@ -1240,9 +1267,82 @@ class IndependentAssetStudio {
     if (bar) bar.classList.remove("open");
   }
 
+  _loadRefVerdicts() {
+    try {
+      const raw = localStorage.getItem(REF_VERDICT_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === "object") ? obj : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  _saveRefVerdict(assetId, rp, verdict) {
+    const map = this._loadRefVerdicts();
+    const key = `${assetId}|${rp.url}`;
+    if (map[key]?.verdict === verdict) {
+      delete map[key];
+    } else {
+      map[key] = {
+        asset_id: assetId,
+        photo_url: rp.url,
+        source_url: rp.source_url || "",
+        maps_url: rp.maps_url || "",
+        label: rp.label || "",
+        verdict,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    try { localStorage.setItem(REF_VERDICT_KEY, JSON.stringify(map)); } catch (_) {}
+    this._syncRefVerdictExportBtns();
+  }
+
+  _syncRefVerdictExportBtns() {
+    const n = Object.keys(this._loadRefVerdicts()).length;
+    const b1 = document.getElementById("btn-export-ref-fixes");
+    const b2 = document.getElementById("btn-audit-export-fixes");
+    if (b1) {
+      b1.textContent = `⬇ Fixes (${n})`;
+      b1.style.display = n > 0 ? "inline-flex" : "none";
+    }
+    if (b2) {
+      b2.textContent = `⬇ Export Corrections (${n})`;
+      b2.style.display = n > 0 ? "inline-flex" : "none";
+    }
+  }
+
+  _exportRefVerdicts() {
+    const map = this._loadRefVerdicts();
+    const items = Object.values(map);
+    const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), count: items.length, items }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "harvard_ref_corrections.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  _renderRefSourceLink(rp) {
+    if (rp.source_url && /^https?:\/\//i.test(rp.source_url)) {
+      let host = "Source";
+      try { host = new URL(rp.source_url).hostname.replace(/^www\./, ""); } catch (_) {}
+      return `<a class="ref-src-link" href="${this._escHtml(rp.source_url)}" target="_blank" rel="noopener" title="${this._escHtml(rp.source_url)}">🔗 ${this._escHtml(host)} ↗</a>`;
+    }
+    if (rp.maps_url && /^https?:\/\//i.test(rp.maps_url)) {
+      return `<a class="ref-src-link" href="${this._escHtml(rp.maps_url)}" target="_blank" rel="noopener" title="Search on Google Maps">🗺 Maps Ref ↗</a>`;
+    }
+    return "";
+  }
+
   _renderRefCards() {
     const refGrid = document.getElementById("ref-grid");
     const all = this.activeRefPhotos || [];
+    const verdicts = this._loadRefVerdicts();
+    const aid = this.activeItem?.id || "";
+    this._syncRefVerdictExportBtns();
     const extCnt = all.filter((r) => r.view_type === "exterior").length;
     const intCnt = all.filter((r) => r.view_type === "interior").length;
     const tabs = document.querySelectorAll("#ref-tabs .ref-tab");
@@ -1254,7 +1354,6 @@ class IndependentAssetStudio {
       t.classList.toggle("active", k === this.refFilter);
     });
     const list = all.filter((r) => this.refFilter === "all" || r.view_type === this.refFilter);
-    let ei = 0, ii = 0;
     refGrid.innerHTML = list.length
       ? list
           .map((rp) => {
@@ -1265,6 +1364,8 @@ class IndependentAssetStudio {
             const note = rp.annotation_note || "";
             const era = rp.estimated_era || "";
             const posBadge = rp.camera_pose?.region ? ` · ${rp.camera_pose.region}` : "";
+            const uv = verdicts[`${aid}|${rp.url}`]?.verdict || "";
+            const cardCls = uv === "valid" ? " user-ok" : (uv === "wrong_shop" ? " user-wrong" : (uv === "outdated" ? " user-old" : ""));
             let tierPill = "";
             if (rp.view_type === "interior" && rp.registration_tier) {
               const t = String(rp.registration_tier).toUpperCase();
@@ -1272,8 +1373,9 @@ class IndependentAssetStudio {
               else if (t.includes("TIER_2")) tierPill = `<span class="r-pill t2" title="Overlaps Tier-1 interior fixtures">T2 OVERLAP</span>`;
               else tierPill = `<span class="r-pill t3" title="Close-up / detail item placed hierarchically last">T3 DETAIL</span>`;
             }
+            const srcLink = this._renderRefSourceLink(rp);
             return `
-            <div class="ref-card" data-gidx="${globalIdx}" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt} · ${era}] ${note}`)}">
+            <div class="ref-card${cardCls}" data-gidx="${globalIdx}" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt} · ${era}] ${note}`)}">
               <div class="ref-card-meta">
                 <span class="r-pill ${vt}">${vtTxt}</span>
                 <span class="r-pill ${bm.cls}">${bm.txt}</span>
@@ -1286,10 +1388,28 @@ class IndependentAssetStudio {
                 <button class="ref-align-btn" type="button" data-gidx="${globalIdx}" title="Fly camera to reference viewpoint with overlay">👁 Align Cam</button>
               </div>
               ${note ? `<div class="ref-note">${this._escHtml(note)}</div>` : ""}
+              ${srcLink ? `<div style="padding:0 8px 5px;background:rgba(15,25,43,0.92);">${srcLink}</div>` : ""}
+              <div class="ref-verdict-row">
+                <button class="rv-btn ok${uv === "valid" ? " active" : ""}" type="button" data-gidx="${globalIdx}" data-v="valid" title="Confirm this photo matches the exact shop">✓ Valid</button>
+                <button class="rv-btn bad${uv === "wrong_shop" ? " active" : ""}" type="button" data-gidx="${globalIdx}" data-v="wrong_shop" title="Flag this photo as a different/wrong shop">✕ Wrong Shop</button>
+                <button class="rv-btn old${uv === "outdated" ? " active" : ""}" type="button" data-gidx="${globalIdx}" data-v="outdated" title="Flag as outdated/renovated">⏳ Outdated</button>
+              </div>
             </div>`;
           })
           .join("")
       : `<div style="font-size:10.5px;color:#8ea6c7;padding:8px 2px;">No ${this.refFilter} reference photos assigned to this asset yet.</div>`;
+    refGrid.querySelectorAll(".ref-src-link").forEach((a) => {
+      a.addEventListener("click", (e) => e.stopPropagation());
+    });
+    refGrid.querySelectorAll(".rv-btn").forEach((b) => {
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const rp = all[Number(b.dataset.gidx)];
+        if (!rp) return;
+        this._saveRefVerdict(aid, rp, b.dataset.v);
+        this._renderRefCards();
+      });
+    });
     refGrid.querySelectorAll(".ref-align-btn").forEach((b) => {
       b.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1313,6 +1433,8 @@ class IndependentAssetStudio {
     const tbody = document.getElementById("audit-tbody");
     const statsEl = document.getElementById("audit-stats");
     const q = this.auditSearch.trim().toLowerCase();
+    const verdicts = this._loadRefVerdicts();
+    this._syncRefVerdictExportBtns();
     let totAssets = 0, totPh = 0, totExt = 0, totInt = 0, totVal = 0, totFlag = 0;
     const rows = [];
     for (const it of this.catalog || []) {
@@ -1324,7 +1446,7 @@ class IndependentAssetStudio {
         if (this.auditStFilter === "valid" && !isValid) return false;
         if (this.auditStFilter === "flagged" && isValid) return false;
         if (q) {
-          const hay = `${it.name} ${it.id} ${rp.label} ${rp.annotation_note} ${rp.validity_status} ${rp.view_type}`.toLowerCase();
+          const hay = `${it.name} ${it.id} ${rp.label} ${rp.annotation_note} ${rp.validity_status} ${rp.view_type} ${rp.source_url || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1340,13 +1462,19 @@ class IndependentAssetStudio {
         const bm = this._refBadgeMeta(rp.validity_status);
         const vt = rp.view_type === "interior" ? "int" : "ext";
         const vtTxt = vt === "int" ? "INTERIOR" : "EXTERIOR";
+        const uv = verdicts[`${it.id}|${rp.url}`]?.verdict || "";
+        const srcLink = this._renderRefSourceLink(rp);
         rows.push(`
           <tr>
             <td><img class="audit-thumb" src="${this._escHtml(rp.url)}" alt="" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt}] ${rp.annotation_note || ""}`)}" /></td>
-            <td><strong>${this._escHtml(rp.label)}</strong><div style="font-size:9.5px;color:#8ba3c4;">${this._escHtml(rp.url)}</div></td>
+            <td><strong>${this._escHtml(rp.label)}</strong><div style="margin-top:3px;">${srcLink}</div></td>
             <td><span class="r-pill ${vt}">${vtTxt}</span></td>
             <td><span class="r-pill ${bm.cls}">${bm.txt}</span></td>
-            <td style="font-size:10px;color:#a9c1df;">${this._escHtml(rp.estimated_era || "")}</td>
+            <td style="white-space:nowrap;">
+              <button class="rv-btn ok${uv === "valid" ? " active" : ""}" data-aid="${this._escHtml(it.id)}" data-url="${this._escHtml(rp.url)}" data-v="valid">✓</button>
+              <button class="rv-btn bad${uv === "wrong_shop" ? " active" : ""}" data-aid="${this._escHtml(it.id)}" data-url="${this._escHtml(rp.url)}" data-v="wrong_shop">✕</button>
+              <button class="rv-btn old${uv === "outdated" ? " active" : ""}" data-aid="${this._escHtml(it.id)}" data-url="${this._escHtml(rp.url)}" data-v="outdated">⏳</button>
+            </td>
             <td style="line-height:1.35;">${this._escHtml(rp.annotation_note || "")}</td>
           </tr>`);
       }
@@ -1355,6 +1483,16 @@ class IndependentAssetStudio {
     tbody.innerHTML = rows.join("") || `<tr><td colspan="6" style="padding:18px;text-align:center;color:#8ea6c7;">No matching reference photos.</td></tr>`;
     tbody.querySelectorAll(".audit-thumb").forEach((img) => {
       img.addEventListener("click", () => this._openLightbox(img.dataset.src, img.dataset.cap, img.dataset.note));
+    });
+    tbody.querySelectorAll(".rv-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const meta = this.studioMeta[b.dataset.aid] || {};
+        const rp = (meta.ref_photos || []).find((x) => x.url === b.dataset.url);
+        if (!rp) return;
+        this._saveRefVerdict(b.dataset.aid, rp, b.dataset.v);
+        this._renderAuditModal();
+        if (this.activeItem?.id === b.dataset.aid) this._renderRefCards();
+      });
     });
   }
 
@@ -1402,13 +1540,15 @@ class IndependentAssetStudio {
       this.searchQuery = e.target.value || "";
       this._renderCatalog();
     });
-    document.querySelectorAll(".cf-btn").forEach((b) => {
+    document.querySelectorAll("#catalog-panel .cf-btn").forEach((b) => {
       b.addEventListener("click", () => {
         this.filterKind = b.dataset.filter;
-        document.querySelectorAll(".cf-btn").forEach((x) => x.classList.toggle("active", x === b));
+        document.querySelectorAll("#catalog-panel .cf-btn").forEach((x) => x.classList.toggle("active", x === b));
         this._renderCatalog();
       });
     });
+    document.getElementById("btn-export-ref-fixes")?.addEventListener("click", () => this._exportRefVerdicts());
+    document.getElementById("btn-audit-export-fixes")?.addEventListener("click", () => this._exportRefVerdicts());
 
     // Z-Slice Cutaway Controls
     document.getElementById("slider-slice").addEventListener("input", (e) => {
@@ -1700,6 +1840,8 @@ class IndependentAssetStudio {
       setHideExtWalls: (v) => this.setHideExtWalls(v),
       isHideExtWalls: () => this.hideExtWalls,
       toggleRefCameras: (v) => this.toggleRefCameras(v),
+      getRefVerdictCount: () => Object.keys(this._loadRefVerdicts()).length,
+      getFilterKind: () => this.filterKind,
       getActive: () => ({
         id: this.activeItem?.id,
         name: this.activeItem?.name,

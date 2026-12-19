@@ -96,9 +96,9 @@
     #cat-search:focus { border-color: var(--accent); }
     .cat-filters { display: flex; gap: 4px; flex-wrap: wrap; }
     .cf-btn {
-      flex: 1; padding: 4px 5px; border-radius: 6px; font-size: 10px; font-weight: 600;
+      flex: 1 1 30%; padding: 4px 4px; border-radius: 6px; font-size: 9.6px; font-weight: 600;
       background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      color: var(--muted); cursor: pointer; text-align: center;
+      color: var(--muted); cursor: pointer; text-align: center; white-space: nowrap;
     }
     .cf-btn.active { background: rgba(77, 163, 255, 0.22); border-color: var(--accent); color: #eef7ff; }
     #cat-list { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
@@ -218,9 +218,31 @@
     .ref-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .ref-card {
       border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
-      background: #08101d; cursor: zoom-in; transition: border-color 0.15s;
+      background: #08101d; cursor: zoom-in; transition: border-color 0.15s, opacity 0.15s;
     }
     .ref-card:hover { border-color: var(--accent); }
+    .ref-card.user-ok { border-color: rgba(56, 211, 153, 0.78); }
+    .ref-card.user-wrong { border-color: rgba(239, 68, 68, 0.85); opacity: 0.72; }
+    .ref-card.user-old { border-color: rgba(245, 158, 11, 0.82); opacity: 0.82; }
+    .ref-verdict-row {
+      display: flex; align-items: center; gap: 4px; padding: 4px 6px 6px;
+      background: rgba(11, 19, 34, 0.96); border-top: 1px solid rgba(130, 170, 225, 0.12);
+    }
+    .rv-btn {
+      flex: 1; padding: 2px 4px; border-radius: 4px; font-size: 9px; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(140,175,225,0.22); color: #b8cde8;
+      white-space: nowrap;
+    }
+    .rv-btn:hover { background: rgba(255,255,255,0.12); }
+    .rv-btn.ok.active { background: rgba(56,211,153,0.28); border-color: #38d399; color: #a7f3d0; }
+    .rv-btn.bad.active { background: rgba(239,68,68,0.32); border-color: #ef4444; color: #fecaca; }
+    .rv-btn.old.active { background: rgba(245,158,11,0.30); border-color: #f59e0b; color: #fde68a; }
+    .ref-src-link {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 9.2px; color: #84c5ff;
+      text-decoration: none; padding: 1px 5px; border-radius: 4px; background: rgba(77,163,255,0.12);
+      border: 1px solid rgba(77,163,255,0.28); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .ref-src-link:hover { background: rgba(77,163,255,0.26); text-decoration: underline; }
     .ref-card-meta {
       display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
       padding: 4px 6px; background: rgba(11, 20, 36, 0.96); border-bottom: 1px solid rgba(130, 170, 225, 0.14);
@@ -340,10 +362,12 @@
       <div class="cat-header">
         <input id="cat-search" type="search" placeholder="Search #1–#46, Joe's Pizza, Coop…" autocomplete="off" />
         <div class="cat-filters">
-          <button class="cf-btn active" data-filter="all">All</button>
-          <button class="cf-btn" data-filter="block">Blocks</button>
-          <button class="cf-btn" data-filter="building">Buildings</button>
+          <button class="cf-btn active" data-filter="fresh">🆕 Fresh</button>
+          <button class="cf-btn" data-filter="building">Individual</button>
           <button class="cf-btn" data-filter="landmark">Landmarks</button>
+          <button class="cf-btn" data-filter="block">Blocks</button>
+          <button class="cf-btn" data-filter="finalized">🔒 Finalized</button>
+          <button class="cf-btn" data-filter="all">All</button>
         </div>
       </div>
       <div id="cat-list"></div>
@@ -402,7 +426,7 @@
       <section class="sec-box" id="sec-refs" style="display:none;">
         <div class="sec-title">
           <span>Real Street View / Photo Reference</span>
-          <span style="color:var(--muted);font-weight:500;">Gemini Audited</span>
+          <button id="btn-export-ref-fixes" class="btn small" style="padding:2px 6px;font-size:9px;display:none;" title="Export flagged reference photo corrections">⬇ Fixes (0)</button>
         </div>
         <div class="ref-tabs" id="ref-tabs">
           <button class="ref-tab active" data-rf="all">All</button>
@@ -478,6 +502,7 @@
         <button class="cf-btn audit-st-btn active" data-ast="all">All Photos</button>
         <button class="cf-btn audit-st-btn" data-ast="valid">✓ Valid Only</button>
         <button class="cf-btn audit-st-btn" data-ast="flagged">⚠ Flagged Only</button>
+        <button id="btn-audit-export-fixes" class="btn small" style="display:none;padding:3px 7px;font-size:10px;">⬇ Export Corrections (0)</button>
         <input id="audit-search" type="search" placeholder="Filter asset or note…" style="margin-left:auto;width:220px;padding:4px 8px;border-radius:6px;background:#070d18;border:1px solid var(--border);color:var(--text);font-size:11px;" />
       </div>
       <div class="audit-body">
@@ -485,10 +510,10 @@
           <thead>
             <tr>
               <th>Thumb</th>
-              <th>Asset / Photo</th>
+              <th>Asset / Photo &amp; Source URL</th>
               <th>View</th>
               <th>Gemini Status</th>
-              <th>Era</th>
+              <th>Your Verdict</th>
               <th>Gemini Annotation Note</th>
             </tr>
           </thead>
@@ -498,6 +523,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/assetViewer.js?v=20261219_v4"></script>
+  <script type="module" src="js/assetViewer.js?v=20261219_v5"></script>
 </body>
 </html>

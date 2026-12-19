@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219164523",
+  "build_rev": "20261219182809",
   "component_assets": [
     {
       "id": "hero_the_garage_tasty_burger",
@@ -7,7 +7,8 @@
       "rank": 0,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797712146",
+      "review_state": "FRESH_REVIEW",
+      "build_rev": "20261219182809-1797712146",
       "tris": 138838,
       "replaces": [],
       "url": "assets/hero_studio/components/the_garage_tasty_burger.glb",
@@ -51,7 +52,9 @@
             "fov_deg": 48.0,
             "region": "Ground level storefront entrance",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_the_garage_tasty_burger/01_tb_ext_storefront.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/02_tb_int_counter_kitchen.jpg",
@@ -80,7 +83,9 @@
             "region": "Main floor ordering counter",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_1_EXTERIOR_ANCHORED"
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "source_url": "assets/refs/hero_the_garage_tasty_burger/02_tb_int_counter_kitchen.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/03_tb_int_wide_layout.jpg",
@@ -113,7 +118,9 @@
           "exterior_anchors": [
             "entrance_door",
             "front_window"
-          ]
+          ],
+          "source_url": "assets/refs/hero_the_garage_tasty_burger/03_tb_int_wide_layout.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/step_34.jpg",
@@ -141,7 +148,9 @@
             "fov_deg": 52.0,
             "region": "Street sidewalk facade perspective",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_the_garage_tasty_burger/step_34.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_02.jpg",
@@ -168,7 +177,8 @@
           "exterior_anchors": [
             "front_window",
             "brick_sidewalk"
-          ]
+          ],
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_06.jpg",
@@ -195,7 +205,8 @@
           "exterior_anchors": [
             "front_window",
             "entrance_door"
-          ]
+          ],
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_01.jpg",
@@ -218,7 +229,8 @@
             "region": "Main order counter and kitchen",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_03.jpg",
@@ -241,7 +253,8 @@
             "region": "Bar counter and beverage station",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_04.jpg",
@@ -264,7 +277,8 @@
             "region": "Dining room seating section",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_05.jpg",
@@ -287,7 +301,8 @@
             "region": "Rear dining and pool table area",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_07.jpg",
@@ -310,7 +325,8 @@
             "region": "Condiment and service station",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_09.jpg",
@@ -333,7 +349,8 @@
             "region": "Basement game and lounge area",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_10.jpg",
@@ -356,7 +373,8 @@
             "region": "Basement seating and condiment station",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_08.jpg",
@@ -384,7 +402,8 @@
             "front_window",
             "window_logo",
             "brick_sidewalk"
-          ]
+          ],
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_11.jpg",
@@ -411,7 +430,8 @@
           "exterior_anchors": [
             "front_window",
             "window_logo"
-          ]
+          ],
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -453,7 +473,8 @@
       "rank": 1,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797654046",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797654046",
       "tris": 54276,
       "replaces": [],
       "url": "assets/hero_studio/components/ben_jerrys_37jfk.glb",
@@ -498,7 +519,9 @@
             "fov_deg": 55.0,
             "region": "ben and jerrys storefront street view",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_ben_jerrys_37jfk/step_59.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Ben%20%26%20Jerry%27s%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_ben_jerrys_37jfk/step_57.jpg",
@@ -525,7 +548,9 @@
             "fov_deg": 50.0,
             "region": "adjacent sweetgreen storefront facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_ben_jerrys_37jfk/step_57.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Ben%20%26%20Jerry%27s%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -552,7 +577,8 @@
       "rank": 2,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797654197",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797654197",
       "tris": 38952,
       "replaces": [],
       "url": "assets/hero_studio/components/garage_annex_30jfk.glb",
@@ -596,7 +622,9 @@
             "fov_deg": 60.0,
             "region": "Street level view looking north",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_garage_annex_30jfk/step_30.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=30%E2%80%9334%20JFK%20St%20Brick%20Annex%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_garage_annex_30jfk/step_34.jpg",
@@ -624,7 +652,9 @@
             "fov_deg": 55.0,
             "region": "Storefront facade with Tasty Burger",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_garage_annex_30jfk/step_34.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=30%E2%80%9334%20JFK%20St%20Brick%20Annex%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -651,7 +681,8 @@
       "rank": 3,
       "category": "building",
       "status": "LOCKED_GOLD",
-      "build_rev": "20261219164523-1797662101",
+      "review_state": "FINALIZED",
+      "build_rev": "20261219182809-1797662101",
       "tris": 119728,
       "replaces": [],
       "url": "assets/hero_studio/components/russell_house_tavern.glb",
@@ -699,7 +730,9 @@
             "fov_deg": 55.0,
             "region": "front facade and sidewalk patio",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_russell_house_tavern/02_russell_sv_front.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Russell%20House%20Tavern%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/03_russell_sv_right.jpg",
@@ -726,7 +759,9 @@
             "fov_deg": 55.0,
             "region": "adjacent entrance and sidewalk",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_russell_house_tavern/03_russell_sv_right.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Russell%20House%20Tavern%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/05_russell_int_1.jpg",
@@ -754,7 +789,9 @@
             "region": "main dining room interior",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_russell_house_tavern/05_russell_int_1.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Russell%20House%20Tavern%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/07_russell_int_3.jpg",
@@ -782,7 +819,9 @@
             "region": "search results collage interior",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_russell_house_tavern/07_russell_int_3.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Russell%20House%20Tavern%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/08_russell_int_4.jpg",
@@ -810,7 +849,9 @@
             "region": "search results collage bar area",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_russell_house_tavern/08_russell_int_4.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Russell%20House%20Tavern%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -912,7 +953,8 @@
       "rank": 4,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797653861",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797653861",
       "tris": 42804,
       "replaces": [],
       "url": "assets/hero_studio/components/capital_one_cafe.glb",
@@ -959,7 +1001,9 @@
             "fov_deg": 55.0,
             "region": "Street level exterior front facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_capital_one_cafe/02_capone_sv_front.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Capital%20One%20Caf%C3%A9%20%26%2018%E2%80%9326%20JFK%20St%20Romanesque%20Block%20%28Standalone%20GSD%20Hero%29%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/04_capone_sv_close.jpg",
@@ -986,7 +1030,9 @@
             "fov_deg": 42.0,
             "region": "Exterior wooden door and stone arch",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_capital_one_cafe/04_capone_sv_close.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Capital%20One%20Caf%C3%A9%20%26%2018%E2%80%9326%20JFK%20St%20Romanesque%20Block%20%28Standalone%20GSD%20Hero%29%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/05_capone_int_1.jpg",
@@ -1015,7 +1061,9 @@
             "region": "Main interior cafe counter and seating",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_capital_one_cafe/05_capone_int_1.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Capital%20One%20Caf%C3%A9%20%26%2018%E2%80%9326%20JFK%20St%20Romanesque%20Block%20%28Standalone%20GSD%20Hero%29%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/07_capone_int_5.jpg",
@@ -1046,7 +1094,9 @@
           "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
           "exterior_anchors": [
             "front_window"
-          ]
+          ],
+          "source_url": "assets/refs/hero_capital_one_cafe/07_capone_int_5.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Capital%20One%20Caf%C3%A9%20%26%2018%E2%80%9326%20JFK%20St%20Romanesque%20Block%20%28Standalone%20GSD%20Hero%29%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/09_capone_int_8.jpg",
@@ -1078,7 +1128,9 @@
           "exterior_anchors": [
             "entrance_door",
             "front_window"
-          ]
+          ],
+          "source_url": "assets/refs/hero_capital_one_cafe/09_capone_int_8.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Capital%20One%20Caf%C3%A9%20%26%2018%E2%80%9326%20JFK%20St%20Romanesque%20Block%20%28Standalone%20GSD%20Hero%29%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -1210,7 +1262,8 @@
       "rank": 5,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797662137",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797662137",
       "tris": 168853,
       "replaces": [],
       "url": "assets/hero_studio/components/harvard_triangle_corner.glb",
@@ -1257,7 +1310,9 @@
             "region": "gym interior bouldering zone",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_harvard_triangle_corner/04_crg_gmaps_int_overhang_windows.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvard%20Square%20Flatiron%20%26%20Triangle%20Corner%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/03_crg_web_logo_walltopia_dome.jpg",
@@ -1285,7 +1340,9 @@
             "region": "gym interior climbing wall",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_harvard_triangle_corner/03_crg_web_logo_walltopia_dome.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvard%20Square%20Flatiron%20%26%20Triangle%20Corner%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/01_tri_sv_nose.jpg",
@@ -1312,7 +1369,9 @@
             "fov_deg": 55.0,
             "region": "flatiron corner intersection street",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_harvard_triangle_corner/01_tri_sv_nose.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvard%20Square%20Flatiron%20%26%20Triangle%20Corner%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/02_tri_sv_jfk_face.jpg",
@@ -1339,7 +1398,9 @@
             "fov_deg": 50.0,
             "region": "JFK street level storefronts",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_harvard_triangle_corner/02_tri_sv_jfk_face.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvard%20Square%20Flatiron%20%26%20Triangle%20Corner%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/scout_step_61_shot_3.jpg",
@@ -1367,7 +1428,9 @@
             "region": "bank interior lobby columns",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_harvard_triangle_corner/scout_step_61_shot_3.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvard%20Square%20Flatiron%20%26%20Triangle%20Corner%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/scout_step_70_shot_1.jpg",
@@ -1396,7 +1459,9 @@
             "region": "restaurant interior counter seating",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_harvard_triangle_corner/scout_step_70_shot_1.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvard%20Square%20Flatiron%20%26%20Triangle%20Corner%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -1603,7 +1668,8 @@
       "rank": 6,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797451337",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797451337",
       "tris": 89992,
       "replaces": [],
       "url": "assets/hero_studio/components/faro_cafe.glb",
@@ -1652,7 +1718,9 @@
             "fov_deg": 52.0,
             "region": "Outdoor courtyard patio facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_faro_cafe/ref_02_ext_facade.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Faro%20Caf%C3%A9%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_05_bar_wide.jpg",
@@ -1681,7 +1749,9 @@
             "region": "Main service counter interior",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_faro_cafe/ref_05_bar_wide.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Faro%20Caf%C3%A9%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_10_int_bookshelf.jpg",
@@ -1710,7 +1780,9 @@
             "region": "Interior seating and column",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_faro_cafe/ref_10_int_bookshelf.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Faro%20Caf%C3%A9%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_12_plants_ladder.jpg",
@@ -1743,7 +1815,9 @@
           "exterior_anchors": [
             "front_window",
             "brick_sidewalk"
-          ]
+          ],
+          "source_url": "assets/refs/hero_faro_cafe/ref_12_plants_ladder.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Faro%20Caf%C3%A9%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -1845,7 +1919,8 @@
       "rank": 7,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797422883",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797422883",
       "tris": 25076,
       "replaces": [],
       "url": "assets/hero_studio/components/alden_harlow.glb",
@@ -1893,7 +1968,9 @@
             "fov_deg": 50.0,
             "region": "Outdoor courtyard patio dining area",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_alden_harlow/ref_07_alden_harlow_patio.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Alden%20%26%20Harlow%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_alden_harlow/ref_08_alden_harlow_brattle_sign.jpg",
@@ -1920,7 +1997,9 @@
             "fov_deg": 55.0,
             "region": "Yelp photo gallery overview grid",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_alden_harlow/ref_08_alden_harlow_brattle_sign.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Alden%20%26%20Harlow%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_alden_harlow/ref_09_alden_harlow_bar.jpg",
@@ -1948,7 +2027,9 @@
             "region": "Yelp interior photo gallery grid",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_alden_harlow/ref_09_alden_harlow_bar.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Alden%20%26%20Harlow%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_alden_harlow/ref_10_alden_harlow_dining.jpg",
@@ -1976,7 +2057,9 @@
             "region": "Subterranean main dining room interior",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_alden_harlow/ref_10_alden_harlow_dining.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Alden%20%26%20Harlow%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -2048,7 +2131,8 @@
       "rank": 8,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797423660",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797423660",
       "tris": 39332,
       "replaces": [
         "bldg_0805"
@@ -2096,7 +2180,9 @@
             "fov_deg": 55.0,
             "region": "main street exterior facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_palmer_bofa/bofa_front_ext.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Bank%20of%20America%20Financial%20Center%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_palmer_bofa/bofa_interior_1.jpg",
@@ -2128,7 +2214,9 @@
           "exterior_anchors": [
             "front_window",
             "entrance_door"
-          ]
+          ],
+          "source_url": "assets/refs/hero_palmer_bofa/bofa_interior_1.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Bank%20of%20America%20Financial%20Center%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_palmer_bofa/bofa_interior_2.jpg",
@@ -2156,7 +2244,9 @@
             "region": "interior main lobby floor",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_palmer_bofa/bofa_interior_2.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Bank%20of%20America%20Financial%20Center%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -2228,7 +2318,8 @@
       "rank": 9,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797437767",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797437767",
       "tris": 38890,
       "replaces": [],
       "url": "assets/hero_studio/components/charles_schwab_1426.glb",
@@ -2276,7 +2367,9 @@
             "fov_deg": 50.0,
             "region": "Main facade storefronts",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_charles_schwab_1426/massave_neighbor_1416_front.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Charles%20Schwab%20/%20College%20House%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_charles_schwab_1426/massave_neighbor_1416_angle.jpg",
@@ -2304,7 +2397,9 @@
             "fov_deg": 55.0,
             "region": "Sidewalk and adjacent storefronts",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_charles_schwab_1426/massave_neighbor_1416_angle.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Charles%20Schwab%20/%20College%20House%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -2406,7 +2501,8 @@
       "rank": 10,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797419098",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797419098",
       "tris": 32180,
       "replaces": [],
       "url": "assets/hero_studio/components/one_brattle_optical.glb",
@@ -2453,7 +2549,9 @@
             "fov_deg": 55.0,
             "region": "One Brattle Square front facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_one_brattle_optical/one_brattle_optical_facade.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=32%20Brattle%20Street%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_one_brattle_optical/wm_q2_109658783.jpg",
@@ -2480,7 +2578,9 @@
             "fov_deg": 48.0,
             "region": "Historical Brattle Street view",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_one_brattle_optical/wm_q2_109658783.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=32%20Brattle%20Street%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -2537,7 +2637,8 @@
       "rank": 11,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797423738",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797423738",
       "tris": 54528,
       "replaces": [],
       "url": "assets/hero_studio/components/topdrawer.glb",
@@ -2585,7 +2686,9 @@
             "fov_deg": 48.0,
             "region": "exterior storefront facade and entrance",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_topdrawer/ref_01_ext_storefront.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Topdrawer%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_02_int_wide_front.jpg",
@@ -2614,7 +2717,9 @@
             "region": "main interior retail floor looking rear",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_topdrawer/ref_02_int_wide_front.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Topdrawer%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_03_int_counter_saijo.jpg",
@@ -2643,7 +2748,9 @@
             "region": "rear interior counter and cash wrap",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_topdrawer/ref_03_int_counter_saijo.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Topdrawer%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_04_int_ink_pen_wall.jpg",
@@ -2672,7 +2779,9 @@
             "region": "left interior wall ink and pen displays",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_topdrawer/ref_04_int_ink_pen_wall.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Topdrawer%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_05_int_rear_slippers.jpg",
@@ -2701,7 +2810,9 @@
             "region": "interior retail floor looking front",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_topdrawer/ref_05_int_rear_slippers.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Topdrawer%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -2803,7 +2914,8 @@
       "rank": 12,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797451319",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797451319",
       "tris": 80492,
       "replaces": [],
       "url": "assets/hero_studio/components/cardullos.glb",
@@ -2852,7 +2964,9 @@
             "fov_deg": 52.0,
             "region": "main street front facade entrance",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_cardullos/ref_01_ext_awning_plaque.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Cardullo%27s%20Gourmet%20Shoppe%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cardullos/ref_04_int_cookie_deli_case.jpg",
@@ -2880,7 +2994,9 @@
             "region": "interior retail bakery display case",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_cardullos/ref_04_int_cookie_deli_case.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Cardullo%27s%20Gourmet%20Shoppe%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cardullos/ref_05_int_wide_front_to_back.jpg",
@@ -2908,7 +3024,9 @@
             "region": "search engine collage overview",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_cardullos/ref_05_int_wide_front_to_back.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Cardullo%27s%20Gourmet%20Shoppe%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cardullos/ref_08_int_tea_coffee_wall.jpg",
@@ -2936,7 +3054,9 @@
             "region": "interior deli and cheese counter",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_cardullos/ref_08_int_tea_coffee_wall.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Cardullo%27s%20Gourmet%20Shoppe%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cardullos/ref_09_int_wine_coolers_rear.jpg",
@@ -2964,7 +3084,9 @@
             "region": "interior retail bakery display case",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
+          "source_url": "assets/refs/hero_cardullos/ref_09_int_wine_coolers_rear.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Cardullo%27s%20Gourmet%20Shoppe%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -3066,7 +3188,8 @@
       "rank": 13,
       "category": "building",
       "status": "LOCKED_GOLD",
-      "build_rev": "20261219164523-1797573797",
+      "review_state": "FINALIZED",
+      "build_rev": "20261219182809-1797573797",
       "tris": 125842,
       "replaces": [
         "bldg_0804",
@@ -3119,7 +3242,9 @@
             "fov_deg": 50.0,
             "region": "main front facade exterior street view",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_harvard_coop/ref_01_sv_straight_front.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Harvard%20Coop%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_03_sv_right_34_plaza.jpg",
@@ -3146,7 +3271,9 @@
             "fov_deg": 48.0,
             "region": "angled street view near entrance plaza",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_harvard_coop/ref_03_sv_right_34_plaza.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Harvard%20Coop%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_05_closeup_portico_sign.jpg",
@@ -3173,7 +3300,9 @@
             "fov_deg": 55.0,
             "region": "portico entrance signage closeup view",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_harvard_coop/ref_05_closeup_portico_sign.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Harvard%20Coop%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_03_vestibule_perp_windows.jpg",
@@ -3201,7 +3330,9 @@
             "fov_deg": 42.0,
             "region": "central portico entrance vestibule symmetrical",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_harvard_coop/ref_03_vestibule_perp_windows.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Harvard%20Coop%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_04_atrium_8cols_stairs.jpg",
@@ -3230,7 +3361,9 @@
             "region": "interior main retail floor atrium",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_harvard_coop/ref_04_atrium_8cols_stairs.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Harvard%20Coop%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -3347,7 +3480,8 @@
       "rank": 14,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797448820",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797448820",
       "tris": 33566,
       "replaces": [],
       "url": "assets/hero_studio/components/berryline.glb",
@@ -3395,7 +3529,9 @@
             "fov_deg": 55.0,
             "region": "exterior street view facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_berryline/ref_01_sv_arrow_seam.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=BerryLine%20Frozen%20Yogurt%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_berryline/ref_02_sv_berryline_east_alcove.jpg",
@@ -3422,7 +3558,9 @@
             "fov_deg": 52.0,
             "region": "exterior corner storefront entrance",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_berryline/ref_02_sv_berryline_east_alcove.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=BerryLine%20Frozen%20Yogurt%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_berryline/ref_03_ext_mural_patio_sign.jpg",
@@ -3449,7 +3587,9 @@
             "fov_deg": 48.0,
             "region": "exterior order window and mural",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_berryline/ref_03_ext_mural_patio_sign.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=BerryLine%20Frozen%20Yogurt%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_berryline/ref_05_int_counter_overview.jpg",
@@ -3477,7 +3617,9 @@
             "region": "interior main service counter",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_berryline/ref_05_int_counter_overview.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=BerryLine%20Frozen%20Yogurt%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_berryline/ref_06_int_menu_machines.jpg",
@@ -3505,7 +3647,9 @@
             "region": "interior chalkboard menu area",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_berryline/ref_06_int_menu_machines.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=BerryLine%20Frozen%20Yogurt%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_berryline/ref_07_int_toppings_looseleaf.jpg",
@@ -3537,7 +3681,9 @@
           "exterior_anchors": [
             "front_window",
             "entrance_door"
-          ]
+          ],
+          "source_url": "assets/refs/hero_berryline/ref_07_int_toppings_looseleaf.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=BerryLine%20Frozen%20Yogurt%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -3639,7 +3785,8 @@
       "rank": 15,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797662212",
+      "review_state": "PENDING",
+      "build_rev": "20261219182809-1797662212",
       "tris": 109400,
       "replaces": [],
       "url": "assets/hero_studio/components/cvs_pharmacy.glb",
@@ -3686,7 +3833,9 @@
             "fov_deg": 55.0,
             "region": "Harvard Square plaza facing CVS facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_cvs_pharmacy/step_67_shot_3_cvs_photo_3.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=CVS%20Pharmacy%2C%20The%20Harvard%20Shop%20%26%20Copper%20MBTA%20Elevator%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/scout_step_48_shot_1.jpg",
@@ -3713,7 +3862,9 @@
             "fov_deg": 48.0,
             "region": "Plaza exterior near MBTA elevator",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_cvs_pharmacy/scout_step_48_shot_1.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=CVS%20Pharmacy%2C%20The%20Harvard%20Shop%20%26%20Copper%20MBTA%20Elevator%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/01_cvs_sv_corner_front.jpg",
@@ -3740,7 +3891,9 @@
             "fov_deg": 52.0,
             "region": "Street level exterior storefront corner",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_cvs_pharmacy/01_cvs_sv_corner_front.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=CVS%20Pharmacy%2C%20The%20Harvard%20Shop%20%26%20Copper%20MBTA%20Elevator%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/scout_step_56_shot_2.jpg",
@@ -3768,7 +3921,9 @@
             "region": "The Harvard Shop interior counter",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_cvs_pharmacy/scout_step_56_shot_2.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=CVS%20Pharmacy%2C%20The%20Harvard%20Shop%20%26%20Copper%20MBTA%20Elevator%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/step_69_shot_4_cvs_photo_10.jpg",
@@ -3796,7 +3951,9 @@
             "region": "CVS interior retail store aisle",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_cvs_pharmacy/step_69_shot_4_cvs_photo_10.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=CVS%20Pharmacy%2C%20The%20Harvard%20Shop%20%26%20Copper%20MBTA%20Elevator%20Cambridge%20MA"
         }
       ],
       "views": [
@@ -3898,7 +4055,8 @@
       "rank": 16,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219164523-1797711489",
+      "review_state": "FRESH_REVIEW",
+      "build_rev": "20261219182809-1797711489",
       "tris": 100628,
       "replaces": [
         "bldg_0839"
@@ -3949,7 +4107,9 @@
             "fov_deg": 55.0,
             "region": "main front brick facade",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_brattle_theatre/brattle_hall_front_full.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Brattle%20Theatre%20/%20Brattle%20Hall%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_brattle_theatre/brattle_poster_showcase_layout.jpg",
@@ -3976,7 +4136,9 @@
             "fov_deg": 50.0,
             "region": "entrance walkway and sidewalk kiosk",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_brattle_theatre/brattle_poster_showcase_layout.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Brattle%20Theatre%20/%20Brattle%20Hall%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_brattle_theatre/ref_03_box_office_banner_doors.jpg",
@@ -4003,7 +4165,9 @@
             "fov_deg": 45.0,
             "region": "main entrance doors close-up",
             "source": "gemini_vlm"
-          }
+          },
+          "source_url": "assets/refs/hero_brattle_theatre/ref_03_box_office_banner_doors.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Brattle%20Theatre%20/%20Brattle%20Hall%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_brattle_theatre/ref_04_auditorium_balcony_casablanca.jpg",
@@ -4031,7 +4195,9 @@
             "region": "auditorium seating and balcony",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_brattle_theatre/ref_04_auditorium_balcony_casablanca.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Brattle%20Theatre%20/%20Brattle%20Hall%20Cambridge%20MA"
         },
         {
           "url": "assets/refs/hero_brattle_theatre/ref_05_screen_north_by_northwest.jpg",
@@ -4058,7 +4224,9 @@
             "region": "auditorium screen from balcony",
             "source": "gemini_vlm"
           },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "assets/refs/hero_brattle_theatre/ref_05_screen_north_by_northwest.jpg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Brattle%20Theatre%20/%20Brattle%20Hall%20Cambridge%20MA"
         }
       ],
       "views": [
