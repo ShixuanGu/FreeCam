@@ -17,7 +17,7 @@
 import * as THREE from "../vendor/three.module.min.js";
 import { applyMacroWeathering, classifyWeatheringKind } from "./macroWeathering.js";
 
-function _decodeGltfImage(arrayBuffer, binOffset, imgDef, gltf) {
+function _decodeGltfImage(arrayBuffer, binOffset, imgDef, gltf, onTextureLoaded) {
   let blob = null;
   if (imgDef.bufferView !== undefined) {
     const bv = gltf.bufferViews[imgDef.bufferView];
@@ -42,15 +42,22 @@ function _decodeGltfImage(arrayBuffer, binOffset, imgDef, gltf) {
   tex.generateMipmaps = true;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
 
+  const notifyLoaded = () => {
+    tex.needsUpdate = true;
+    if (typeof onTextureLoaded === "function") {
+      try { onTextureLoaded(tex); } catch (_) {}
+    }
+  };
+
   if (typeof createImageBitmap === "function") {
     // Off-main-thread worker decode -> eliminates frame stutters when streaming HD GLBs!
     createImageBitmap(blob).then((bmp) => {
       tex.image = bmp;
-      tex.needsUpdate = true;
+      notifyLoaded();
     }).catch(() => {
       const url = URL.createObjectURL(blob);
       const img = new Image();
-      img.onload = () => { tex.image = img; tex.needsUpdate = true; URL.revokeObjectURL(url); };
+      img.onload = () => { tex.image = img; notifyLoaded(); URL.revokeObjectURL(url); };
       img.onerror = () => URL.revokeObjectURL(url);
       img.src = url;
     });
@@ -59,7 +66,7 @@ function _decodeGltfImage(arrayBuffer, binOffset, imgDef, gltf) {
     const img = new Image();
     img.onload = () => {
       tex.image = img;
-      tex.needsUpdate = true;
+      notifyLoaded();
       URL.revokeObjectURL(url);
     };
     img.onerror = () => URL.revokeObjectURL(url);
@@ -80,7 +87,197 @@ function _applyNodeTransform(obj, nodeDef) {
   }
 }
 
-export function parseGLBToThreeGroup(arrayBuffer, resolveMaterialFn) {
+const _PAD_MESH_RE = /(^|_)(pad|plz_pad|ground_base|sea_pad|sw_pad)$/i;
+
+/**
+ * Lightweight runtime safety-net merger for unmerged static GLBs (>400 static meshes, zero joints).
+ * Preserves exact materials, UVs, normals, vertex colors, negative-determinant winding, and disposal metadata.
+ */
+export function mergeStaticPrimitivesByMaterial(rootGroup, minMeshThreshold = 400) {
+  if (!rootGroup) return 0;
+  rootGroup.updateMatrixWorld(true);
+
+  const staticMeshes = [];
+  let hasMovingOrMeta = false;
+  rootGroup.traverse((obj) => {
+    if (obj.userData?.joint) { hasMovingOrMeta = true; return; }
+    if (!obj.isMesh || !obj.geometry || !obj.geometry.attributes?.position) return;
+    if (obj.userData?.isMovingPart || obj.geometry.attributes.aCityMeta) {
+      hasMovingOrMeta = true;
+      return;
+    }
+    if (Array.isArray(obj.material)) return;
+    if (_PAD_MESH_RE.test(obj.name || "")) return;
+    staticMeshes.push(obj);
+  });
+
+  if (hasMovingOrMeta || staticMeshes.length <= minMeshThreshold) return 0;
+
+  const invRoot = new THREE.Matrix4().copy(rootGroup.matrixWorld).invert();
+  const buckets = new Map();
+  const tmpMat = new THREE.Matrix4();
+  const tmpNrmMat = new THREE.Matrix3();
+  const tmpV = new THREE.Vector3();
+
+  for (const mesh of staticMeshes) {
+    const geom = mesh.geometry;
+    const pos = geom.attributes.position;
+    const nrm = geom.attributes.normal || null;
+    const uv0 = geom.attributes.uv || null;
+    const uv1 = geom.attributes.uv1 || null;
+    const col = geom.attributes.color || null;
+    const colSize = col ? col.itemSize : 0;
+    const key = `${mesh.material.uuid}|${nrm ? 1 : 0}|${uv0 ? 1 : 0}|${uv1 ? 1 : 0}|${colSize}`;
+
+    let b = buckets.get(key);
+    if (!b) {
+      b = {
+        mat: mesh.material,
+        ownsMaterial: Boolean(mesh.userData?.ownsMaterial),
+        materialName: mesh.userData?.materialName || "merged",
+        castShadow: false,
+        receiveShadow: false,
+        hasNrm: Boolean(nrm),
+        hasUV0: Boolean(uv0),
+        hasUV1: Boolean(uv1),
+        colSize,
+        vertCount: 0,
+        idxCount: 0,
+        items: [],
+      };
+      buckets.set(key, b);
+    }
+    const vc = pos.count;
+    const ic = geom.index ? geom.index.count : vc;
+    if (ic < 3) continue;
+    b.vertCount += vc;
+    b.idxCount += ic;
+    b.castShadow = b.castShadow || mesh.castShadow;
+    b.receiveShadow = b.receiveShadow || mesh.receiveShadow;
+    b.items.push(mesh);
+  }
+
+  const mergedHolder = new THREE.Group();
+  mergedHolder.name = "runtime_merged_static";
+  const oldGeoms = new Set();
+
+  for (const b of buckets.values()) {
+    if (b.items.length === 0 || b.vertCount === 0) continue;
+    const posOut = new Float32Array(b.vertCount * 3);
+    const nrmOut = b.hasNrm ? new Float32Array(b.vertCount * 3) : null;
+    const uv0Out = b.hasUV0 ? new Float32Array(b.vertCount * 2) : null;
+    const uv1Out = b.hasUV1 ? new Float32Array(b.vertCount * 2) : null;
+    const colOut = b.colSize ? new Float32Array(b.vertCount * b.colSize) : null;
+    const idxOut = b.vertCount > 65535 ? new Uint32Array(b.idxCount) : new Uint16Array(b.idxCount);
+
+    let vCursor = 0;
+    let iCursor = 0;
+    for (const mesh of b.items) {
+      const geom = mesh.geometry;
+      oldGeoms.add(geom);
+      const pos = geom.attributes.position;
+      const nrm = geom.attributes.normal;
+      const uv0 = geom.attributes.uv;
+      const uv1 = geom.attributes.uv1;
+      const col = geom.attributes.color;
+      const vc = pos.count;
+
+      tmpMat.multiplyMatrices(invRoot, mesh.matrixWorld);
+      const det = tmpMat.determinant();
+      const flip = det < 0;
+      if (nrmOut && nrm) tmpNrmMat.getNormalMatrix(tmpMat);
+
+      for (let i = 0; i < vc; i++) {
+        const o3 = (vCursor + i) * 3;
+        tmpV.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(tmpMat);
+        posOut[o3] = tmpV.x;
+        posOut[o3 + 1] = tmpV.y;
+        posOut[o3 + 2] = tmpV.z;
+
+        if (nrmOut && nrm) {
+          tmpV.set(nrm.getX(i), nrm.getY(i), nrm.getZ(i)).applyMatrix3(tmpNrmMat).normalize();
+          nrmOut[o3] = tmpV.x;
+          nrmOut[o3 + 1] = tmpV.y;
+          nrmOut[o3 + 2] = tmpV.z;
+        }
+        if (uv0Out && uv0) {
+          const o2 = (vCursor + i) * 2;
+          uv0Out[o2] = uv0.getX(i);
+          uv0Out[o2 + 1] = uv0.getY(i);
+        }
+        if (uv1Out && uv1) {
+          const o2 = (vCursor + i) * 2;
+          uv1Out[o2] = uv1.getX(i);
+          uv1Out[o2 + 1] = uv1.getY(i);
+        }
+        if (colOut && col) {
+          const oc = (vCursor + i) * b.colSize;
+          colOut[oc] = col.getX(i);
+          colOut[oc + 1] = col.getY(i);
+          colOut[oc + 2] = col.getZ(i);
+          if (b.colSize === 4) colOut[oc + 3] = col.getW(i);
+        }
+      }
+
+      const idx = geom.index;
+      const ic = idx ? idx.count : vc;
+      const triEnd = ic - (ic % 3);
+      for (let t = 0; t < triEnd; t += 3) {
+        const i0 = vCursor + (idx ? idx.getX(t) : t);
+        const i1 = vCursor + (idx ? idx.getX(t + 1) : t + 1);
+        const i2 = vCursor + (idx ? idx.getX(t + 2) : t + 2);
+        idxOut[iCursor++] = i0;
+        idxOut[iCursor++] = flip ? i2 : i1;
+        idxOut[iCursor++] = flip ? i1 : i2;
+      }
+      vCursor += vc;
+    }
+
+    const mg = new THREE.BufferGeometry();
+    mg.setAttribute("position", new THREE.BufferAttribute(posOut, 3));
+    if (nrmOut) mg.setAttribute("normal", new THREE.BufferAttribute(nrmOut, 3));
+    if (uv0Out) mg.setAttribute("uv", new THREE.BufferAttribute(uv0Out, 2));
+    if (uv1Out) mg.setAttribute("uv1", new THREE.BufferAttribute(uv1Out, 2));
+    if (colOut) mg.setAttribute("color", new THREE.BufferAttribute(colOut, b.colSize));
+    mg.setIndex(new THREE.BufferAttribute(idxOut.subarray(0, iCursor), 1));
+    mg.computeBoundingBox();
+    mg.computeBoundingSphere();
+
+    const isGlassMat = Boolean(b.mat.transparent && b.mat.opacity <= 0.85);
+    const mergedMesh = new THREE.Mesh(mg, b.mat);
+    mergedMesh.castShadow = !isGlassMat && (mg.boundingSphere?.radius ?? 0) >= 0.55;
+    mergedMesh.receiveShadow = true;
+    mergedMesh.matrixAutoUpdate = false;
+    mergedMesh.updateMatrix();
+    mergedMesh.userData.ownsMaterial = b.ownsMaterial;
+    mergedMesh.userData.materialName = b.materialName;
+    mergedHolder.add(mergedMesh);
+  }
+
+  for (const m of staticMeshes) {
+    if (m.parent) m.parent.remove(m);
+  }
+  for (const g of oldGeoms) g.dispose();
+
+  // Prune empty intermediate groups
+  const pruneEmpty = (obj) => {
+    for (let i = obj.children.length - 1; i >= 0; i--) {
+      const ch = obj.children[i];
+      pruneEmpty(ch);
+      if (!ch.isMesh && ch.children.length === 0 && !ch.userData?.joint) {
+        obj.remove(ch);
+      }
+    }
+  };
+  pruneEmpty(rootGroup);
+
+  mergedHolder.matrixAutoUpdate = false;
+  mergedHolder.updateMatrix();
+  rootGroup.add(mergedHolder);
+  return staticMeshes.length;
+}
+
+export function parseGLBToThreeGroup(arrayBuffer, resolveMaterialFn, onTextureLoaded) {
   const dv = new DataView(arrayBuffer);
   const magic = dv.getUint32(0, true);
   if (magic !== 0x46546c67) throw new Error("Invalid GLB magic header");
@@ -150,7 +347,7 @@ export function parseGLBToThreeGroup(arrayBuffer, resolveMaterialFn) {
     if (decodedTextures.has(key)) return decodedTextures.get(key);
     const imgDef = (gltf.images || [])[tdef.source];
     if (!imgDef) return null;
-    const tex = _decodeGltfImage(arrayBuffer, binOffset, imgDef, gltf);
+    const tex = _decodeGltfImage(arrayBuffer, binOffset, imgDef, gltf, onTextureLoaded);
     if (!tex) return null;
     tex.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     const samp = tdef.sampler !== undefined ? (gltf.samplers || [])[tdef.sampler] : null;
@@ -314,8 +511,12 @@ export function parseGLBToThreeGroup(arrayBuffer, resolveMaterialFn) {
         mat.vertexColors = true;
       }
       const mesh = new THREE.Mesh(geom, mat);
-      mesh.castShadow = !mat.transparent || mat.opacity > 0.85;
+      const isTransparentGlass = Boolean(mat.transparent && mat.opacity <= 0.85);
+      const radius = geom.boundingSphere?.radius ?? 0;
+      mesh.castShadow = !isTransparentGlass && radius >= 0.55;
       mesh.receiveShadow = true;
+      mesh.matrixAutoUpdate = false;
+      mesh.updateMatrix();
       mesh.userData.ownsMaterial = ownsMat;
       mesh.userData.materialName = name;
       holder.add(mesh);
@@ -354,9 +555,21 @@ export function parseGLBToThreeGroup(arrayBuffer, resolveMaterialFn) {
       if (nd?.mesh !== undefined) {
         const mo = buildMeshObject(nd.mesh);
         if (isMoving) {
-          mo.traverse((c) => { if (c.isMesh) c.userData.isMovingPart = true; });
+          mo.traverse((c) => {
+            if (c.isMesh) {
+              c.userData.isMovingPart = true;
+              c.matrixAutoUpdate = true;
+            }
+          });
+        } else {
+          mo.matrixAutoUpdate = false;
+          mo.updateMatrix();
         }
         ng.add(mo);
+      }
+      if (!isMoving) {
+        ng.matrixAutoUpdate = false;
+        ng.updateMatrix();
       }
       for (const ch of nd?.children || []) {
         ng.add(buildNode(ch, isMoving));
@@ -370,6 +583,10 @@ export function parseGLBToThreeGroup(arrayBuffer, resolveMaterialFn) {
     for (let mi = 0; mi < (gltf.meshes || []).length; mi++) {
       group.add(buildMeshObject(mi));
     }
+  }
+
+  if (joints.length === 0) {
+    mergeStaticPrimitivesByMaterial(group, 400);
   }
 
   return { group, triCount, gpuBytes, materialCount: (gltf.materials || []).length, joints, extras: gltf.extras || {} };

@@ -92,6 +92,8 @@ class IndependentAssetStudio {
     // CityAgent Look & Articulation Controller
     this.lookCtrl = new CityAgentLookController();
     this._lastFrameMs = performance.now();
+    this._needsRender = true;
+    this._shadowDirty = true;
 
     this._initThree();
     this._bindUI();
@@ -108,6 +110,8 @@ class IndependentAssetStudio {
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.10;
@@ -167,6 +171,16 @@ class IndependentAssetStudio {
     this._resize();
   }
 
+  requestRender() {
+    this._needsRender = true;
+  }
+
+  markShadowDirty() {
+    this._shadowDirty = true;
+    this.renderer.shadowMap.needsUpdate = true;
+    this._needsRender = true;
+  }
+
   _resize() {
     const wrap = document.getElementById("viewport-wrap");
     const rect = wrap.getBoundingClientRect();
@@ -175,6 +189,7 @@ class IndependentAssetStudio {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.requestRender();
   }
 
   _resolveCityAgentMaterial(matName, gmat) {
@@ -461,7 +476,8 @@ class IndependentAssetStudio {
     const buf = await resp.arrayBuffer();
     const parsed = parseGLBToThreeGroup(
       buf,
-      item.isCityAgent ? (mName, gmat) => this._resolveCityAgentMaterial(mName, gmat) : null
+      item.isCityAgent ? (mName, gmat) => this._resolveCityAgentMaterial(mName, gmat) : null,
+      () => this.requestRender()
     );
     const { group, triCount, materialCount, joints } = parsed;
 
@@ -586,6 +602,7 @@ class IndependentAssetStudio {
 
     const pickView = (initialViewId && views.find((v) => v.id === initialViewId)) ? initialViewId : views[0].id;
     this.applyView(pickView, true);
+    this.markShadowDirty();
 
     loader.classList.add("hidden");
   }
@@ -691,6 +708,7 @@ class IndependentAssetStudio {
         }
       });
     }
+    this.markShadowDirty();
   }
 
   setGlassXray(on) {
@@ -706,6 +724,7 @@ class IndependentAssetStudio {
         obj.visible = !this.glassXray;
       }
     });
+    this.markShadowDirty();
   }
 
   setLookMode(mode) {
@@ -715,6 +734,7 @@ class IndependentAssetStudio {
     document.getElementById("sem-legend").style.display = mode === "semantic" ? "flex" : "none";
     this.lookCtrl.applyLookToGroup(this.activeGroup);
     this.setSliceY(this.sliceEnabled ? this.sliceY : null);
+    this.markShadowDirty();
   }
 
   setArticulation(q) {
@@ -724,6 +744,7 @@ class IndependentAssetStudio {
     document.getElementById("val-art").textContent = `${pct}%`;
     document.getElementById("slider-art").value = String(pct);
     this.lookCtrl.applyArticulationToJoints(this.activeJoints, clamped);
+    this.markShadowDirty();
   }
 
   setSunAngle(deg) {
@@ -731,6 +752,7 @@ class IndependentAssetStudio {
     const r = 82;
     this.sunLight.position.set(Math.sin(rad) * r, 86, Math.cos(rad) * r);
     document.getElementById("val-sun").textContent = `${Math.round(deg)}°`;
+    this.markShadowDirty();
   }
 
   _openLightbox(src, cap) {
@@ -791,6 +813,7 @@ class IndependentAssetStudio {
       for (const pl of this.interiorLights) {
         pl.intensity = this.interiorLightOn && !this.activeItem?.isSculpted ? 16.0 : 0.0;
       }
+      this.requestRender();
     });
 
     // CityAgent Controls
@@ -843,6 +866,7 @@ class IndependentAssetStudio {
       this.camera.updateProjectionMatrix();
     }
     this.camera.lookAt(this.target);
+    this.requestRender();
   }
 
   flyTo(posArr, tgtArr, durationSec = 0.65) {
@@ -959,10 +983,23 @@ class IndependentAssetStudio {
       this.setArticulation(q);
     }
 
-    this.renderer.render(this.scene, this.camera);
+    if (this._needsRender || this._shadowDirty) {
+      if (this._shadowDirty) {
+        this.renderer.shadowMap.needsUpdate = true;
+        this._shadowDirty = false;
+      }
+      this.renderer.render(this.scene, this.camera);
+      this._needsRender = false;
+    }
   }
 
   _exposeHandle() {
+    window.__PERF_STATS__ = () => ({
+      drawCalls: this.renderer.info.render.calls,
+      triangles: this.renderer.info.render.triangles,
+      geometries: this.renderer.info.memory.geometries,
+      textures: this.renderer.info.memory.textures,
+    });
     window.__assetStudio = {
       loadAsset: (id, viewId) => this.loadAsset(id, viewId),
       applyView: (vid, instant = true) => this.applyView(vid, instant),

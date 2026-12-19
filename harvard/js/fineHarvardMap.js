@@ -19,7 +19,7 @@
  */
 
 import * as THREE from "../vendor/three.module.min.js";
-import { parseGLBToThreeGroup, disposeThreeGroup } from "./glbLoader.js";
+import { parseGLBToThreeGroup, disposeThreeGroup, mergeStaticPrimitivesByMaterial } from "./glbLoader.js";
 import { mountContributePhotoUI } from "./photoVerifier.js";
 
 // =============================================================================
@@ -42,18 +42,32 @@ export const FINE_HERO_PLACEMENTS = [
     summary: "Block 1 Mass Ave & Brattle St flagship: Cardullo's, Topdrawer, Joe's Pizza 124° obtuse corner directly across Brattle St from Block 2, 1400 Mass Ave Harvard Coop, BofA & Charles Schwab.",
   },
   {
-    id: "hero_block2_jfk_west",
-    glb: "assets/hero_studio/block2_jfk_west.glb",
-    name: "Block 2 · West JFK St (Central Rock, El Jefe's, Chase, Donuts, 25 JFK, sweetgreen & B&J)",
-    address: "1–39 John F. Kennedy St & 2–20 Brattle St",
+    id: "hero_harvard_triangle_corner",
+    glb: "assets/hero_studio/components/harvard_triangle_corner.glb",
+    name: "Block 2 · 1–25 JFK St Harvard Triangle Corner (Central Rock, El Jefe's, Chase, Donuts & sweetgreen)",
+    address: "1–25 John F. Kennedy St & 1–19 Brattle St",
     zone: "Block 2 · West JFK St",
     color: "#e68a2e",
-    pos: [-90.0, -0.02, 38.0],
-    rotYDeg: 0.0,
+    pos: [-80.65, -0.02, 46.103],
+    rotYDeg: 57.89,
     tier: 1,
-    lat: 42.37298, lon: -71.11995, levels: 4,
-    proxySize: [24, 15, 88],
-    summary: "Sep 2026 verified West JFK block: 1 JFK curved limestone rotunda (Central Rock Gym), El Jefe's, Chase Bank, Union Square Donuts, 25 JFK 3D lattice street-map doors, sweetgreen & Ben & Jerry's.",
+    lat: 42.37305, lon: -71.11990, levels: 4,
+    proxySize: [48, 17, 27],
+    summary: "Restored museum-grade West JFK block: 1 JFK curved Read Block flatiron nose, Central Rock Gym bronze curtain wall, El Jefe's, Chase Bank, Union Square Donuts & sweetgreen walk-in interiors.",
+  },
+  {
+    id: "hero_ben_jerrys_37jfk",
+    glb: "assets/hero_studio/components/ben_jerrys_37jfk.glb",
+    name: "Block 2 · 37–39 JFK St Ben & Jerry's (Walk-In Scoop Shop)",
+    address: "37–39 John F. Kennedy St",
+    zone: "Block 2 · West JFK St",
+    color: "#38a3f1",
+    pos: [-103.8212, -0.02, 68.453],
+    rotYDeg: 56.251,
+    tier: 1,
+    lat: 42.37276, lon: -71.12023, levels: 4,
+    proxySize: [22, 16, 18],
+    summary: "3-round Gemini refined 45° chamfered Mt Auburn St corner scoop shop w/ 18 swirled flavor tubs, waffle-cone station, cow mural & circular drum sign.",
   },
   {
     id: "hero_harvard_mbta_plaza",
@@ -67,7 +81,7 @@ export const FINE_HERO_PLACEMENTS = [
     tier: 1,
     lat: 42.37331, lon: -71.11909, levels: 3,
     proxySize: [34, 13, 26],
-    summary: "Sep 2026 verified transit plaza (ZERO Starbucks): curved steel-and-glass MBTA barrel-vault canopy, brick-base copper elevator, Visitor Dome, Cambridge Savings, Le Macaron, Blank Street Coffee & The Harvard Shop.",
+    summary: "Sep 2026 verified transit plaza (ZERO Starbucks): curved steel-and-glass MBTA barrel-vault canopy, brick-base copper elevator, Visitor Dome, Cambridge Savings, Le Macaron (48 3D macarons), Blank Street Coffee & The Harvard Shop.",
   },
   {
     id: "hero_cvs_pharmacy",
@@ -76,12 +90,12 @@ export const FINE_HERO_PLACEMENTS = [
     address: "6 John F. Kennedy St",
     zone: "Block 3 · MBTA & East JFK",
     color: "#4da3ff",
-    pos: [-28.1053, -0.02, 14.4294],
-    rotYDeg: -131.596,
+    pos: [-27.531, -0.02, -4.435],
+    rotYDeg: -121.33,
     tier: 1,
     lat: 42.37323, lon: -71.11925, levels: 3,
-    proxySize: [25, 13, 18],
-    summary: "Curved 2-floor sage-green CVS Pharmacy anchor on East JFK St & Harvard Square corner.",
+    proxySize: [25, 15, 22],
+    summary: "Restored museum-grade 2-floor curved sage-green CVS Pharmacy anchor (290 Rx bottles, POS stations, zero duplicate copper elevator).",
   },
   {
     id: "hero_russell_house_tavern",
@@ -90,12 +104,12 @@ export const FINE_HERO_PLACEMENTS = [
     address: "14 John F. Kennedy St",
     zone: "Block 3 · MBTA & East JFK",
     color: "#d94a5a",
-    pos: [-31.8598, -0.02, 31.3981],
-    rotYDeg: -120.365,
+    pos: [-40.53, -0.02, 16.92],
+    rotYDeg: -121.33,
     tier: 1,
     lat: 42.37303, lon: -71.11937, levels: 3,
-    proxySize: [19, 13, 16],
-    summary: "Federal red-brick 5-bay Russell House Tavern w/ striped awnings, patio & walk-in dining/bar.",
+    proxySize: [19, 15, 16],
+    summary: "Restored museum-grade Federal red-brick 5-bay Russell House Tavern w/ striped awnings, patio Jersey barriers, courtyard arch & walk-in dining/bar.",
   },
   {
     id: "hero_capital_one_cafe",
@@ -104,12 +118,12 @@ export const FINE_HERO_PLACEMENTS = [
     address: "18–26 John F. Kennedy St",
     zone: "Block 3 · MBTA & East JFK",
     color: "#5798e6",
-    pos: [-46.3291, -0.02, 52.4694],
-    rotYDeg: -119.086,
+    pos: [-50.097, -0.02, 32.637],
+    rotYDeg: -121.33,
     tier: 1,
     lat: 42.37288, lon: -71.11946, levels: 3,
-    proxySize: [26, 13, 16],
-    summary: "Romanesque rusticated brownstone 4-arch block housing Lovepop, Life Alive & Capital One Café.",
+    proxySize: [26, 15, 16],
+    summary: "Restored museum-grade Romanesque rusticated brownstone 4-arch block housing Lovepop (cherry-blossom origami canopy), Life Alive & Capital One Café.",
   },
   {
     id: "hero_garage_annex_30jfk",
@@ -175,8 +189,24 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.06;
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.localClippingEnabled = true;
+
+let needsRender = true;
+let shadowDirty = true;
+let needsStreamCheck = true;
+
+function requestRender() {
+  needsRender = true;
+}
+
+function markShadowDirty() {
+  shadowDirty = true;
+  renderer.shadowMap.needsUpdate = true;
+  needsRender = true;
+}
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bc0e8);
@@ -211,7 +241,7 @@ function buildDaylightEnvMap() {
 scene.environment = buildDaylightEnvMap();
 
 const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.25, 6000);
-camera.position.set(-110, 145, 195);
+camera.position.set(-105, 132, 110);
 
 const ambLight = new THREE.AmbientLight(0xdceaff, 0.34);
 scene.add(ambLight);
@@ -251,13 +281,13 @@ function buildUnifiedGroundFabric() {
   g.name = "harvard_urban_ground";
   const texLoader = new THREE.TextureLoader();
 
-  const brickTex = texLoader.load("assets/hero_studio/cambridge_brick_pavers_2k.jpg");
+  const brickTex = texLoader.load("assets/hero_studio/cambridge_brick_pavers_2k.jpg", () => requestRender());
   brickTex.colorSpace = THREE.SRGBColorSpace;
   brickTex.wrapS = brickTex.wrapT = THREE.RepeatWrapping;
   brickTex.repeat.set(220, 220);
   brickTex.anisotropy = 8;
 
-  const brickNrm = texLoader.load("assets/hero_studio/cambridge_brick_pavers_2k_nrm.jpg");
+  const brickNrm = texLoader.load("assets/hero_studio/cambridge_brick_pavers_2k_nrm.jpg", () => requestRender());
   brickNrm.wrapS = brickNrm.wrapT = THREE.RepeatWrapping;
   brickNrm.repeat.set(220, 220);
 
@@ -319,6 +349,8 @@ function buildUnifiedGroundFabric() {
     [118, -72], [116, -118], [122, -162], [178, -62], [182, -148], [202, -96],
     [258, -56], [268, -118], [278, -166], [192, -192], [-150, 385], [-60, 445],
   ];
+  const treesGroup = new THREE.Group();
+  treesGroup.name = "yard_trees";
   for (let i = 0; i < treeCoords.length; i++) {
     const [tx, tz] = treeCoords[i];
     const tg = new THREE.Group();
@@ -349,8 +381,10 @@ function buildUnifiedGroundFabric() {
       tuft.castShadow = true;
       tg.add(tuft);
     }
-    g.add(tg);
+    treesGroup.add(tg);
   }
+  g.add(treesGroup);
+  mergeStaticPrimitivesByMaterial(treesGroup, 4);
 
   // EXACT CURVING CHARLES RIVER & GREEN MEMORIAL DRIVE BANKS
   // Passing cleanly under Anderson Bridge (-336, 473), past Weld Boathouse (-204, 412) & Weeks Bridge (69, 544)!
@@ -365,6 +399,8 @@ function buildUnifiedGroundFabric() {
     envMapIntensity: 1.25,
   });
 
+  const riverGroup = new THREE.Group();
+  riverGroup.name = "charles_river";
   for (let i = 0; i < riverCurvePts.length - 1; i++) {
     const [x0, z0] = riverCurvePts[i];
     const [x1, z1] = riverCurvePts[i + 1];
@@ -379,7 +415,7 @@ function buildUnifiedGroundFabric() {
     seg.rotation.z = ang;
     seg.position.set(mx, -0.34, mz);
     seg.receiveShadow = true;
-    g.add(seg);
+    riverGroup.add(seg);
 
     // Textured lush emerald riverbanks flanking both shores
     const nx = -dz / Math.hypot(dx, dz), nz = dx / Math.hypot(dx, dz);
@@ -388,9 +424,17 @@ function buildUnifiedGroundFabric() {
       bk.position.set(mx + nx * sgn * 82, -0.26, mz + nz * sgn * 82);
       bk.rotation.y = ang;
       bk.receiveShadow = true;
-      g.add(bk);
+      riverGroup.add(bk);
     }
   }
+  g.add(riverGroup);
+  mergeStaticPrimitivesByMaterial(riverGroup, 4);
+  riverGroup.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = false;
+      o.receiveShadow = true;
+    }
+  });
 
   scene.add(g);
 
@@ -469,6 +513,14 @@ async function loadAndRenderOSMRoads(parentGroup) {
       }
     }
     parentGroup.add(roadGroup);
+    mergeStaticPrimitivesByMaterial(roadGroup, 4);
+    roadGroup.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = false;
+        o.receiveShadow = true;
+      }
+    });
+    markShadowDirty();
   } catch (err) {
     console.warn("[FineHarvardMap] OSM roads overlay note:", err);
   }
@@ -477,26 +529,28 @@ async function loadAndRenderOSMRoads(parentGroup) {
 buildUnifiedGroundFabric();
 
 // =============================================================================
-// 4. MEMORY-EFFICIENT LOD0 PROXY + ON-DEMAND HD STREAMING & LRU VRAM EVICTION
+// 4. TRUE 2-TIER LOD1 EXTERIOR <-> LOD2 FULL INTERIOR STREAMING & LRU VRAM EVICTION
 // =============================================================================
 export const STREAM_PROFILES = {
-  eco:   { label: "Eco",   maxHD: 3,  loadR: 150,  unloadR: 220,  dprCap: 1.0 },
-  auto:  { label: "Auto",  maxHD: 6,  loadR: 260,  unloadR: 360,  dprCap: 1.5 },
-  ultra: { label: "Ultra", maxHD: 18, loadR: 2400, unloadR: 3000, dprCap: 1.75 },
+  eco:   { label: "Eco",   maxHD: 3,  promoteR: 48,   unloadR: 110,  dprCap: 1.0 },
+  auto:  { label: "Auto",  maxHD: 6,  promoteR: 55,   unloadR: 135,  dprCap: 1.5 },
+  ultra: { label: "Ultra", maxHD: 18, promoteR: 2400, unloadR: 3000, dprCap: 1.75 },
 };
 let streamModeKey = "auto";
 let streamProfile = STREAM_PROFILES.auto;
 
-const proxyRoot = new THREE.Group();
-proxyRoot.name = "lod0_proxies_root";
-scene.add(proxyRoot);
+const lod1Root = new THREE.Group();
+lod1Root.name = "lod1_exteriors_root";
+scene.add(lod1Root);
 
 const heroRoot = new THREE.Group();
 heroRoot.name = "fine_heroes_root";
 scene.add(heroRoot);
 
+const loadedLOD1 = new Map();     // id -> { spec, group, center, box, gpuBytes, triangles, isFallbackHD }
 const loadedHeroes = new Map();   // id -> { spec, group, center, box, lastUsed, gpuBytes, triangles }
-const proxyEntries = new Map();   // id -> { spec, group, mesh, center, box }
+const proxyEntries = new Map();   // id -> { spec, group, center, box } (lightweight metadata bounds)
+const loadingLOD1 = new Set();
 const loadingHeroes = new Set();
 const failedHeroes = new Set();
 const priorityQueue = [];
@@ -506,6 +560,12 @@ const elLoadMsg = document.getElementById("loader-msg");
 const elLoader = document.getElementById("loader");
 const elStats = document.getElementById("stats-line");
 const elStreamBadge = document.getElementById("stream-badge");
+
+function getLOD1Url(spec) {
+  if (spec.lod1) return spec.lod1;
+  const stem = spec.glb.split("/").pop().replace(/\.glb$/i, "");
+  return `assets/hero_studio/lod1/${stem}_lod1.glb`;
+}
 
 function applyClipToGroup(group, clipPlaneOrNull) {
   group.traverse((obj) => {
@@ -519,69 +579,134 @@ function applyClipToGroup(group, clipPlaneOrNull) {
   });
 }
 
+function prepareLoadedGLBGroup(glbGroup, heroId) {
+  glbGroup.traverse((obj) => {
+    if (!obj.isMesh) return;
+    if (/(^|_)(pad|plz_pad|ground_base|sea_pad|sw_pad)$/i.test(obj.name || "")) {
+      obj.visible = false;
+      return;
+    }
+    obj.userData.heroId = heroId;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    const isGlassMat = mats.some((m) => m && m.transparent && m.opacity <= 0.85);
+    const radius = obj.geometry?.boundingSphere?.radius ?? 0;
+    obj.castShadow = !isGlassMat && radius >= 0.55;
+    obj.receiveShadow = true;
+    obj.frustumCulled = true;
+    for (const m of mats) {
+      if (m && m.isMeshStandardMaterial) {
+        m.envMapIntensity = Math.max(m.envMapIntensity || 1.0, 1.05);
+      }
+    }
+  });
+}
+
 function rebuildPickables() {
   const next = [];
-  for (const p of proxyEntries.values()) {
-    if (p.group.visible) next.push(p.mesh);
+  for (const [id, l1] of loadedLOD1.entries()) {
+    if (loadedHeroes.has(id) || !l1.group.visible) continue;
+    l1.group.traverse((obj) => {
+      if (obj.isMesh && obj.visible) next.push(obj);
+    });
   }
   for (const h of loadedHeroes.values()) {
     h.group.traverse((obj) => {
-      if (obj.isMesh) next.push(obj);
+      if (obj.isMesh && obj.visible) next.push(obj);
     });
   }
   pickables = next;
 }
 
-function buildLOD0Proxies() {
+function buildHeroBoundsRegistry() {
   for (const spec of FINE_HERO_PLACEMENTS) {
     const [pw, ph, pd] = spec.proxySize || [28, 14, 22];
-    const mat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(spec.color || "#5898e6"),
-      roughness: 0.72,
-      metalness: 0.08,
-      transparent: true,
-      opacity: 0.86,
-    });
-    const geo = new THREE.BoxGeometry(pw, ph, pd);
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.y = ph * 0.5;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.userData.heroId = spec.id;
-
-    // Subtle crisp architectural wireframe crown
-    const edges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(geo),
-      new THREE.LineBasicMaterial({ color: 0xe6f2ff, transparent: true, opacity: 0.45 })
-    );
-    edges.position.y = ph * 0.5;
-
-    const grp = new THREE.Group();
-    grp.name = `lod0_${spec.id}`;
-    grp.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
-    grp.rotation.y = THREE.MathUtils.degToRad(spec.rotYDeg);
-    grp.add(mesh, edges);
-    proxyRoot.add(grp);
-    grp.updateMatrixWorld(true);
-
-    const box = new THREE.Box3().setFromObject(grp);
-    const center = new THREE.Vector3();
-    box.getCenter(center);
-    proxyEntries.set(spec.id, { spec, group: grp, mesh, center, box });
+    const half = new THREE.Vector3(pw * 0.5, ph * 0.5, pd * 0.5);
+    const center = new THREE.Vector3(spec.pos[0], spec.pos[1] + half.y, spec.pos[2]);
+    const box = new THREE.Box3(center.clone().sub(half), center.clone().add(half));
+    proxyEntries.set(spec.id, { spec, group: null, mesh: null, center, box });
   }
-  rebuildPickables();
 }
 
 function updateStreamingHUD() {
   let totalGpu = 0;
+  for (const l1 of loadedLOD1.values()) {
+    if (!loadedHeroes.has(l1.spec.id)) totalGpu += l1.gpuBytes || 0;
+  }
   for (const h of loadedHeroes.values()) totalGpu += h.gpuBytes || 0;
   const vramMB = (totalGpu / (1024 * 1024)).toFixed(0);
+  const dc = renderer.info.render.calls;
   const total = FINE_HERO_PLACEMENTS.length;
   if (elStreamBadge) {
-    elStreamBadge.textContent = `HD ${loadedHeroes.size}/${streamProfile.maxHD} · ~${vramMB} MB VRAM · ${total} LOD0`;
+    elStreamBadge.textContent = `DC ${dc} · HD ${loadedHeroes.size}/${streamProfile.maxHD} · LOD1 ${loadedLOD1.size}/${total} · ~${vramMB} MB`;
   }
   if (elStats) {
-    elStats.textContent = `LOD0+HD LRU Streaming (${streamProfile.label}) · ${loadedHeroes.size}/${total} Resident HD .GLB · ~${vramMB} MB GPU VRAM`;
+    elStats.textContent = `2-Tier LOD1↔HD (${streamProfile.label}) · ${loadedLOD1.size}/${total} Exteriors · ${loadedHeroes.size} HD · ${dc} draws · ~${vramMB} MB VRAM`;
+  }
+}
+
+async function loadLOD1Exterior(spec) {
+  if (loadedLOD1.has(spec.id) || loadingLOD1.has(spec.id)) return;
+  loadingLOD1.add(spec.id);
+  const lod1Url = getLOD1Url(spec);
+  let buf = null;
+  let isFallbackHD = false;
+  try {
+    let resp = await fetch(lod1Url);
+    if (!resp.ok) {
+      resp = await fetch(spec.glb);
+      isFallbackHD = true;
+    }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${lod1Url} / ${spec.glb}`);
+    buf = await resp.arrayBuffer();
+
+    const { group: glbGroup, triCount, gpuBytes } = parseGLBToThreeGroup(
+      buf,
+      () => null,
+      () => requestRender()
+    );
+    prepareLoadedGLBGroup(glbGroup, spec.id);
+
+    const wrapper = new THREE.Group();
+    wrapper.name = `lod1_${spec.id}`;
+    wrapper.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+    wrapper.rotation.y = THREE.MathUtils.degToRad(spec.rotYDeg);
+    wrapper.matrixAutoUpdate = false;
+    wrapper.updateMatrix();
+    wrapper.add(glbGroup);
+    wrapper.visible = !loadedHeroes.has(spec.id);
+    lod1Root.add(wrapper);
+
+    if (cutawayHeight !== null) applyClipToGroup(wrapper, globalClipPlane);
+
+    wrapper.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(wrapper);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+
+    loadedLOD1.set(spec.id, {
+      spec,
+      group: wrapper,
+      center,
+      box,
+      gpuBytes: gpuBytes || Math.round(buf.byteLength * 2.0),
+      triangles: triCount || 0,
+      isFallbackHD,
+    });
+    const px = proxyEntries.get(spec.id);
+    if (px) {
+      px.center.copy(center);
+      px.box.copy(box);
+    }
+
+    rebuildPickables();
+    updateHeroListUI();
+    markShadowDirty();
+    updateStreamingHUD();
+    needsStreamCheck = true;
+  } catch (err) {
+    console.warn(`[FineHarvardMap] LOD1 load failed for ${spec.id}:`, err);
+  } finally {
+    loadingLOD1.delete(spec.id);
   }
 }
 
@@ -592,30 +717,19 @@ async function loadFineHero(spec) {
     const resp = await fetch(spec.glb);
     if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${spec.glb}`);
     const buf = await resp.arrayBuffer();
-    const { group: glbGroup, triCount, gpuBytes } = parseGLBToThreeGroup(buf, () => null);
-
-    glbGroup.traverse((obj) => {
-      if (!obj.isMesh) return;
-      if (/(^|_)(pad|plz_pad|ground_base|sea_pad|sw_pad)$/i.test(obj.name || "")) {
-        obj.visible = false;
-        return;
-      }
-      obj.userData.heroId = spec.id;
-      obj.castShadow = true;
-      obj.receiveShadow = true;
-      obj.frustumCulled = true;
-      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-      for (const m of mats) {
-        if (m && m.isMeshStandardMaterial) {
-          m.envMapIntensity = Math.max(m.envMapIntensity || 1.0, 1.05);
-        }
-      }
-    });
+    const { group: glbGroup, triCount, gpuBytes } = parseGLBToThreeGroup(
+      buf,
+      () => null,
+      () => requestRender()
+    );
+    prepareLoadedGLBGroup(glbGroup, spec.id);
 
     const wrapper = new THREE.Group();
     wrapper.name = spec.id;
     wrapper.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
     wrapper.rotation.y = THREE.MathUtils.degToRad(spec.rotYDeg);
+    wrapper.matrixAutoUpdate = false;
+    wrapper.updateMatrix();
     wrapper.add(glbGroup);
     heroRoot.add(wrapper);
 
@@ -635,11 +749,15 @@ async function loadFineHero(spec) {
       gpuBytes: gpuBytes || Math.round(buf.byteLength * 2.1),
       triangles: triCount || 0,
     });
-    const px = proxyEntries.get(spec.id);
-    if (px) px.group.visible = false;
+    // Seamlessly hide LOD1 exterior only after HD is mounted
+    const l1 = loadedLOD1.get(spec.id);
+    if (l1) l1.group.visible = false;
+
     rebuildPickables();
     updateHeroListUI();
+    markShadowDirty();
     updateStreamingHUD();
+    needsStreamCheck = true;
   } catch (err) {
     failedHeroes.add(spec.id);
     console.error(`[FineHarvardMap] Failed to load ${spec.id}:`, err);
@@ -651,27 +769,45 @@ async function loadFineHero(spec) {
 function evictHeroLRU(heroId) {
   const entry = loadedHeroes.get(heroId);
   if (!entry) return false;
+  // Restore crisp LOD1 exterior BEFORE disposing HD so there is zero flash!
+  const l1 = loadedLOD1.get(heroId);
+  if (l1) l1.group.visible = true;
   disposeThreeGroup(entry.group);
   loadedHeroes.delete(heroId);
-  const px = proxyEntries.get(heroId);
-  if (px) px.group.visible = true;
   rebuildPickables();
   updateHeroListUI();
+  markShadowDirty();
   updateStreamingHUD();
   return true;
 }
 
+function getHeroDistanceToTarget(id) {
+  const entry = loadedHeroes.get(id) || loadedLOD1.get(id) || proxyEntries.get(id);
+  if (!entry) return Infinity;
+  return target.distanceTo(entry.center);
+}
+
+function shouldPromoteHero(spec) {
+  if (cutawayHeight !== null) return true;
+  if (selectedHeroId === spec.id) return true;
+  if (priorityQueue.includes(spec.id)) return true;
+  return getHeroDistanceToTarget(spec.id) <= streamProfile.promoteR;
+}
+
 function stepLODStreaming(now) {
-  // 1. Update lastUsed timestamps for heroes inside unload radius
-  for (const h of loadedHeroes.values()) {
-    const d = camera.position.distanceTo(h.center);
-    if (d <= streamProfile.loadR) h.lastUsed = now;
+  // 1. Update lastUsed timestamps for heroes near target / selected / cutaway active
+  for (const [id, h] of loadedHeroes.entries()) {
+    const d = target.distanceTo(h.center);
+    if (d <= streamProfile.promoteR || id === selectedHeroId || cutawayHeight !== null) {
+      h.lastUsed = now;
+    }
   }
 
-  // 2. Evict beyond unloadR or over LRU maxHD budget
+  // 2. Evict beyond unloadR (unless cutaway active or selected) or over LRU maxHD budget
   for (const [id, h] of [...loadedHeroes.entries()]) {
-    if (loadedHeroes.size <= streamProfile.maxHD && camera.position.distanceTo(h.center) <= streamProfile.unloadR) continue;
-    if (camera.position.distanceTo(h.center) > streamProfile.unloadR && !priorityQueue.includes(id)) {
+    if (cutawayHeight !== null || id === selectedHeroId || priorityQueue.includes(id)) continue;
+    const d = target.distanceTo(h.center);
+    if (d > streamProfile.unloadR) {
       evictHeroLRU(id);
     }
   }
@@ -679,7 +815,8 @@ function stepLODStreaming(now) {
     let victimId = null;
     let oldest = Infinity;
     for (const [id, h] of loadedHeroes.entries()) {
-      const score = h.lastUsed - camera.position.distanceTo(h.center) * 40;
+      if (id === selectedHeroId) continue;
+      const score = h.lastUsed - target.distanceTo(h.center) * 40;
       if (score < oldest) {
         oldest = score;
         victimId = id;
@@ -689,7 +826,7 @@ function stepLODStreaming(now) {
     evictHeroLRU(victimId);
   }
 
-  // 3. Queue nearest unloaded heroes within loadR (max 2 concurrent fetches)
+  // 3. Queue nearest unloaded heroes needing HD promotion (max 2 concurrent fetches)
   if (loadingHeroes.size >= 2) return;
   const candidates = [];
   while (priorityQueue.length > 0 && loadingHeroes.size + candidates.length < 2) {
@@ -703,9 +840,9 @@ function stepLODStreaming(now) {
     const near = [];
     for (const spec of FINE_HERO_PLACEMENTS) {
       if (loadedHeroes.has(spec.id) || loadingHeroes.has(spec.id) || failedHeroes.has(spec.id)) continue;
-      const px = proxyEntries.get(spec.id);
-      const d = px ? camera.position.distanceTo(px.center) : 9999;
-      if (d <= streamProfile.loadR) near.push({ spec, d });
+      if (shouldPromoteHero(spec)) {
+        near.push({ spec, d: getHeroDistanceToTarget(spec.id) });
+      }
     }
     near.sort((a, b) => a.d - b.d);
     for (const n of near) {
@@ -717,24 +854,23 @@ function stepLODStreaming(now) {
 }
 
 async function initLODStreamingWorld() {
-  buildLOD0Proxies();
+  buildHeroBoundsRegistry();
   updateStreamingHUD();
-  if (elLoadMsg) elLoadMsg.textContent = "Streaming local HD buildings around Harvard Square…";
-  // Boot first 2 core heroes near default camera, then hand control immediately (<1s)
-  const nearFirst = [...FINE_HERO_PLACEMENTS]
-    .map((spec) => ({ spec, d: camera.position.distanceTo(proxyEntries.get(spec.id).center) }))
-    .sort((a, b) => a.d - b.d)
-    .slice(0, 2);
-  await Promise.all(nearFirst.map((n) => loadFineHero(n.spec)));
+  if (elLoadMsg) elLoadMsg.textContent = "Loading crisp LOD1 exteriors for Harvard Square…";
+  // Load ALL LOD1 exteriors immediately -> zero pink/cyan proxy cubes!
+  await Promise.all(FINE_HERO_PLACEMENTS.map((spec) => loadLOD1Exterior(spec)));
   if (elLoader) elLoader.classList.add("hidden");
   window.__FINE_MAP_READY__ = true;
+  needsStreamCheck = true;
+  requestRender();
 }
 
 // =============================================================================
 // 5. CAMERA ORBIT / PAN / ZOOM / WASD WALK-IN & SMOOTH FLIGHT
 // =============================================================================
-const target = new THREE.Vector3(30, 6, 25);
+const target = new THREE.Vector3(-46, 4, 22);
 let spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target));
+camera.lookAt(target);
 let flyAnim = null;
 
 function flyTo(posArr, tgtArr, durationMs = 850) {
@@ -746,6 +882,8 @@ function flyTo(posArr, tgtArr, durationMs = 850) {
     g0: target.clone(),
     g1: new THREE.Vector3(...tgtArr),
   };
+  needsStreamCheck = true;
+  requestRender();
 }
 
 let isDragging = false;
@@ -790,6 +928,8 @@ window.addEventListener("pointermove", (e) => {
     target.add(delta);
     camera.position.add(delta);
   }
+  needsStreamCheck = true;
+  requestRender();
 });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
@@ -800,6 +940,8 @@ canvas.addEventListener("wheel", (e) => {
   spherical.radius = THREE.MathUtils.clamp(spherical.radius * factor, 1.5, 1600);
   camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(spherical));
   camera.lookAt(target);
+  needsStreamCheck = true;
+  requestRender();
 }, { passive: false });
 
 const keysDown = new Set();
@@ -830,6 +972,8 @@ function updateWASD(dt) {
     target.add(move);
     if (camera.position.y < 1.2) camera.position.y = 1.2;
     spherical.setFromVector3(camera.position.clone().sub(target));
+    needsStreamCheck = true;
+    requestRender();
   }
 }
 
@@ -867,7 +1011,7 @@ function computeHeroStreetCam(entry) {
 }
 
 function getHeroEntryOrProxy(heroId) {
-  return loadedHeroes.get(heroId) || proxyEntries.get(heroId) || null;
+  return loadedHeroes.get(heroId) || loadedLOD1.get(heroId) || proxyEntries.get(heroId) || null;
 }
 
 function showInspector(heroId) {
@@ -875,12 +1019,14 @@ function showInspector(heroId) {
   if (!entry) return;
   selectedHeroId = heroId;
   if (!loadedHeroes.has(heroId) && !priorityQueue.includes(heroId)) priorityQueue.unshift(heroId);
+  needsStreamCheck = true;
   inspTitle.textContent = entry.spec.name;
   inspAddr.textContent = `${entry.spec.address} · ${entry.spec.zone}`;
   inspDesc.textContent = entry.spec.summary;
   inspOpenBtn.href = `asset.html?id=${encodeURIComponent(entry.spec.id)}`;
   inspCard.classList.add("open");
   updateHeroListUI();
+  requestRender();
 }
 
 function handleClickInspect(cx, cy) {
@@ -924,15 +1070,17 @@ function updateHeroListUI() {
   if (!heroListEl) return;
   heroListEl.innerHTML = "";
   for (const spec of FINE_HERO_PLACEMENTS) {
-    const isLoaded = loadedHeroes.has(spec.id);
+    const isHD = loadedHeroes.has(spec.id);
+    const hasL1 = loadedLOD1.has(spec.id);
+    const tierLabel = isHD ? "HD Interior" : (hasL1 ? "LOD1 Exterior" : "Loading…");
     const row = document.createElement("div");
     row.className = "roster-item" + (selectedHeroId === spec.id ? " active" : "");
     row.innerHTML = `
       <div class="ri-top">
-        <span class="ri-dot" style="background:${isLoaded ? spec.color : '#516075'}"></span>
+        <span class="ri-dot" style="background:${isHD ? spec.color : (hasL1 ? '#9ec5fe' : '#516075')}"></span>
         <span class="ri-name">${spec.name}</span>
       </div>
-      <div class="ri-sub">${spec.address} · ${isLoaded ? "Fine .GLB" : "Streaming…"}</div>
+      <div class="ri-sub">${spec.address} · ${tierLabel}</div>
     `;
     row.addEventListener("click", () => {
       const entry = getHeroEntryOrProxy(spec.id);
@@ -954,12 +1102,16 @@ sliderCut?.addEventListener("input", () => {
     cutawayHeight = null;
     valCut.textContent = "Full Exteriors";
     loadedHeroes.forEach((e) => applyClipToGroup(e.group, null));
+    loadedLOD1.forEach((e) => applyClipToGroup(e.group, null));
   } else {
     cutawayHeight = v;
     globalClipPlane.constant = v;
     valCut.textContent = `Slice Y = ${v.toFixed(1)} m`;
     loadedHeroes.forEach((e) => applyClipToGroup(e.group, globalClipPlane));
+    loadedLOD1.forEach((e) => applyClipToGroup(e.group, globalClipPlane));
   }
+  needsStreamCheck = true;
+  markShadowDirty();
 });
 
 const sliderSun = document.getElementById("slider-sun");
@@ -978,6 +1130,7 @@ sliderSun?.addEventListener("input", () => {
   sunLight.position.set(r * Math.cos(elR) * Math.sin(azR), r * Math.sin(elR), r * Math.cos(elR) * Math.cos(azR));
   const warmth = Math.max(0, 1 - Math.sin(t * Math.PI));
   sunLight.color.setRGB(1.0, 0.96 - warmth * 0.14, 0.89 - warmth * 0.28);
+  markShadowDirty();
 });
 
 const selStreamMode = document.getElementById("sel-stream-mode");
@@ -987,8 +1140,10 @@ function setStreamMode(modeKey) {
   streamProfile = STREAM_PROFILES[modeKey];
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, streamProfile.dprCap));
   if (selStreamMode) selStreamMode.value = modeKey;
+  needsStreamCheck = true;
   updateStreamingHUD();
   stepLODStreaming(performance.now());
+  requestRender();
 }
 selStreamMode?.addEventListener("change", (e) => setStreamMode(e.target.value));
 
@@ -1096,7 +1251,12 @@ window.__FINE_MAP_FLY__ = (presetId) => {
   target.set(...p.target);
   spherical.setFromVector3(camera.position.clone().sub(target));
   camera.lookAt(target);
+  needsStreamCheck = true;
+  stepLODStreaming(performance.now());
   renderer.render(scene, camera);
+  drawMiniMap();
+  updateStreamingHUD();
+  needsRender = false;
   return true;
 };
 
@@ -1110,20 +1270,34 @@ window.__FINE_MAP_FLY_HERO__ = (heroId) => {
   target.set(...tgtPos);
   spherical.setFromVector3(camera.position.clone().sub(target));
   camera.lookAt(target);
+  needsStreamCheck = true;
+  stepLODStreaming(performance.now());
   renderer.render(scene, camera);
+  drawMiniMap();
+  updateStreamingHUD();
+  needsRender = false;
   return true;
 };
 
 window.__FINE_MAP_SET_STREAM_MODE__ = (modeKey) => setStreamMode(modeKey);
 window.__FINE_MAP_GET_HERO_IDS__ = () => FINE_HERO_PLACEMENTS.map((h) => h.id);
+window.__PERF_STATS__ = () => ({
+  drawCalls: renderer.info.render.calls,
+  triangles: renderer.info.render.triangles,
+  geometries: renderer.info.memory.geometries,
+  textures: renderer.info.memory.textures,
+  lod1Count: loadedLOD1.size,
+  hdCount: loadedHeroes.size,
+});
 
 // =============================================================================
-// 7. ANIMATION LOOP & RESIZE
+// 7. ON-DEMAND ANIMATION LOOP & RESIZE
 // =============================================================================
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  requestRender();
 });
 
 let prevTime = performance.now();
@@ -1140,18 +1314,29 @@ function animate(now) {
     target.lerpVectors(flyAnim.g0, flyAnim.g1, ease);
     spherical.setFromVector3(camera.position.clone().sub(target));
     camera.lookAt(target);
+    needsStreamCheck = true;
+    requestRender();
     if (t >= 1) flyAnim = null;
   } else {
     updateWASD(dt);
   }
 
-  if (now - lastStreamStep > 350) {
+  if ((needsStreamCheck || priorityQueue.length > 0) && now - lastStreamStep > 250) {
     lastStreamStep = now;
+    needsStreamCheck = false;
     stepLODStreaming(now);
   }
 
-  renderer.render(scene, camera);
-  drawMiniMap();
+  if (needsRender || shadowDirty) {
+    if (shadowDirty) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowDirty = false;
+    }
+    renderer.render(scene, camera);
+    drawMiniMap();
+    updateStreamingHUD();
+    needsRender = false;
+  }
 }
 
 camera.lookAt(target);
