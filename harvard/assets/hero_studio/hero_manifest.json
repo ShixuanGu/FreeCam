@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219014936",
+  "build_rev": "20261219035947",
   "hero_assets": [
     {
       "id": "hero_harvard_sec",
@@ -7,7 +7,7 @@
       "rank": 0,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797584414",
+      "build_rev": "20261219035947-1797584414",
       "tris": 921812,
       "replaces": [],
       "url": "assets/hero_studio/harvard_sec.glb",
@@ -122,7 +122,7 @@
       "rank": 1,
       "category": "block",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662907",
+      "build_rev": "20261219035947-1797662907",
       "tris": 1586501,
       "replaces": [],
       "url": "assets/hero_studio/harvard_sq_3blocks.glb",
@@ -225,7 +225,7 @@
       "rank": 2,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662193",
+      "build_rev": "20261219035947-1797662193",
       "tris": 42920,
       "replaces": [],
       "url": "assets/hero_studio/harvard_mbta_plaza.glb",
@@ -316,12 +316,314 @@
       ]
     },
     {
+      "id": "hero_le_macaron_pastries",
+      "name": "Le Macaron French Pastries \u00b7 1374 Mass Ave (Standalone GSD Hero)",
+      "rank": 3,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797667899",
+      "tris": 136010,
+      "replaces": [],
+      "url": "assets/hero_studio/le_macaron_pastries.glb",
+      "filename": "le_macaron_pastries.glb",
+      "kb": 7995.1,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (R20=8.5/10 \u00b7 136k tris) \u00b7 Cambridge Savings Bank Limestone Piers, 90+ Sculpted Macarons, Jumbo Pastries & Magenta PARIS Wall",
+      "default_slice_y": 3.2,
+      "highlights": [
+        "HISTORIC 1374 MASS AVE STOREFRONT: 3D rusticated limestone piers w/ bronze CAMBRIDGE SAVINGS BANK plaque, chiseled BANK entablature & dentils, matte-black 'le macaron' fascia, sky-blue 'french \u2022 \u2022 \u2022 pastries' transom & projecting double-sided blade sign!",
+        "90+ SCULPTED FRENCH MACARONS & JUMBO PASTRIES: Refrigerated glass showcase packed with ruffled Pastel macarons, 4 hero jumbo pastries (matcha/coral raspberry, tiramisu, funfetti birthday cake on lace doilies), pink satin-bow gift boxes, \u00e9clairs, lemon meringue tartlets & 8 chalkboard flavor tags!",
+        "VIBRANT PARISIAN INTERIOR: Berry-magenta walls w/ framed B&W Paris skyline 'PARIS' sign, brushed stainless sliding barn door to kitchen, tiered crystal-bead chandeliers, marble POS counter, espresso bar & pink Parisian bistro seating!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_le_macaron_pastries/01_ext_front.jpg",
+          "label": "Real 1374 Mass Ave Exterior, BANK Entablature & Le Macaron Fascia"
+        },
+        {
+          "url": "assets/refs/hero_le_macaron_pastries/02_ext_34_angle.jpg",
+          "label": "Real 3/4 Street Angle & Projecting Blade Sign"
+        },
+        {
+          "url": "assets/refs/hero_le_macaron_pastries/03_int_display_case.jpg",
+          "label": "Real Refrigerated Macaron Display Case & Jumbo Pastries"
+        },
+        {
+          "url": "assets/refs/hero_le_macaron_pastries/04_int_counter_paris.jpg",
+          "label": "Real Counter & Magenta PARIS Wall"
+        },
+        {
+          "url": "assets/refs/hero_le_macaron_pastries/00_sv_1380_mass_ave_context.jpg",
+          "label": "Real 1374\u20131380 Mass Ave Block Context"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Front Elevation \u00b7 Mass Ave",
+          "pos": [
+            0.0,
+            2.59,
+            12.37
+          ],
+          "target": [
+            0.0,
+            3.84,
+            1.32
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 View \u00b7 Plaque & Storefront",
+          "pos": [
+            -6.6,
+            2.49,
+            8.77
+          ],
+          "target": [
+            0.2,
+            3.29,
+            1.22
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 Blade Sign & Bay",
+          "pos": [
+            6.8,
+            2.49,
+            8.47
+          ],
+          "target": [
+            -0.1,
+            3.19,
+            1.22
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Fascia, Transom & Blade Sign",
+          "pos": [
+            1.65,
+            3.44,
+            6.82
+          ],
+          "target": [
+            0.85,
+            3.69,
+            1.67
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 PARIS Wall & Case",
+          "pos": [
+            -1.35,
+            1.72,
+            -0.28
+          ],
+          "target": [
+            0.35,
+            1.66,
+            -3.53
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Showcase \u00b7 Sculpted Macarons",
+          "pos": [
+            -0.32,
+            1.42,
+            -1.61
+          ],
+          "target": [
+            -0.18,
+            1.04,
+            -2.71
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            14.04,
+            -2.03
+          ],
+          "target": [
+            0.0,
+            0.74,
+            -2.03
+          ],
+          "slice": 3.44
+        }
+      ]
+    },
+    {
+      "id": "hero_blank_street_coffee",
+      "name": "Blank Street Coffee \u00b7 1380 Mass Ave (Standalone GSD Hero)",
+      "rank": 4,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797666039",
+      "tris": 102784,
+      "replaces": [],
+      "url": "assets/hero_studio/blank_street_coffee.glb",
+      "filename": "blank_street_coffee.glb",
+      "kb": 6242.2,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (Best=8.8/10 \u00b7 103k tris) \u00b7 Slate Pilasters, Ochre Trim, Eversys Espresso Bar, Pegboard Tote Wall & Matcha \u00b7 ZERO Starbucks",
+      "default_slice_y": 3.2,
+      "highlights": [
+        "EXACT 1380 MASS AVE STOREFRONT (ZERO STARBUCKS): Historic olive-slate paneled pilasters, warm yellow-ochre window trim, crimson horizontal rail, red-brown wood double doors w/ brass pulls, crisp Bahnschrift 'BLANK STREET COFFEE' fascia, sage blade sign & sidewalk A-frame!",
+        "MODERN WALK-IN ESPRESSO & MATCHA BAR: Speckled terrazzo floor, sage-green square tile backsplash, matte-black Eversys Cameo espresso machine & batch brewer, crisp 'CLASSICS / SIGNATURES' & 'SEASONALS & MATCHA' menu boards, glass pastry case & sliding cold-drink cooler!",
+        "SIGNATURE PEGBOARD MERCH WALL: Perforated white pegboard stocked w/ walnut dowel hooks, draped cream canvas 'BLANK STREET' tote bag, mint coffee pouches, matcha tins & white ceramic mugs beside a full-height wood-framed mirror!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_blank_street_coffee/01_ext_front.jpg",
+          "label": "Real 1380 Mass Ave Blank Street Storefront & Signage"
+        },
+        {
+          "url": "assets/refs/hero_blank_street_coffee/02_ext_34_angle.jpg",
+          "label": "Real 3/4 Street View & Neighboring Le Macaron"
+        },
+        {
+          "url": "assets/refs/hero_blank_street_coffee/03_signage_closeup.jpg",
+          "label": "Real Blank Street Fascia & Door Close-Up"
+        },
+        {
+          "url": "assets/refs/hero_blank_street_coffee/04_ext_detail.jpg",
+          "label": "Real Corner Glass Pavilion & Blade Sign"
+        },
+        {
+          "url": "assets/refs/hero_blank_street_coffee/05_int_counter.jpg",
+          "label": "Real Interior Counter, Coolers & Sage Tile"
+        },
+        {
+          "url": "assets/refs/hero_blank_street_coffee/06_int_wide.jpg",
+          "label": "Real Pegboard Merch Wall & Terrazzo Floor"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Front Elevation \u00b7 Mass Ave",
+          "pos": [
+            -0.25,
+            2.596,
+            11.814
+          ],
+          "target": [
+            -0.15,
+            2.996,
+            1.064
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 View \u00b7 Entry & Blade Sign",
+          "pos": [
+            -7.1,
+            2.496,
+            8.614
+          ],
+          "target": [
+            -0.3,
+            2.896,
+            0.964
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 Right Bay & Plaque",
+          "pos": [
+            6.9,
+            2.596,
+            8.814
+          ],
+          "target": [
+            0.2,
+            2.896,
+            1.014
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Fascia & Blade Sign Close-Up",
+          "pos": [
+            -3.05,
+            2.796,
+            6.064
+          ],
+          "target": [
+            -0.95,
+            2.996,
+            1.564
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 Pegboard, Counter & Menu",
+          "pos": [
+            1.15,
+            1.666,
+            -0.136
+          ],
+          "target": [
+            -1.2,
+            1.646,
+            -3.536
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Counter \u00b7 Cooler, Pastries & Eversys",
+          "pos": [
+            1.12,
+            1.606,
+            -1.336
+          ],
+          "target": [
+            0.28,
+            1.426,
+            -4.136
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            14.646,
+            -2.186
+          ],
+          "target": [
+            0.0,
+            0.646,
+            -2.186
+          ],
+          "slice": 3.35
+        }
+      ]
+    },
+    {
       "id": "hero_harvard_lampoon",
       "name": "The Harvard Lampoon Castle \u00b7 44 Bow St / Mt Auburn St (Standalone GSD Hero)",
-      "rank": 3,
+      "rank": 5,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662189",
+      "build_rev": "20261219035947-1797662189",
       "tris": 88600,
       "replaces": [],
       "url": "assets/hero_studio/harvard_lampoon.glb",
@@ -449,10 +751,10 @@
     {
       "id": "hero_abbot_coop_block",
       "name": "Enlarged Harvard Sq Corner Block \u00b7 Abbot/Joe's + Coop + BofA + Charles Schwab",
-      "rank": 4,
+      "rank": 6,
       "category": "block",
       "status": "LOCKED_GOLD",
-      "build_rev": "20261219014936-1797574710",
+      "build_rev": "20261219035947-1797574710",
       "tris": 848782,
       "replaces": [],
       "url": "assets/hero_studio/abbot_coop_block.glb",
@@ -561,10 +863,10 @@
     {
       "id": "hero_brattle_block",
       "name": "32\u201342 Brattle St Block \u00b7 Eastern Bank/GNC + Sunken Brattle Theatre + 40 Brattle Hall",
-      "rank": 5,
+      "rank": 7,
       "category": "block",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662132",
+      "build_rev": "20261219035947-1797662132",
       "tris": 107892,
       "replaces": [],
       "url": "assets/hero_studio/brattle_block.glb",
@@ -677,10 +979,10 @@
     {
       "id": "hero_arrow_st_block",
       "name": "Enlarged Arrow St & Mass Ave Block \u00b7 Faro Caf\u00e9 + BerryLine + Pocket Park + 1154\u20131158 Mass Ave",
-      "rank": 6,
+      "rank": 8,
       "category": "block",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662095",
+      "build_rev": "20261219035947-1797662095",
       "tris": 137978,
       "replaces": [],
       "url": "assets/hero_studio/arrow_st_block.glb",
@@ -787,12 +1089,165 @@
       ]
     },
     {
-      "id": "hero_tatte_bakery",
-      "name": "Tatte Bakery & Cafe \u00b7 1288 Mass Ave (Hero ArchViz)",
-      "rank": 7,
+      "id": "hero_zinnekens_1154",
+      "name": "Zinneken's Belgian Waffles \u00b7 1154 Mass Ave (Standalone GSD Hero)",
+      "rank": 9,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797661971",
+      "build_rev": "20261219035947-1797670288",
+      "tris": 63216,
+      "replaces": [],
+      "url": "assets/hero_studio/zinnekens_1154.glb",
+      "filename": "zinnekens_1154.glb",
+      "kb": 6348.5,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (R20=9.0/10 \u00b7 63k tris) \u00b7 Colonial Clapboard, Apothecary Counter, ELEKTRA, Moroccan Tile, 5 Waffle Irons & Li\u00e8ge Waffles",
+      "default_slice_y": 3.55,
+      "highlights": [
+        "EXACT 1154 MASS AVE COLONIAL EXTERIOR: 2.5-story butter-yellow horizontal clapboard on red-brick plinth, dentil cornice, pitched roof dormers, recessed shed-roof '1154' corner entry wing w/ stone steps, gooseneck lamps & exact-traced 'ZINNEken'S' waffle-grid window decals!",
+        "DISTRESSED APOTHECARY COUNTER & ELEKTRA BAR: Blue-and-white starburst ceramic entry tiles transitioning to dark walnut planks, wall-mounted self-order kiosk, charcoal ceiling w/ Edison bulbs & 4 brass dome pendants, white Shaker drawer-front counter w/ cup pulls, 3D 'ELEKTRA' espresso machine, tea tins, 'TIPS jar' & 'Cold Drinks' cooler!",
+        "MOROCCAN TILE KITCHEN & WAFFLE STATION: Black-and-white Moroccan patterned tile pass-through revealing 5 sculpted cast-iron Belgian waffle irons, framed waffle photography & sculpted Li\u00e8ge waffles w/ strawberries, bananas, chocolate & whipped cream!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_zinnekens_1154/01_ext_34_1154.jpg",
+          "label": "Real 1154 Mass Ave Storefront, Corner Wing & Dormers"
+        },
+        {
+          "url": "assets/refs/hero_zinnekens_1154/02_logo_closeup.jpg",
+          "label": "Real ZINNEken'S Waffle-Grid Wordmark Logo"
+        },
+        {
+          "url": "assets/refs/hero_zinnekens_1154/03_int_waffle_irons.jpg",
+          "label": "Real 5 Cast-Iron Belgian Waffle Irons & Wall Art"
+        },
+        {
+          "url": "assets/refs/hero_zinnekens_1154/04_int_counter.jpg",
+          "label": "Real Apothecary-Drawer Counter, ELEKTRA & Moroccan Tile"
+        },
+        {
+          "url": "assets/refs/hero_zinnekens_1154/05_int_wide.jpg",
+          "label": "Real Entry Starburst Tile, Kiosk & Main Caf\u00e9"
+        },
+        {
+          "url": "assets/refs/hero_zinnekens_1154/06_int_waffles_detail.jpg",
+          "label": "Real Li\u00e8ge Belgian Waffles w/ Fruit & Chocolate"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "1154 Mass Ave Storefront",
+          "pos": [
+            0.55,
+            3.05,
+            13.56
+          ],
+          "target": [
+            0.45,
+            3.85,
+            2.36
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "Corner 3/4 Entry Wing",
+          "pos": [
+            -8.2,
+            2.75,
+            10.56
+          ],
+          "target": [
+            -0.45,
+            3.45,
+            1.41
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "East 3/4 Street Angle",
+          "pos": [
+            9.8,
+            2.85,
+            11.56
+          ],
+          "target": [
+            0.8,
+            3.65,
+            1.26
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "ZINNEken'S Window Decal",
+          "pos": [
+            0.48,
+            2.12,
+            6.31
+          ],
+          "target": [
+            0.48,
+            2.08,
+            2.71
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Vestibule & Main Caf\u00e9",
+          "pos": [
+            -3.05,
+            2.32,
+            0.58
+          ],
+          "target": [
+            1.15,
+            2.12,
+            -2.39
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter",
+          "label": "Apothecary Counter & ELEKTRA",
+          "pos": [
+            0.95,
+            2.22,
+            0.51
+          ],
+          "target": [
+            0.95,
+            2.22,
+            -2.39
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Interior Cutaway Plan",
+          "pos": [
+            0.2,
+            13.0,
+            8.56
+          ],
+          "target": [
+            0.45,
+            1.6,
+            -1.84
+          ],
+          "slice": 3.75
+        }
+      ]
+    },
+    {
+      "id": "hero_tatte_bakery",
+      "name": "Tatte Bakery & Cafe \u00b7 1288 Mass Ave (Hero ArchViz)",
+      "rank": 10,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797661971",
       "tris": 79502,
       "replaces": [],
       "url": "assets/hero_studio/tatte_bakery.glb",
@@ -926,10 +1381,10 @@
     {
       "id": "hero_harvard_book_store",
       "name": "Harvard Book Store \u00b7 1256 Mass Ave / Hampden Hall (Hero ArchViz)",
-      "rank": 8,
+      "rank": 11,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797583525",
+      "build_rev": "20261219035947-1797583525",
       "tris": 34112,
       "replaces": [
         "bldg_0890"
@@ -1068,10 +1523,10 @@
     {
       "id": "hero_out_of_town_news",
       "name": "Out of Town News \u00b7 Harvard Square Kiosk (0 Harvard Sq \u00b7 Hero ArchViz)",
-      "rank": 9,
+      "rank": 12,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662188",
+      "build_rev": "20261219035947-1797662188",
       "tris": 24018,
       "replaces": [
         "bldg_0720"
@@ -1183,10 +1638,10 @@
     {
       "id": "hero_weeks_footbridge",
       "name": "John W. Weeks Footbridge \u00b7 Charles River (Hero ArchViz)",
-      "rank": 10,
+      "rank": 13,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797451322",
+      "build_rev": "20261219035947-1797451322",
       "tris": 42956,
       "replaces": [],
       "url": "assets/hero_studio/weeks_footbridge.glb",
@@ -1292,10 +1747,10 @@
     {
       "id": "hero_anderson_bridge",
       "name": "Anderson Memorial Bridge \u00b7 JFK St / Charles River (Hero ArchViz)",
-      "rank": 11,
+      "rank": 14,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797450391",
+      "build_rev": "20261219035947-1797450391",
       "tris": 33316,
       "replaces": [],
       "url": "assets/hero_studio/anderson_bridge.glb",
@@ -1405,10 +1860,10 @@
     {
       "id": "hero_weld_boathouse",
       "name": "Weld Boathouse \u00b7 971 Memorial Dr (Hero ArchViz)",
-      "rank": 12,
+      "rank": 15,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797451329",
+      "build_rev": "20261219035947-1797451329",
       "tris": 37808,
       "replaces": [],
       "url": "assets/hero_studio/weld_boathouse.glb",
@@ -1534,10 +1989,10 @@
     {
       "id": "hero_john_harvard_yard",
       "name": "John Harvard Statue & University Hall \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 13,
+      "rank": 16,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662047",
+      "build_rev": "20261219035947-1797662047",
       "tris": 235472,
       "replaces": [
         "john_harvard_statue",
@@ -1660,10 +2115,10 @@
     {
       "id": "hero_widener_library",
       "name": "Widener Memorial Library \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 14,
+      "rank": 17,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797450252",
+      "build_rev": "20261219035947-1797450252",
       "tris": 147300,
       "replaces": [
         "widener_library"
@@ -1770,10 +2225,10 @@
     {
       "id": "hero_memorial_church",
       "name": "The Memorial Church \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 15,
+      "rank": 18,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662059",
+      "build_rev": "20261219035947-1797662059",
       "tris": 84352,
       "replaces": [
         "memorial_church"
@@ -1880,10 +2335,10 @@
     {
       "id": "hero_brattle_square_florist",
       "name": "Brattle Square Florist \u00b7 52 / 31 Brattle St (Standalone GSD Hero)",
-      "rank": 16,
+      "rank": 19,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797658740",
+      "build_rev": "20261219035947-1797658740",
       "tris": 139037,
       "replaces": [],
       "url": "assets/hero_studio/brattle_square_florist.glb",
@@ -1995,10 +2450,10 @@
     {
       "id": "hero_van_leeuwen_ice_cream",
       "name": "Van Leeuwen Ice Cream \u00b7 1 Brattle Square, Space C2 (Standalone GSD Hero)",
-      "rank": 17,
+      "rank": 20,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662173",
+      "build_rev": "20261219035947-1797662173",
       "tris": 85940,
       "replaces": [],
       "url": "assets/hero_studio/van_leeuwen_ice_cream.glb",
@@ -2104,6 +2559,928 @@
             -0.84
           ],
           "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_petali_flowers",
+      "name": "Petali Flowers \u00b7 92 Mt. Auburn St (Standalone GSD Hero)",
+      "rank": 21,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797665889",
+      "tris": 145302,
+      "replaces": [],
+      "url": "assets/hero_studio/petali_flowers.glb",
+      "filename": "petali_flowers.glb",
+      "kb": 11355.6,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (Best=8.0/10 \u00b7 145k tris) \u00b7 Glass Curtain Wall, Weathered Cedar Blade Sign, Kilim Rug Loft, Floral Cooler & 3D Bouquets",
+      "default_slice_y": 3.45,
+      "highlights": [
+        "EXACT 92 MT. AUBURN ST STOREFRONT: Reflective multi-story silver-mullion glass curtain wall, overhanging flat canopy, 4 distinct hanging flower baskets, Victorian acorn lamp w/ Tow Zone sign, 5 tall black planters w/ cloud topiaries, rolling plant cart, gold glass 'petali' vinyl & weathered cedar 'petali flowers' blade sign on interlocking oval chain links!",
+        "BOHEMIAN LOFT INTERIOR: Exposed concrete columns & spiral HVAC ductwork, directional warm track spotlights, 5 draped patterned kilim rugs w/ swaying fringes, Persian floor runner, gunmetal 3-door stainless floral cooler & antique cream apothecary cabinet!",
+        "SCULPTED 3D FLORALS & TABLES: Barrel & wavy live-edge timber flower tables brimming with 15 sculpted vases of 36-petal sunflowers, calla lilies & roses, eucalyptus filler, painted forest-green display table & botanical books!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_petali_flowers/01_ext_34_streetview.jpg",
+          "label": "Real 92 Mt. Auburn St Street View Curtain Wall & Planters"
+        },
+        {
+          "url": "assets/refs/hero_petali_flowers/02_ext_front_doorway.jpg",
+          "label": "Real Front Doorway, Canopy & Gold Glass Lettering"
+        },
+        {
+          "url": "assets/refs/hero_petali_flowers/03_signage_closeup.jpg",
+          "label": "Real Weathered Wood 'petali flowers' Blade Sign"
+        },
+        {
+          "url": "assets/refs/hero_petali_flowers/04_int_main.jpg",
+          "label": "Real Interior Counter, Displays & Track Lighting"
+        },
+        {
+          "url": "assets/refs/hero_petali_flowers/05_int_flowers.jpg",
+          "label": "Real Fresh Flower Table & Exposed Ductwork"
+        },
+        {
+          "url": "assets/refs/hero_petali_flowers/06_int_wide.jpg",
+          "label": "Real Hanging Kilim Rugs & Stainless Floral Cooler"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Exterior Front Elevation",
+          "pos": [
+            0.0,
+            2.62,
+            12.86
+          ],
+          "target": [
+            0.0,
+            3.12,
+            1.86
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "Exterior 3/4 Street View",
+          "pos": [
+            -6.4,
+            2.42,
+            9.86
+          ],
+          "target": [
+            0.2,
+            2.82,
+            1.66
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "Exterior 3/4 Entry & Cart",
+          "pos": [
+            6.4,
+            2.22,
+            9.26
+          ],
+          "target": [
+            0.4,
+            2.42,
+            1.76
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Hanging Wood Blade Sign",
+          "pos": [
+            -1.55,
+            2.75,
+            4.61
+          ],
+          "target": [
+            0.05,
+            3.09,
+            2.61
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior Loft & Kilim Rugs",
+          "pos": [
+            1.85,
+            1.89,
+            1.01
+          ],
+          "target": [
+            -0.35,
+            1.95,
+            -4.19
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Fresh Flower Table & Cooler",
+          "pos": [
+            1.28,
+            1.83,
+            -2.39
+          ],
+          "target": [
+            -0.65,
+            1.53,
+            -5.29
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            17.77,
+            -2.74
+          ],
+          "target": [
+            0.0,
+            0.77,
+            -2.74
+          ],
+          "slice": 3.72
+        }
+      ]
+    },
+    {
+      "id": "hero_warby_parker",
+      "name": "Warby Parker Cambridge \u00b7 39 JFK St, Suite A1 (Standalone GSD Hero)",
+      "rank": 22,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797665856",
+      "tris": 178612,
+      "replaces": [],
+      "url": "assets/hero_studio/warby_parker.glb",
+      "filename": "warby_parker.glb",
+      "kb": 12151.7,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (R20=9.0/10 \u00b7 179k tris) \u00b7 Faceted Silver-Blue Bay, Blue Doors, Fluted Marble Reference Desk, Mural & 3D Eyeglasses",
+      "default_slice_y": 3.6,
+      "highlights": [
+        "EXACT 39 JFK ST CORNER BUILDING: Chamfered red-brown brick masonry, 2-story faceted anodized silver-blue Mondrian rainscreen bay, dark charcoal beveled canopy, halo-lit 'WARBY PARKER' letters, bright Warby blue 2\u00d74 divided-lite double doors & Cambridge street signals!",
+        "ICONIC LIBRARY & MURAL INTERIOR: Glossy diagonal checkerboard terrazzo floor, mirrored ceiling grid, floor-to-ceiling walnut eyewear bays holding ~300 varied hardcover library books & sculpted 3D eyeglass frames, card-catalog island & 'THE FINCH ROOM' case alcove!",
+        "FLUTED MARBLE REFERENCE DESK: 64-flute Carrara marble counter w/ brushed gold-brass 'REFERENCE DESK' letters, LED kickplate, iPad POS stations, optical lensometer, opal globe pendants & 2K Harvard Square eyewear line-art mural!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_warby_parker/01_ext_front.jpg",
+          "label": "Real 39 JFK St Chamfered Corner Building & Blue Doors"
+        },
+        {
+          "url": "assets/refs/hero_warby_parker/02_signage_doorway.jpg",
+          "label": "Real WARBY PARKER Canopy Signage & Doorway"
+        },
+        {
+          "url": "assets/refs/hero_warby_parker/03_int_main.jpg",
+          "label": "Real Eyewear Showroom & Library Bays"
+        },
+        {
+          "url": "assets/refs/hero_warby_parker/04_int_shelves.jpg",
+          "label": "Real Walnut Eyewear Wall Shelves & Books"
+        },
+        {
+          "url": "assets/refs/hero_warby_parker/05_int_counter_mural.jpg",
+          "label": "Real Marble Reference Desk & Harvard Sq Mural"
+        },
+        {
+          "url": "assets/refs/hero_warby_parker/06_int_wide.jpg",
+          "label": "Real Terrazzo Floor, Fluted Desk & Wide Layout"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Exterior Front",
+          "pos": [
+            0.0,
+            4.04,
+            15.312
+          ],
+          "target": [
+            0.0,
+            6.19,
+            0.112
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "Exterior 3/4 Left",
+          "pos": [
+            -10.8,
+            3.84,
+            12.112
+          ],
+          "target": [
+            -0.6,
+            5.84,
+            -0.688
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "Exterior 3/4 Right",
+          "pos": [
+            11.2,
+            3.84,
+            11.712
+          ],
+          "target": [
+            0.6,
+            5.84,
+            -0.688
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Signage & Blue Doors",
+          "pos": [
+            0.0,
+            2.89,
+            8.312
+          ],
+          "target": [
+            0.0,
+            3.19,
+            0.412
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior Library",
+          "pos": [
+            1.9,
+            2.22,
+            -2.038
+          ],
+          "target": [
+            -1.55,
+            2.16,
+            -7.088
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter",
+          "label": "Reference Desk & Mural",
+          "pos": [
+            2.25,
+            2.2,
+            -3.588
+          ],
+          "target": [
+            3.65,
+            2.26,
+            -8.088
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            18.74,
+            -4.538
+          ],
+          "target": [
+            0.0,
+            0.74,
+            -4.538
+          ],
+          "slice": 3.84
+        }
+      ]
+    },
+    {
+      "id": "hero_zinnia_jewelry",
+      "name": "Zinnia Jewelry \u00b7 1300 Mass Ave (Standalone GSD Hero)",
+      "rank": 23,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797668085",
+      "tris": 234124,
+      "replaces": [],
+      "url": "assets/hero_studio/zinnia_jewelry.glb",
+      "filename": "zinnia_jewelry.glb",
+      "kb": 12263.1,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (Best=8.2/10 \u00b7 234k tris) \u00b7 Copper Oriel Bay, 3D Script Plaques, Curved Glass Vitrines, Wicker Baskets & Linen Busts",
+      "default_slice_y": 3.2,
+      "highlights": [
+        "HISTORIC MASS AVE & LINDEN ST CORNER: Red-brick corner facade w/ ornate oxidized copper/verdigris 2F oriel bay window, arched ground-floor side windows, fluted satin-black pilasters, 3D extruded calligraphic 'Zinnia' script on seafoam patina plaques, iron vault grates & A-frame board!",
+        "WARM SUNLIT BOUTIQUE INTERIOR: Honey-oak plank floor, exposed interior brick wall, acoustic T-bar drop ceiling w/ suspended track spots, 3 curved cherry-wood-capped glass vitrine towers w/ LED puck downlights & draped linen jewelry table!",
+        "SCULPTED JEWELRY & MERCH: 36-seg anatomical linen necklace busts w/ V-curve metallic necklaces, earring racks, copper scrolled carousel, hand-woven 3D wicker baskets, wooden crates, A-frame hat ladder & cherry-blossom vase!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_zinnia_jewelry/01_ext_front.jpg",
+          "label": "Real 1300 Mass Ave Illuminated Storefront"
+        },
+        {
+          "url": "assets/refs/hero_zinnia_jewelry/02_ext_34_streetview.jpg",
+          "label": "Real Linden St Corner, Copper Bay & Zinnia Blade Sign"
+        },
+        {
+          "url": "assets/refs/hero_zinnia_jewelry/03_signage_doorway.jpg",
+          "label": "Real Seafoam Patina Zinnia Plaque & Doorway"
+        },
+        {
+          "url": "assets/refs/hero_zinnia_jewelry/04_int_main.jpg",
+          "label": "Real Interior Vitrines, Wood Tables & Wicker Baskets"
+        },
+        {
+          "url": "assets/refs/hero_zinnia_jewelry/05_int_table_detail.jpg",
+          "label": "Real Jewelry Display Table Close-Up"
+        },
+        {
+          "url": "assets/refs/hero_zinnia_jewelry/06_int_glass_case.jpg",
+          "label": "Real Illuminated Curved Glass Jewelry Case"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Front Elevation \u00b7 1300 Mass Ave",
+          "pos": [
+            0.625,
+            2.15,
+            10.075
+          ],
+          "target": [
+            0.775,
+            2.45,
+            0.925
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 Corner \u00b7 Linden St & Copper Oriel",
+          "pos": [
+            -8.775,
+            2.68,
+            5.875
+          ],
+          "target": [
+            -1.225,
+            3.25,
+            -1.175
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 Mass Ave & A-Frame",
+          "pos": [
+            7.625,
+            2.5,
+            9.075
+          ],
+          "target": [
+            0.675,
+            2.95,
+            0.475
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Signage \u00b7 Zinnia Plaque, 1300 & Door Decal",
+          "pos": [
+            0.145,
+            2.58,
+            5.375
+          ],
+          "target": [
+            0.275,
+            2.85,
+            1.155
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 Vitrines, Tables & Corner Bay",
+          "pos": [
+            0.925,
+            1.98,
+            -6.375
+          ],
+          "target": [
+            0.075,
+            1.68,
+            -1.075
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Detail \u00b7 Jewelry Table & Glass Vitrine",
+          "pos": [
+            1.425,
+            1.86,
+            -0.825
+          ],
+          "target": [
+            0.745,
+            1.36,
+            -2.425
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            1.475,
+            15.8,
+            -3.025
+          ],
+          "target": [
+            1.475,
+            0.7,
+            -3.025
+          ],
+          "slice": 3.5
+        }
+      ]
+    },
+    {
+      "id": "hero_hokkaido_ramen_santouka",
+      "name": "Hokkaido Ramen Santouka \u00b7 1 Bow St (Standalone GSD Hero)",
+      "rank": 24,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797667775",
+      "tris": 125196,
+      "replaces": [],
+      "url": "assets/hero_studio/hokkaido_ramen_santouka.glb",
+      "filename": "hokkaido_ramen_santouka.glb",
+      "kb": 8156.2,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (Best=8.5/10 \u00b7 125k tris) \u00b7 Raised Silver Signage, Frosted Calligraphy, 9-Bowl Showcase, Spider Chandelier & Slate Wall",
+      "default_slice_y": 3.4,
+      "highlights": [
+        "EXACT 1 BOW ST STOREFRONT: Grooved beige stone pilasters, dark slate multi-pane upper windows, 3D raised 'HOKKAIDO RAMEN SANTOUKA' silver/Baskerville signage lit by 3 angled lamps, matte-black awning, frosted '\u706b\u982d\u5c71' brush calligraphy, neon 'OPEN' & illuminated 2-tier showcase w/ 9 sculpted 3D ramen bowls!",
+        "INDUSTRIAL RAMEN HALL: 3D relief horizontal slate-tile back wall, flared mushroom concrete column, acoustic ceiling clouds, spiral HVAC duct, articulated matte-black spider-arm chandelier, beverage cooler & framed Japanese posters!",
+        "COMMUNAL DINING & OPEN KITCHEN: Open pass-through w/ KDS screen, hanging ladles, rice warmer & nested bowl stacks; white/black communal tables w/ upright compound herb planters & served tonkotsu ramen bowls on trays!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/01_ext_front.jpg",
+          "label": "Real 1 Bow St Front Storefront, Signage & Calligraphy"
+        },
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/02_ext_34_angle.jpg",
+          "label": "Real Daytime 3/4 Angle, Pilasters & Awning"
+        },
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/03_int_main.jpg",
+          "label": "Real Main Dining Hall, Spider Chandelier & Slate Wall"
+        },
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/04_int_booths_kitchen.jpg",
+          "label": "Real Booths, Round Columns & Open Kitchen"
+        },
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/05_int_dining_angle.jpg",
+          "label": "Real Dining Room Additional Angle"
+        },
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/06_int_wide.jpg",
+          "label": "Real Wide Interior Layout"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Front Elevation \u00b7 1 Bow St",
+          "pos": [
+            0.0,
+            2.495,
+            12.55
+          ],
+          "target": [
+            0.0,
+            2.995,
+            2.55
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 View \u00b7 Sign Band & Pilasters",
+          "pos": [
+            -6.6,
+            2.395,
+            9.95
+          ],
+          "target": [
+            0.2,
+            2.895,
+            2.45
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 Recessed Entry & Window",
+          "pos": [
+            6.4,
+            2.395,
+            9.75
+          ],
+          "target": [
+            -0.2,
+            2.895,
+            2.45
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Calligraphy & Ramen Showcase",
+          "pos": [
+            -0.15,
+            2.895,
+            8.6
+          ],
+          "target": [
+            0.0,
+            2.925,
+            2.6
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 Chandeliers & Communal Dining",
+          "pos": [
+            -1.35,
+            1.765,
+            1.4
+          ],
+          "target": [
+            0.75,
+            1.995,
+            -3.45
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Open Kitchen Pass & Service Counter",
+          "pos": [
+            -1.05,
+            1.625,
+            -1.35
+          ],
+          "target": [
+            -0.35,
+            1.665,
+            -5.45
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            18.645,
+            -2.45
+          ],
+          "target": [
+            0.0,
+            0.645,
+            -2.45
+          ],
+          "slice": 3.55
+        }
+      ]
+    },
+    {
+      "id": "hero_the_friendly_toast",
+      "name": "The Friendly Toast \u00b7 1230 Mass Ave (Standalone GSD Hero)",
+      "rank": 25,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797669946",
+      "tris": 236336,
+      "replaces": [],
+      "url": "assets/hero_studio/the_friendly_toast.glb",
+      "filename": "the_friendly_toast.glb",
+      "kb": 14360.7,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (R20=8.5/10 \u00b7 236k tris) \u00b7 True 3D Logo, Orange Door, Emerald Art Walls, Brunch Bar Neon, Plaid Booths & Retro Bar",
+      "default_slice_y": 3.2,
+      "highlights": [
+        "EXACT 1230 MASS AVE STOREFRONT: Beige limestone pilasters & 30-block dentil cornice, dark-green multi-pane upper windows, TRUE 3D extruded multicolored 'the Friendly Toast' channel letters, black folding glass doors, bright orange open entrance door, blade sign & patio chairs!",
+        "VIBRANT RETRO BRUNCH INTERIOR: Emerald green paneled walls w/ 26-piece vintage art collage, glossy orange subway-tile back wall, bold toast-patterned column w/ inverted orange cone capital, glowing cyan/crimson 'BRUNCH BAR' neon & galvanized spiral HVAC ducts!",
+        "DINER BOOTHS & CHERRY-RED BAR: Tufted green-and-white plaid vinyl booths, atomic boomerang Formica tables, pillowed yellow/purple/blue swivel chairs, ruby-red glass Mondrian divider, cherry-red back-bar stocked w/ 33 sculpted liquor bottles & hanging wine glasses!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_the_friendly_toast/01_ext_34_angle.jpg",
+          "label": "Real 1230 Mass Ave Exterior, Orange Door & Patio Chairs"
+        },
+        {
+          "url": "assets/refs/hero_the_friendly_toast/02_signage_closeup.jpg",
+          "label": "Real Multicolored 'the Friendly Toast' Sign Close-Up"
+        },
+        {
+          "url": "assets/refs/hero_the_friendly_toast/03_int_main_bar.jpg",
+          "label": "Real Wide Dining Room, Toast Column & Brunch Bar"
+        },
+        {
+          "url": "assets/refs/hero_the_friendly_toast/04_menu_logo.jpg",
+          "label": "Real Retro Menu Cover & Boomerang Table"
+        },
+        {
+          "url": "assets/refs/hero_the_friendly_toast/05_int_red_bar.jpg",
+          "label": "Real Cherry-Red Retro Bar Counter & Shelving"
+        },
+        {
+          "url": "assets/refs/hero_the_friendly_toast/06_int_booths_art.jpg",
+          "label": "Real Booths, Blue Diner Chairs & Vintage Wall Art"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Front Elevation \u00b7 Mass Ave",
+          "pos": [
+            -0.25,
+            2.5,
+            14.295
+          ],
+          "target": [
+            0.0,
+            3.5,
+            2.645
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 View \u00b7 Patio Chairs & Folding Doors",
+          "pos": [
+            -7.2,
+            2.3,
+            10.695
+          ],
+          "target": [
+            0.2,
+            3.0,
+            2.545
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 Orange Door & Blade Sign",
+          "pos": [
+            7.4,
+            2.4,
+            10.495
+          ],
+          "target": [
+            0.35,
+            3.05,
+            2.545
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Fascia Sign Band & Blade Sign Close-Up",
+          "pos": [
+            -0.85,
+            3.7,
+            8.745
+          ],
+          "target": [
+            0.55,
+            3.87,
+            3.045
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 Emerald Walls, Booths & Brunch Bar",
+          "pos": [
+            -0.45,
+            1.77,
+            1.945
+          ],
+          "target": [
+            -0.55,
+            2.1,
+            -4.705
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Interior \u00b7 Red Retro Bar & Back-Bar Shelves",
+          "pos": [
+            1.42,
+            1.71,
+            0.545
+          ],
+          "target": [
+            3.15,
+            1.7,
+            -5.255
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            18.15,
+            -2.055
+          ],
+          "target": [
+            0.0,
+            0.65,
+            -2.055
+          ],
+          "slice": 3.35
+        }
+      ]
+    },
+    {
+      "id": "hero_blue_bottle_coffee",
+      "name": "Blue Bottle Coffee \u00b7 40 Bow St (Standalone GSD Hero)",
+      "rank": 26,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219035947-1797670536",
+      "tris": 77012,
+      "replaces": [],
+      "url": "assets/hero_studio/blue_bottle_coffee.glb",
+      "filename": "blue_bottle_coffee.glb",
+      "kb": 5819.9,
+      "subtitle": "20-Round Gemini 3.1 Pro Refined (R20=8.5/10 \u00b7 77k tris) \u00b7 4-Story Clapboard & Scalloped Shingles, Arched Door, Blond Oak Bar, La Marzocco & Pour-Over",
+      "default_slice_y": 3.5,
+      "highlights": [
+        "EXACT 40 BOW ST CORNER BUILDING: Dark charcoal wood ground-floor storefront, arched recessed Bow St entrance w/ fanlight & '40' plaque, red-brick plinth, light warm-gray clapboard upper stories, scalloped fish-scale shingle band, projecting cyan-bottle blade sign & white sidewalk A-frame!",
+        "AIRY MINIMALIST CAF\u00c9: Clearcoated honed concrete floor, ceiling-flush blond oak cabinetry w/ 3D cyan bottle logo & 3 white slatted menu boards, brushed stainless bar top, recessed cold cooler (NOLA cartons, oat milk & yogurt) & frameless glass pastry case!",
+        "ESPRESSO, POUR-OVER & RETAIL: Sculpted La Marzocco Linea PB, twin Mazzer grinders, Acaia scale pour-over dripper & gooseneck kettles, long oak standing bar, 3 white floating retail shelves w/ coffee pouches/tins & Tom Dixon Beat-inspired white/gold teardrop pendants!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/01_ext_34_pra.jpg",
+          "label": "Real 40 Bow St 4-Story Corner Building & Shingles"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/02_ext_entrance.jpg",
+          "label": "Real Arched Bow St Entrance & Dark Charcoal Trim"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/03_signage_blade.jpg",
+          "label": "Real Projecting Cyan-Bottle Blade Sign"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/04_int_counter.jpg",
+          "label": "Real Blond Oak Counter, Seating & Pendants"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/05_int_bar_straight.jpg",
+          "label": "Real Straight-On Espresso Bar & Menu Boards"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/06_int_retail_wide.jpg",
+          "label": "Real Standing Oak Bar & White Retail Shelves"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/07_ext_official_corner.jpg",
+          "label": "Real Official Blue Bottle Corner Exterior"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "40 Bow St Front Elevation",
+          "pos": [
+            1.875,
+            3.86,
+            21.175
+          ],
+          "target": [
+            1.675,
+            6.06,
+            3.375
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 Corner \u00b7 Blade Sign & Windows",
+          "pos": [
+            -10.825,
+            4.06,
+            16.175
+          ],
+          "target": [
+            1.075,
+            5.86,
+            0.175
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 Arched Entrance & Side",
+          "pos": [
+            13.475,
+            3.86,
+            15.575
+          ],
+          "target": [
+            2.075,
+            5.66,
+            0.575
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Projecting Cyan Bottle Blade Sign",
+          "pos": [
+            -1.475,
+            3.2,
+            6.095
+          ],
+          "target": [
+            0.315,
+            3.26,
+            4.835
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 Oak Bar, Standing Bar & Retail",
+          "pos": [
+            2.325,
+            1.82,
+            2.995
+          ],
+          "target": [
+            2.195,
+            2.02,
+            -4.475
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Counter \u00b7 La Marzocco, Cooler & Menus",
+          "pos": [
+            0.125,
+            1.74,
+            -0.045
+          ],
+          "target": [
+            0.355,
+            1.64,
+            -3.825
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            1.675,
+            24.26,
+            -1.825
+          ],
+          "target": [
+            1.675,
+            0.76,
+            -1.825
+          ],
+          "slice": 3.76
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219014936",
+  "build_rev": "20261219035947",
   "component_assets": [
     {
       "id": "hero_the_garage_tasty_burger",
@@ -7,7 +7,7 @@
       "rank": 0,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662079",
+      "build_rev": "20261219035947-1797662079",
       "tris": 134618,
       "replaces": [],
       "url": "assets/hero_studio/components/the_garage_tasty_burger.glb",
@@ -75,7 +75,7 @@
       "rank": 1,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797654046",
+      "build_rev": "20261219035947-1797654046",
       "tris": 54276,
       "replaces": [],
       "url": "assets/hero_studio/components/ben_jerrys_37jfk.glb",
@@ -120,7 +120,7 @@
       "rank": 2,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797654197",
+      "build_rev": "20261219035947-1797654197",
       "tris": 38952,
       "replaces": [],
       "url": "assets/hero_studio/components/garage_annex_30jfk.glb",
@@ -165,7 +165,7 @@
       "rank": 3,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662101",
+      "build_rev": "20261219035947-1797662101",
       "tris": 119728,
       "replaces": [],
       "url": "assets/hero_studio/components/russell_house_tavern.glb",
@@ -300,7 +300,7 @@
       "rank": 4,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797653861",
+      "build_rev": "20261219035947-1797653861",
       "tris": 42804,
       "replaces": [],
       "url": "assets/hero_studio/components/capital_one_cafe.glb",
@@ -465,7 +465,7 @@
       "rank": 5,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662137",
+      "build_rev": "20261219035947-1797662137",
       "tris": 168853,
       "replaces": [],
       "url": "assets/hero_studio/components/harvard_triangle_corner.glb",
@@ -708,7 +708,7 @@
       "rank": 6,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797451337",
+      "build_rev": "20261219035947-1797451337",
       "tris": 89992,
       "replaces": [],
       "url": "assets/hero_studio/components/faro_cafe.glb",
@@ -840,7 +840,7 @@
       "rank": 7,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797422883",
+      "build_rev": "20261219035947-1797422883",
       "tris": 25076,
       "replaces": [],
       "url": "assets/hero_studio/components/alden_harlow.glb",
@@ -942,7 +942,7 @@
       "rank": 8,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797423660",
+      "build_rev": "20261219035947-1797423660",
       "tris": 39332,
       "replaces": [
         "bldg_0805"
@@ -1040,7 +1040,7 @@
       "rank": 9,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797437767",
+      "build_rev": "20261219035947-1797437767",
       "tris": 38890,
       "replaces": [],
       "url": "assets/hero_studio/components/charles_schwab_1426.glb",
@@ -1163,7 +1163,7 @@
       "rank": 10,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797419098",
+      "build_rev": "20261219035947-1797419098",
       "tris": 32180,
       "replaces": [],
       "url": "assets/hero_studio/components/one_brattle_optical.glb",
@@ -1235,88 +1235,12 @@
       ]
     },
     {
-      "id": "hero_zinnekens_1154",
-      "name": "1154\u20131158 Mass Ave \u00b7 Zinneken's Waffles + Tibets Jinten + Coming Tea (Standalone GSD Hero)",
+      "id": "hero_topdrawer",
+      "name": "Topdrawer \u00b7 5 Brattle St (Hero ArchViz)",
       "rank": 11,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797424154",
-      "tris": 18944,
-      "replaces": [],
-      "url": "assets/hero_studio/components/zinnekens_1154.glb",
-      "filename": "zinnekens_1154.glb",
-      "kb": 1945.3,
-      "subtitle": "Blender 5.3 Standalone GSD CAD Hero \u00b7 2.5-Story Colonial Clapboard on Brick Plinth, 4 Roof Dormers, 8 Shuttered Windows & 3 Walk-In Shops!",
-      "default_slice_y": 3.45,
-      "highlights": [
-        "EXACT 1154\u20131158 MASS AVE COLONIAL NEIGHBOR BEHIND BERRYLINE: 2.5-story butter-yellow horizontal clapboard on red-brick foundation plinth w/ 1-story left side wing, 3 dressed granite steps up to raised shop thresholds, 8 2nd-floor windows w/ 16 non-overlapping charcoal shutters & 4 pitched roof dormers!",
-        "3 AUTHENTIC WALK-IN HARVARD SQUARE SHOPS: Zinneken's Belgian Waffles (glowing neon + waffle display counter), Tibets Jinten (brass singing bowls & Himalayan artifacts), and Coming Tea (bracketed round blade sign, glowing 'OPEN' neon & bubble-tea menu showcase)!"
-      ],
-      "ref_photos": [
-        {
-          "url": "assets/refs/hero_zinnekens_1154/arrow_neighbor_behind_1.jpg",
-          "label": "Real 1154\u20131158 Mass Ave Rear/Alley Context"
-        },
-        {
-          "url": "assets/refs/hero_zinnekens_1154/arrow_neighbor_behind_2.jpg",
-          "label": "Real 1154\u20131158 Mass Ave Side Wing & Dormers"
-        }
-      ],
-      "views": [
-        {
-          "id": "ext_front",
-          "label": "1154\u20131158 Mass Ave Front",
-          "pos": [
-            0.6,
-            3.64,
-            18.46
-          ],
-          "target": [
-            0.6,
-            4.44,
-            -0.24
-          ],
-          "slice": null
-        },
-        {
-          "id": "ext_angle",
-          "label": "Coming Tea & Dormers 3/4",
-          "pos": [
-            15.1,
-            3.44,
-            13.46
-          ],
-          "target": [
-            2.1,
-            4.04,
-            -0.54
-          ],
-          "slice": null
-        },
-        {
-          "id": "cutaway",
-          "label": "3-Shop Walk-In Cutaway",
-          "pos": [
-            -9.4,
-            15.24,
-            13.96
-          ],
-          "target": [
-            0.6,
-            1.44,
-            -4.54
-          ],
-          "slice": 3.69
-        }
-      ]
-    },
-    {
-      "id": "hero_topdrawer",
-      "name": "Topdrawer \u00b7 5 Brattle St (Hero ArchViz)",
-      "rank": 12,
-      "category": "building",
-      "status": "ACTIVE",
-      "build_rev": "20261219014936-1797423738",
+      "build_rev": "20261219035947-1797423738",
       "tris": 54528,
       "replaces": [],
       "url": "assets/hero_studio/components/topdrawer.glb",
@@ -1449,10 +1373,10 @@
     {
       "id": "hero_cardullos",
       "name": "Cardullo's Gourmet Shoppe \u00b7 6 Brattle St (Hero ArchViz)",
-      "rank": 13,
+      "rank": 12,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797451319",
+      "build_rev": "20261219035947-1797451319",
       "tris": 80492,
       "replaces": [],
       "url": "assets/hero_studio/components/cardullos.glb",
@@ -1585,10 +1509,10 @@
     {
       "id": "hero_harvard_coop",
       "name": "The Harvard Coop \u00b7 1400 Mass Ave (Hero ArchViz)",
-      "rank": 14,
+      "rank": 13,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797573797",
+      "build_rev": "20261219035947-1797573797",
       "tris": 125842,
       "replaces": [
         "bldg_0804",
@@ -1741,10 +1665,10 @@
     {
       "id": "hero_berryline",
       "name": "BerryLine Frozen Yogurt \u00b7 3 Arrow St (Hero ArchViz \u00b7 R7 Photo-Exact)",
-      "rank": 15,
+      "rank": 14,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797448820",
+      "build_rev": "20261219035947-1797448820",
       "tris": 33566,
       "replaces": [],
       "url": "assets/hero_studio/components/berryline.glb",
@@ -1881,10 +1805,10 @@
     {
       "id": "hero_cvs_pharmacy",
       "name": "CVS Pharmacy, The Harvard Shop & Copper MBTA Elevator \u00b7 6 JFK St (v7 GSD Hero)",
-      "rank": 16,
+      "rank": 15,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662212",
+      "build_rev": "20261219035947-1797662212",
       "tris": 109400,
       "replaces": [],
       "url": "assets/hero_studio/components/cvs_pharmacy.glb",
@@ -2016,10 +1940,10 @@
     {
       "id": "hero_brattle_theatre",
       "name": "The Brattle Theatre / Brattle Hall \u00b7 40 Brattle St (Hero ArchViz)",
-      "rank": 17,
+      "rank": 16,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219014936-1797662120",
+      "build_rev": "20261219035947-1797662120",
       "tris": 100628,
       "replaces": [
         "bldg_0839"
