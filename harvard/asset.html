@@ -237,8 +237,25 @@
     .r-pill.review { background: rgba(148, 163, 184, 0.2); color: #dbeafe; border: 1px solid rgba(148, 163, 184, 0.4); }
     .r-era { font-size: 8.5px; color: #94a8c4; margin-left: auto; }
     .ref-card img { width: 100%; height: 128px; object-fit: cover; display: block; }
-    .ref-cap { padding: 5px 8px 3px; font-size: 10.5px; font-weight: 600; color: #d8e8ff; background: rgba(15, 25, 43, 0.92); }
+    .ref-cap { padding: 5px 8px 3px; font-size: 10.5px; font-weight: 600; color: #d8e8ff; background: rgba(15, 25, 43, 0.92); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ref-align-btn {
+      padding: 2px 6px; border-radius: 5px; font-size: 9.2px; font-weight: 700; cursor: pointer;
+      background: rgba(77, 163, 255, 0.16); border: 1px solid rgba(77, 163, 255, 0.42); color: #cde6ff;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .ref-align-btn:hover { background: rgba(77, 163, 255, 0.34); }
     .ref-note { padding: 0 8px 6px; font-size: 9.8px; line-height: 1.32; color: #9bb3d4; background: rgba(15, 25, 43, 0.92); }
+    #ref-ghost-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+      pointer-events: none; opacity: 0.35; display: none; z-index: 8;
+    }
+    #ref-align-bar {
+      position: absolute; top: 40px; left: 50%; transform: translateX(-50%); z-index: 16;
+      display: none; align-items: center; gap: 9px; padding: 6px 12px; border-radius: 9px;
+      background: rgba(10, 17, 30, 0.90); border: 1px solid var(--accent); backdrop-filter: blur(10px);
+      font-size: 11px; color: #e8f3ff; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    #ref-align-bar.open { display: flex; }
     .hi-list { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
     .hi-list li {
       font-size: 11px; line-height: 1.38; color: #cfe0f6; padding-left: 11px; position: relative;
@@ -303,7 +320,9 @@
     </div>
     <div class="tb-right">
       <span id="asset-stats" class="pill-stat">Curated .GLB Assets</span>
+      <button id="btn-ref-cams" class="btn small" title="Toggle 3D Reference Camera Frustums &amp; Back-Projected Image Planes">📷 Ref Cameras</button>
       <button id="btn-audit-table" class="btn small" title="Full Gemini Reference Photo Audit Table">📋 Ref Audit Table</button>
+      <button id="btn-feedback" class="btn warn small" title="Capture 3D view &amp; reference photo to report missing/wrong details">📝 Feedback</button>
       <button id="btn-contribute-photo" class="btn small" title="Upload Street Photo & Coordinates">📷 Contribute Photo</button>
       <button id="btn-spin" class="btn small">Spin</button>
       <a id="btn-download" class="btn primary small" href="#" download>Download .GLB</a>
@@ -329,6 +348,14 @@
     <!-- Center 3D Studio Viewport -->
     <main id="viewport-wrap">
       <canvas id="studio-canvas"></canvas>
+      <img id="ref-ghost-img" alt="Reference camera alignment overlay" />
+      <div id="ref-align-bar">
+        <span id="ref-align-label" style="font-weight:700;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Aligned Reference</span>
+        <span style="color:#9ec4ff;">Overlay</span>
+        <input id="slider-ref-ghost" type="range" min="0" max="85" step="1" value="35" style="width:92px;" />
+        <span id="val-ref-ghost" style="width:30px;text-align:right;">35%</span>
+        <button id="btn-exit-ref-align" class="btn small">✕ Exit Align</button>
+      </div>
       <div id="nav-hint">Left-Drag: Orbit 360° · Right-Drag: Pan · Scroll: Macro Zoom (0.15m) · WASD / Q E: Walk Inside</div>
       <div id="vp-loader">
         <div class="spinner"></div>
@@ -463,6 +490,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/assetViewer.js?v=20261219_order46"></script>
+  <script type="module" src="js/assetViewer.js?v=20261219_v3"></script>
 </body>
 </html>

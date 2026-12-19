@@ -18,6 +18,7 @@ import { buildPBRTextureSet } from "./pbrTextures.js";
 import { applyMacroWeathering } from "./macroWeathering.js";
 import { CityAgentLookController, CITY_AGENT_SEMANTICS } from "./cityAgentLook.js";
 import { mountContributePhotoUI } from "./photoVerifier.js";
+import { mountFeedbackTool } from "./feedbackTool.js";
 
 const REVIEW_SECTIONS = [
   {
@@ -189,6 +190,14 @@ class IndependentAssetStudio {
     this._needsRender = true;
     this._shadowDirty = true;
 
+    // Async load cancellation & dedicated scene root to guarantee ZERO overlapping assets!
+    this._loadSeq = 0;
+    this._loadAbortCtrl = null;
+    this.showRefCams = false;
+    this.refCamMeshes = [];
+    this.raycaster = new THREE.Raycaster();
+    this.refTexLoader = new THREE.TextureLoader();
+
     this._initThree();
     this._bindUI();
     this._bindNavigation();
@@ -260,6 +269,15 @@ class IndependentAssetStudio {
     this.grid = new THREE.GridHelper(64, 32, 0x3c5a80, 0x22334a);
     this.grid.position.y = -0.005;
     this.scene.add(this.grid);
+
+    // Dedicated containers so switching assets or toggling ref cameras is 100% atomic!
+    this.assetRoot = new THREE.Group();
+    this.assetRoot.name = "ACTIVE_ASSET_ROOT";
+    this.scene.add(this.assetRoot);
+
+    this.refCamGroup = new THREE.Group();
+    this.refCamGroup.name = "REF_CAMERA_FRUSTUMS";
+    this.scene.add(this.refCamGroup);
 
     window.addEventListener("resize", () => this._resize());
     this._resize();
@@ -618,10 +636,42 @@ class IndependentAssetStudio {
     this._syncStepButtons();
   }
 
+  _clearRefCameraFrustums() {
+    this.refCamMeshes = [];
+    if (!this.refCamGroup) return;
+    while (this.refCamGroup.children.length > 0) {
+      disposeThreeGroup(this.refCamGroup.children[0]);
+    }
+  }
+
+  _clearActiveAsset() {
+    if (this.activeGroup) {
+      disposeThreeGroup(this.activeGroup);
+      this.activeGroup = null;
+    }
+    if (this.assetRoot) {
+      while (this.assetRoot.children.length > 0) {
+        disposeThreeGroup(this.assetRoot.children[0]);
+      }
+    }
+    this.activeJoints = [];
+    this._clearRefCameraFrustums();
+  }
+
   async loadAsset(assetId, initialViewId = null) {
     const item = this.catalog.find((x) => x.id === assetId || x.id === assetId.replace(/^l6_/, ""))
       || (this.componentCatalog || []).find((x) => x.id === assetId);
     if (!item) return;
+
+    // Cancel any previous in-flight GLB load so two assets can NEVER overlap!
+    const seq = ++this._loadSeq;
+    if (this._loadAbortCtrl) {
+      try { this._loadAbortCtrl.abort(); } catch (_) {}
+    }
+    const abortCtrl = new AbortController();
+    this._loadAbortCtrl = abortCtrl;
+
+    this.exitRefAlign();
     this.activeItem = item;
     this._renderCatalog();
 
@@ -642,22 +692,37 @@ class IndependentAssetStudio {
     dl.href = item.url;
     dl.download = item.filename;
 
-    if (this.activeGroup) {
-      disposeThreeGroup(this.activeGroup);
-      this.activeGroup = null;
-      this.activeJoints = [];
-    }
+    this._clearActiveAsset();
+    this.requestRender();
 
     const fetchUrl = `${item.url}${item.url.includes("?") ? "&" : "?"}v=${encodeURIComponent(item.build_rev || this.manifestRev || "1")}`;
-    const resp = await fetch(fetchUrl);
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ${item.url}`);
-    const buf = await resp.arrayBuffer();
+    let buf;
+    try {
+      const resp = await fetch(fetchUrl, { signal: abortCtrl.signal });
+      if (seq !== this._loadSeq) return;
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ${item.url}`);
+      buf = await resp.arrayBuffer();
+      if (seq !== this._loadSeq) return;
+    } catch (err) {
+      if (err?.name === "AbortError" || seq !== this._loadSeq) return;
+      console.error("[AssetStudio] fetch error:", err);
+      loaderMsg.textContent = `Error loading ${item.name}: ${err.message}`;
+      return;
+    }
+
     const parsed = parseGLBToThreeGroup(
       buf,
       item.isCityAgent ? (mName, gmat) => this._resolveCityAgentMaterial(mName, gmat) : null,
       () => this.requestRender()
     );
     const { group, triCount, materialCount, joints } = parsed;
+    if (seq !== this._loadSeq) {
+      disposeThreeGroup(group);
+      return;
+    }
+
+    // Defensive clear right before mount so assetRoot ALWAYS has strictly 1 child!
+    this._clearActiveAsset();
 
     // Recenter on studio origin with ground plane strictly at y = 0
     const box = new THREE.Box3().setFromObject(group);
@@ -667,7 +732,7 @@ class IndependentAssetStudio {
     box.getCenter(center);
     group.position.set(-center.x, -box.min.y, -center.z);
     group.updateMatrixWorld(true);
-    this.scene.add(group);
+    this.assetRoot.add(group);
     this.activeGroup = group;
     this.activeJoints = joints || [];
     this.activeSize.copy(size);
@@ -770,6 +835,7 @@ class IndependentAssetStudio {
 
     const pickView = (initialViewId && views.find((v) => v.id === initialViewId)) ? initialViewId : views[0].id;
     this.applyView(pickView, true);
+    if (this.showRefCams) this._rebuildRefCameraFrustums();
     this.markShadowDirty();
 
     loader.classList.add("hidden");
@@ -939,6 +1005,173 @@ class IndependentAssetStudio {
       .replace(/"/g, "&quot;");
   }
 
+  _computeRefCameraPose(rp, idx, extIdx, extTotal, intIdx, intTotal, size) {
+    const hSpan = Math.max(size.x, size.z, 4.0);
+    const h = Math.max(size.y, 3.0);
+    const isInt = rp.view_type === "interior";
+    const cp = rp.camera_pose;
+    if (cp && typeof cp.azimuth_deg === "number") {
+      const az = (cp.azimuth_deg * Math.PI) / 180;
+      const el = ((cp.elevation_deg ?? (isInt ? 10 : 12)) * Math.PI) / 180;
+      const df = cp.dist_factor ?? (isInt ? 0.6 : 1.15);
+      const dist = isInt ? Math.max(2.6, hSpan * Math.min(0.85, df)) : Math.max(5.5, hSpan * df + 2.5);
+      const tn = Array.isArray(cp.target_norm) && cp.target_norm.length === 3 ? cp.target_norm : [0, 0.35, 0];
+      const target = new THREE.Vector3(tn[0] * size.x, Math.max(0.6, tn[1] * h), tn[2] * size.z);
+      const pos = new THREE.Vector3(
+        target.x + dist * Math.cos(el) * Math.sin(az),
+        Math.max(isInt ? 1.4 : 1.6, target.y + dist * Math.sin(el)),
+        target.z + dist * Math.cos(el) * Math.cos(az)
+      );
+      return { pos, target, fovDeg: cp.fov_deg || 48, viewType: isInt ? "interior" : "exterior", region: cp.region || "" };
+    }
+    if (isInt) {
+      const frac = intTotal > 1 ? intIdx / intTotal : 0;
+      const ang = frac * Math.PI * 2 + 0.35;
+      const r = Math.max(2.4, Math.min(hSpan * 0.42, 7.5));
+      const target = new THREE.Vector3(0, Math.min(1.6, h * 0.25), 0);
+      const pos = new THREE.Vector3(Math.sin(ang) * r, Math.min(2.8, h * 0.42), Math.cos(ang) * r);
+      return { pos, target, fovDeg: 54, viewType: "interior", region: "Ground Interior" };
+    }
+    const isFull360 = this.activeItem?.category === "block" || this.activeItem?.category === "landmark";
+    const frac = extTotal > 1 ? extIdx / (isFull360 ? extTotal : extTotal - 1) : 0.5;
+    const azDeg = isFull360 ? -150 + frac * 360 : -62 + frac * 124;
+    const az = (azDeg * Math.PI) / 180;
+    const el = ((8 + (extIdx % 3) * 6) * Math.PI) / 180;
+    const dist = Math.max(7.5, hSpan * 0.92 + 5.0);
+    const target = new THREE.Vector3(0, Math.min(3.4, h * 0.40), 0);
+    const pos = new THREE.Vector3(
+      target.x + dist * Math.cos(el) * Math.sin(az),
+      Math.max(1.8, target.y + dist * Math.sin(el)),
+      target.z + dist * Math.cos(el) * Math.cos(az)
+    );
+    return { pos, target, fovDeg: 46, viewType: "exterior", region: "" };
+  }
+
+  _rebuildRefCameraFrustums() {
+    this._clearRefCameraFrustums();
+    if (!this.showRefCams || !this.activeItem || !this.activeRefPhotos.length) {
+      this.requestRender();
+      return;
+    }
+    const size = this.activeSize;
+    const hSpan = Math.max(size.x, size.z, 4.0);
+    const planeDist = Math.max(1.1, Math.min(3.4, hSpan * 0.13));
+    const extList = this.activeRefPhotos.filter((r) => r.view_type !== "interior");
+    const intList = this.activeRefPhotos.filter((r) => r.view_type === "interior");
+    let ei = 0, ii = 0;
+
+    this.activeRefPhotos.forEach((rp, idx) => {
+      const isInt = rp.view_type === "interior";
+      const pose = this._computeRefCameraPose(rp, idx, isInt ? 0 : ei++, extList.length, isInt ? ii++ : 0, intList.length, size);
+      const colHex = isInt ? 0xf5c35b : 0x4da3ff;
+      const g = new THREE.Group();
+      g.position.copy(pose.pos);
+      g.lookAt(pose.target);
+
+      const distToTgt = pose.pos.distanceTo(pose.target);
+      const halfH = Math.tan(((pose.fovDeg || 48) * Math.PI) / 360) * planeDist;
+      const halfW = halfH * (4 / 3);
+
+      // Camera optical center node
+      const nodeMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(Math.max(0.14, planeDist * 0.09), 12, 10),
+        new THREE.MeshBasicMaterial({ color: colHex })
+      );
+      nodeMesh.userData.ownsMaterial = true;
+      g.add(nodeMesh);
+
+      // Frustum pyramid wireframe pointing toward +Z (lookAt convention)
+      const c = [
+        [-halfW, -halfH, planeDist],
+        [halfW, -halfH, planeDist],
+        [halfW, halfH, planeDist],
+        [-halfW, halfH, planeDist],
+      ];
+      const verts = [];
+      for (let k = 0; k < 4; k++) {
+        verts.push(0, 0, 0, ...c[k]);
+        verts.push(...c[k], ...c[(k + 1) % 4]);
+      }
+      // Sightline from optical center to observed target region on the building
+      verts.push(0, 0, planeDist, 0, 0, distToTgt);
+      const fGeo = new THREE.BufferGeometry();
+      fGeo.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
+      const fMat = new THREE.LineBasicMaterial({ color: colHex, transparent: true, opacity: 0.78 });
+      const lines = new THREE.LineSegments(fGeo, fMat);
+      lines.userData.ownsMaterial = true;
+      g.add(lines);
+
+      // Target region ring on the observed face
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(Math.max(0.18, planeDist * 0.14), Math.max(0.28, planeDist * 0.21), 20),
+        new THREE.MeshBasicMaterial({ color: colHex, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      );
+      ring.position.set(0, 0, distToTgt);
+      ring.userData.ownsMaterial = true;
+      g.add(ring);
+
+      // Back-projected textured reference image plane (clickable to align camera!)
+      const tex = this.refTexLoader.load(rp.url, () => this.requestRender());
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const pMat = new THREE.MeshBasicMaterial({
+        map: tex,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.94,
+      });
+      const imgPlane = new THREE.Mesh(new THREE.PlaneGeometry(halfW * 2, halfH * 2), pMat);
+      imgPlane.position.set(0, 0, -planeDist * 0.12);
+      imgPlane.userData = { ownsMaterial: true, refPhoto: rp, refPose: pose };
+      g.userData.ownedTextures = [tex];
+      g.add(imgPlane);
+      this.refCamMeshes.push(imgPlane);
+
+      this.refCamGroup.add(g);
+    });
+    this.requestRender();
+  }
+
+  toggleRefCameras(forceVal = null) {
+    this.showRefCams = forceVal != null ? Boolean(forceVal) : !this.showRefCams;
+    const btn = document.getElementById("btn-ref-cams");
+    if (btn) btn.classList.toggle("active", this.showRefCams);
+    if (this.showRefCams) this._rebuildRefCameraFrustums();
+    else this._clearRefCameraFrustums();
+    this.requestRender();
+  }
+
+  alignToRefPhoto(rp, pose) {
+    if (!rp || !pose) return;
+    if (pose.viewType === "interior") {
+      const meta = this.studioMeta[this.activeItem?.id] || {};
+      const y = meta.default_slice_y ?? Math.min(3.5, Math.max(2.2, this.activeSize.y * 0.35));
+      this.setSliceY(y);
+      this.setGlassXray(true);
+    }
+    this.flyTo([pose.pos.x, pose.pos.y, pose.pos.z], [pose.target.x, pose.target.y, pose.target.z], 0.55);
+    const ghost = document.getElementById("ref-ghost-img");
+    const bar = document.getElementById("ref-align-bar");
+    const lbl = document.getElementById("ref-align-label");
+    const sl = document.getElementById("slider-ref-ghost");
+    const val = document.getElementById("val-ref-ghost");
+    if (ghost && bar) {
+      ghost.src = rp.url;
+      ghost.style.display = "block";
+      const op = Number(sl?.value ?? 35);
+      ghost.style.opacity = String(op / 100);
+      if (val) val.textContent = `${op}%`;
+      if (lbl) lbl.textContent = `${pose.viewType === "interior" ? "INT" : "EXT"} · ${rp.label}`;
+      bar.classList.add("open");
+    }
+  }
+
+  exitRefAlign() {
+    const ghost = document.getElementById("ref-ghost-img");
+    const bar = document.getElementById("ref-align-bar");
+    if (ghost) ghost.style.display = "none";
+    if (bar) bar.classList.remove("open");
+  }
+
   _renderRefCards() {
     const refGrid = document.getElementById("ref-grid");
     const all = this.activeRefPhotos || [];
@@ -953,28 +1186,48 @@ class IndependentAssetStudio {
       t.classList.toggle("active", k === this.refFilter);
     });
     const list = all.filter((r) => this.refFilter === "all" || r.view_type === this.refFilter);
+    let ei = 0, ii = 0;
     refGrid.innerHTML = list.length
       ? list
           .map((rp) => {
+            const globalIdx = all.indexOf(rp);
             const bm = this._refBadgeMeta(rp.validity_status);
             const vt = rp.view_type === "interior" ? "int" : "ext";
             const vtTxt = vt === "int" ? "INTERIOR" : "EXTERIOR";
             const note = rp.annotation_note || "";
             const era = rp.estimated_era || "";
+            const posBadge = rp.camera_pose?.region ? ` · ${rp.camera_pose.region}` : "";
             return `
-            <div class="ref-card" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt} · ${era}] ${note}`)}">
+            <div class="ref-card" data-gidx="${globalIdx}" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt} · ${era}] ${note}`)}">
               <div class="ref-card-meta">
                 <span class="r-pill ${vt}">${vtTxt}</span>
                 <span class="r-pill ${bm.cls}">${bm.txt}</span>
                 <span class="r-era">${this._escHtml(era)}</span>
               </div>
               <img src="${this._escHtml(rp.url)}" alt="${this._escHtml(rp.label)}" />
-              <div class="ref-cap">${this._escHtml(rp.label)}</div>
+              <div class="ref-cap">
+                <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${this._escHtml(rp.label)}${this._escHtml(posBadge)}</span>
+                <button class="ref-align-btn" type="button" data-gidx="${globalIdx}" title="Fly camera to reference viewpoint with overlay">👁 Align Cam</button>
+              </div>
               ${note ? `<div class="ref-note">${this._escHtml(note)}</div>` : ""}
             </div>`;
           })
           .join("")
       : `<div style="font-size:10.5px;color:#8ea6c7;padding:8px 2px;">No ${this.refFilter} reference photos assigned to this asset yet.</div>`;
+    refGrid.querySelectorAll(".ref-align-btn").forEach((b) => {
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const gi = Number(b.dataset.gidx);
+        const rp = all[gi];
+        if (!rp) return;
+        const eList = all.filter((r) => r.view_type !== "interior");
+        const iList = all.filter((r) => r.view_type === "interior");
+        const eIdx = eList.indexOf(rp);
+        const iIdx = iList.indexOf(rp);
+        const pose = this._computeRefCameraPose(rp, gi, Math.max(0, eIdx), eList.length, Math.max(0, iIdx), iList.length, this.activeSize);
+        this.alignToRefPhoto(rp, pose);
+      });
+    });
     refGrid.querySelectorAll(".ref-card").forEach((c) => {
       c.addEventListener("click", () => this._openLightbox(c.dataset.src, c.dataset.cap, c.dataset.note));
     });
@@ -1044,6 +1297,15 @@ class IndependentAssetStudio {
       e.currentTarget.classList.toggle("active", !p.classList.contains("collapsed"));
       setTimeout(() => this._resize(), 220);
     });
+    document.getElementById("btn-ref-cams")?.addEventListener("click", () => this.toggleRefCameras());
+    document.getElementById("slider-ref-ghost")?.addEventListener("input", (e) => {
+      const v = Number(e.target.value);
+      const ghost = document.getElementById("ref-ghost-img");
+      if (ghost) ghost.style.opacity = String(v / 100);
+      const valEl = document.getElementById("val-ref-ghost");
+      if (valEl) valEl.textContent = `${v}%`;
+    });
+    document.getElementById("btn-exit-ref-align")?.addEventListener("click", () => this.exitRefAlign());
     document.getElementById("btn-prev-asset")?.addEventListener("click", () => this.stepAsset(-1));
     document.getElementById("btn-next-asset")?.addEventListener("click", () => this.stepAsset(1));
     document.getElementById("btn-toggle-insp").addEventListener("click", (e) => {
@@ -1204,6 +1466,7 @@ class IndependentAssetStudio {
     let dragging = false;
     let mode = "orbit";
     let lastX = 0, lastY = 0;
+    let downX = 0, downY = 0;
 
     this.canvas.addEventListener("contextmenu", (e) => e.preventDefault());
     this.canvas.addEventListener("pointerdown", (e) => {
@@ -1214,6 +1477,8 @@ class IndependentAssetStudio {
       mode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
       lastX = e.clientX;
       lastY = e.clientY;
+      downX = e.clientX;
+      downY = e.clientY;
       this.canvas.setPointerCapture(e.pointerId);
     });
     this.canvas.addEventListener("pointermove", (e) => {
@@ -1234,7 +1499,23 @@ class IndependentAssetStudio {
       }
       this._syncCamera();
     });
-    this.canvas.addEventListener("pointerup", () => { dragging = false; });
+    this.canvas.addEventListener("pointerup", (e) => {
+      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+      dragging = false;
+      if (moved < 5 && this.showRefCams && this.refCamMeshes.length) {
+        const rect = this.canvas.getBoundingClientRect();
+        const ndc = new THREE.Vector2(
+          ((e.clientX - rect.left) / rect.width) * 2 - 1,
+          -((e.clientY - rect.top) / rect.height) * 2 + 1
+        );
+        this.raycaster.setFromCamera(ndc, this.camera);
+        const hits = this.raycaster.intersectObjects(this.refCamMeshes, false);
+        if (hits.length) {
+          const ud = hits[0].object.userData;
+          this.alignToRefPhoto(ud.refPhoto, ud.refPose);
+        }
+      }
+    });
 
     this.canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
@@ -1329,6 +1610,9 @@ class IndependentAssetStudio {
       flyTo: (p, t) => this.flyTo(p, t, 0),
       getCatalogCount: () => this.catalog.length,
       getCatalogOrder: () => this.catalog.map((x) => ({ num: x.reviewNum, id: x.id, section: x.reviewSectionKey })),
+      getAssetRootCount: () => this.assetRoot ? this.assetRoot.children.length : 0,
+      getRefCamCount: () => this.refCamGroup ? this.refCamGroup.children.length : 0,
+      toggleRefCameras: (v) => this.toggleRefCameras(v),
       getActive: () => ({
         id: this.activeItem?.id,
         name: this.activeItem?.name,
@@ -1343,6 +1627,26 @@ class IndependentAssetStudio {
 
 window.addEventListener("DOMContentLoaded", () => {
   const studio = new IndependentAssetStudio();
+  mountFeedbackTool(() => ({
+    reviewNum: studio.activeItem?.reviewNum ?? null,
+    assetId: studio.activeItem?.id || "",
+    assetName: studio.activeItem?.name || "",
+    refPhotos: studio.activeRefPhotos || [],
+    cameraPos: [
+      Number(studio.camera.position.x.toFixed(2)),
+      Number(studio.camera.position.y.toFixed(2)),
+      Number(studio.camera.position.z.toFixed(2)),
+    ],
+    cameraTarget: [
+      Number(studio.target.x.toFixed(2)),
+      Number(studio.target.y.toFixed(2)),
+      Number(studio.target.z.toFixed(2)),
+    ],
+    fov: studio.camera.fov,
+    sliceY: studio.sliceEnabled ? Number(studio.sliceY.toFixed(2)) : null,
+    glassXray: studio.glassXray,
+    canvasEl: studio.canvas,
+  }));
   mountContributePhotoUI(() => {
     const dir = new THREE.Vector3();
     studio.camera.getWorldDirection(dir);

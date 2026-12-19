@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219050250",
+  "build_rev": "20261219153500",
   "component_assets": [
     {
       "id": "hero_the_garage_tasty_burger",
@@ -7,22 +7,22 @@
       "rank": 0,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797662079",
-      "tris": 134618,
+      "build_rev": "20261219153500-1797712146",
+      "tris": 138838,
       "replaces": [],
       "url": "assets/hero_studio/components/the_garage_tasty_burger.glb",
       "filename": "the_garage_tasty_burger.glb",
-      "kb": 7159.9,
+      "kb": 8329.2,
       "subtitle": "Sep 2026 Standalone Block3 South Hero \u00b7 Vertical Crimson Marquee, 2F Studio Interior, Bar Downstairs & Diner Booths",
       "default_slice_y": 4.2,
       "highlights": [
         "Recessed 2F\u20134F sandstone-trimmed windows, sunlit Barre & Soul oak/mirror studio & neon-rimmed Tasty Burger diner."
       ],
       "ref_summary": {
-        "total": 4,
+        "total": 12,
         "exterior": 2,
-        "interior": 2,
-        "valid": 4,
+        "interior": 10,
+        "valid": 12,
         "flagged": 0
       },
       "ref_photos": [
@@ -38,7 +38,20 @@
             "red brick facade",
             "neon script logo",
             "glass storefront"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 2.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.0,
+              0.4,
+              0.2
+            ],
+            "fov_deg": 48.0,
+            "region": "Ground level storefront entrance",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/02_tb_int_counter_kitchen.jpg",
@@ -53,7 +66,20 @@
             "red countertop",
             "exposed ductwork",
             "menu boards"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 0.95,
+            "target_norm": [
+              -0.2,
+              0.35,
+              0.2
+            ],
+            "fov_deg": 58.0,
+            "region": "Main floor ordering counter",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/03_tb_int_wide_layout.jpg",
@@ -68,7 +94,20 @@
             "white chairs",
             "service counter",
             "exposed ceiling"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -40.0,
+            "elevation_deg": 18.0,
+            "dist_factor": 1.05,
+            "target_norm": [
+              -0.3,
+              0.4,
+              0.2
+            ],
+            "fov_deg": 60.0,
+            "region": "Main floor interior seating overview",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/step_34.jpg",
@@ -83,7 +122,196 @@
             "Tasty Burger neon sign",
             "Barre & Soul window decals",
             "The Garage marquee edge"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              -0.1,
+              0.45,
+              0.25
+            ],
+            "fov_deg": 52.0,
+            "region": "Street sidewalk facade perspective",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_01.jpg",
+          "label": "Interior S2 Tb 01",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing the main order counter and staff.",
+          "camera_pose": {
+            "azimuth_deg": 10.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.0,
+              0.4,
+              0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "Main order counter and kitchen",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_02.jpg",
+          "label": "Interior S2 Tb 02",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view featuring window bar seating and order counter.",
+          "camera_pose": {
+            "azimuth_deg": 25.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.1,
+              0.35,
+              0.48
+            ],
+            "fov_deg": 52.0,
+            "region": "Window seating and ordering area",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_03.jpg",
+          "label": "Interior S2 Tb 03",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing the bar area with draft beer tap system.",
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.3,
+            "target_norm": [
+              -0.1,
+              0.3,
+              0.48
+            ],
+            "fov_deg": 48.0,
+            "region": "Bar counter and beverage station",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_04.jpg",
+          "label": "Interior S2 Tb 04",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing seating area with patrons and TVs.",
+          "camera_pose": {
+            "azimuth_deg": -5.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              0.0,
+              0.25,
+              0.48
+            ],
+            "fov_deg": 45.0,
+            "region": "Dining room seating section",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_05.jpg",
+          "label": "Interior S2 Tb 05",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing back dining area with pool table and artwork.",
+          "camera_pose": {
+            "azimuth_deg": -20.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.5,
+            "target_norm": [
+              -0.15,
+              0.25,
+              0.48
+            ],
+            "fov_deg": 46.0,
+            "region": "Rear dining and pool table area",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_06.jpg",
+          "label": "Interior S2 Tb 06",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing patrons seated at tables near the front windows.",
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.1,
+              0.3,
+              0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "Front dining tables",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_07.jpg",
+          "label": "Interior S2 Tb 07",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing condiment station and pick-up window.",
+          "camera_pose": {
+            "azimuth_deg": 35.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.2,
+              0.4,
+              0.48
+            ],
+            "fov_deg": 52.0,
+            "region": "Condiment and service station",
+            "source": "gemini_vlm"
+          }
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_08.jpg",
+          "label": "Interior S2 Tb 08",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Exterior facade view showing Tasty Burger signage and Barre & Soul windows above.",
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 25.0,
+            "dist_factor": 0.9,
+            "target_norm": [
+              0.0,
+              0.6,
+              0.48
+            ],
+            "fov_deg": 42.0,
+            "region": "Exterior storefront facade",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -125,7 +353,7 @@
       "rank": 1,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797654046",
+      "build_rev": "20261219153500-1797654046",
       "tris": 54276,
       "replaces": [],
       "url": "assets/hero_studio/components/ben_jerrys_37jfk.glb",
@@ -157,7 +385,20 @@
             "circular drum sign",
             "chamfered corner",
             "black storefront framing"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -35.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              -0.2,
+              0.2,
+              0.1
+            ],
+            "fov_deg": 55.0,
+            "region": "ben and jerrys storefront street view",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_ben_jerrys_37jfk/step_57.jpg",
@@ -171,7 +412,20 @@
             "red brick facade",
             "Sweetgreen signage",
             "black storefront framing"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.1,
+              0.2,
+              0.0
+            ],
+            "fov_deg": 50.0,
+            "region": "adjacent sweetgreen storefront facade",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -198,7 +452,7 @@
       "rank": 2,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797654197",
+      "build_rev": "20261219153500-1797654197",
       "tris": 38952,
       "replaces": [],
       "url": "assets/hero_studio/components/garage_annex_30jfk.glb",
@@ -229,7 +483,20 @@
             "red brick facade",
             "30 JFK St blade sign",
             "rectangular windows"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 4.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              -0.15,
+              0.35,
+              0.48
+            ],
+            "fov_deg": 60.0,
+            "region": "Street level view looking north",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_garage_annex_30jfk/step_34.jpg",
@@ -244,7 +511,20 @@
             "Barre & Soul window signage",
             "building seam",
             "storefront entrances"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 25.0,
+            "elevation_deg": 2.0,
+            "dist_factor": 0.9,
+            "target_norm": [
+              0.2,
+              0.25,
+              0.48
+            ],
+            "fov_deg": 55.0,
+            "region": "Storefront facade with Tasty Burger",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -270,8 +550,8 @@
       "name": "Russell House Tavern \u00b7 14 John F. Kennedy St (Standalone GSD Hero)",
       "rank": 3,
       "category": "building",
-      "status": "ACTIVE",
-      "build_rev": "20261219050250-1797662101",
+      "status": "LOCKED_GOLD",
+      "build_rev": "20261219153500-1797662101",
       "tris": 119728,
       "replaces": [],
       "url": "assets/hero_studio/components/russell_house_tavern.glb",
@@ -306,7 +586,20 @@
             "striped awnings",
             "patio barriers",
             "blade sign"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 12.5,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.0,
+              0.3,
+              0.48
+            ],
+            "fov_deg": 55.0,
+            "region": "front facade and sidewalk patio",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/03_russell_sv_right.jpg",
@@ -320,7 +613,20 @@
             "stone columns",
             "acai bowl signage",
             "street lamps"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 52.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              0.35,
+              0.25,
+              0.48
+            ],
+            "fov_deg": 55.0,
+            "region": "adjacent entrance and sidewalk",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/05_russell_int_1.jpg",
@@ -334,7 +640,20 @@
             "exposed brick",
             "leather banquettes",
             "framed art"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -5.0,
+            "elevation_deg": 2.0,
+            "dist_factor": 0.75,
+            "target_norm": [
+              0.0,
+              0.15,
+              0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "main dining room interior",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/07_russell_int_3.jpg",
@@ -348,7 +667,20 @@
             "wood floors",
             "leather dining chairs",
             "warm sconce lighting"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 0.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.2,
+              0.48
+            ],
+            "fov_deg": 60.0,
+            "region": "search results collage interior",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/08_russell_int_4.jpg",
@@ -362,7 +694,20 @@
             "industrial chandeliers",
             "metal bar stools",
             "high-top tables"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 0.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.2,
+              0.48
+            ],
+            "fov_deg": 60.0,
+            "region": "search results collage bar area",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -464,7 +809,7 @@
       "rank": 4,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797653861",
+      "build_rev": "20261219153500-1797653861",
       "tris": 42804,
       "replaces": [],
       "url": "assets/hero_studio/components/capital_one_cafe.glb",
@@ -498,7 +843,20 @@
             "red brick facade",
             "Romanesque arches",
             "Capital One signage"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 12.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.45,
+            "target_norm": [
+              0.08,
+              0.45,
+              -0.05
+            ],
+            "fov_deg": 55.0,
+            "region": "Street level exterior front facade",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/04_capone_sv_close.jpg",
@@ -512,7 +870,20 @@
             "honey-oak door",
             "stone archway",
             "Capital One window graphic"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 8.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 0.85,
+            "target_norm": [
+              0.02,
+              0.52,
+              -0.02
+            ],
+            "fov_deg": 42.0,
+            "region": "Exterior wooden door and stone arch",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/05_capone_int_1.jpg",
@@ -527,7 +898,20 @@
             "navy acoustic baffles",
             "Verve Coffee signage",
             "blue tile column"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -35.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.15,
+              0.35,
+              0.25
+            ],
+            "fov_deg": 60.0,
+            "region": "Main interior cafe counter and seating",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/07_capone_int_5.jpg",
@@ -541,7 +925,20 @@
             "pastry vitrine",
             "arched window interior",
             "wood-paneled column"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 45.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 0.95,
+            "target_norm": [
+              0.25,
+              0.3,
+              0.15
+            ],
+            "fov_deg": 58.0,
+            "region": "Interior bakery display and window counter",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/09_capone_int_8.jpg",
@@ -555,7 +952,20 @@
             "semicircular arch windows",
             "white painted brick",
             "velvet rope stanchions"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 170.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.05,
+              0.35,
+              0.4
+            ],
+            "fov_deg": 55.0,
+            "region": "Interior looking toward main exit",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -687,7 +1097,7 @@
       "rank": 5,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797662137",
+      "build_rev": "20261219153500-1797662137",
       "tris": 168853,
       "replaces": [],
       "url": "assets/hero_studio/components/harvard_triangle_corner.glb",
@@ -720,7 +1130,20 @@
             "bouldering holds",
             "white climbing walls",
             "exposed ceiling"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 30.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 0.7,
+            "target_norm": [
+              0.15,
+              0.35,
+              -0.35
+            ],
+            "fov_deg": 58.0,
+            "region": "gym interior bouldering zone",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/03_crg_web_logo_walltopia_dome.jpg",
@@ -734,7 +1157,20 @@
             "climbing wall",
             "purple logo graphic",
             "bouldering holds"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 45.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 0.65,
+            "target_norm": [
+              0.2,
+              0.4,
+              -0.3
+            ],
+            "fov_deg": 60.0,
+            "region": "gym interior climbing wall",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/01_tri_sv_nose.jpg",
@@ -748,7 +1184,20 @@
             "curved brick facade",
             "verdigris cornice",
             "flatiron shape"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 12.5,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.45,
+            "target_norm": [
+              0.1,
+              0.25,
+              -0.4
+            ],
+            "fov_deg": 55.0,
+            "region": "flatiron corner intersection street",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/02_tri_sv_jfk_face.jpg",
@@ -762,7 +1211,20 @@
             "brick facade",
             "storefront signage",
             "decorative metal window grates"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -35.0,
+            "elevation_deg": 2.0,
+            "dist_factor": 0.85,
+            "target_norm": [
+              -0.25,
+              0.3,
+              -0.35
+            ],
+            "fov_deg": 50.0,
+            "region": "JFK street level storefronts",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/scout_step_61_shot_3.jpg",
@@ -776,7 +1238,20 @@
             "white columns",
             "blonde-oak teller desks",
             "glass vestibule"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 4.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.1,
+              0.2,
+              -0.4
+            ],
+            "fov_deg": 52.0,
+            "region": "bank interior lobby columns",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/scout_step_70_shot_1.jpg",
@@ -791,7 +1266,20 @@
             "menu board",
             "green pendant lights",
             "passion x purpose sign"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.25,
+              -0.4
+            ],
+            "fov_deg": 55.0,
+            "region": "restaurant interior counter seating",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -998,7 +1486,7 @@
       "rank": 6,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797451337",
+      "build_rev": "20261219153500-1797451337",
       "tris": 89992,
       "replaces": [],
       "url": "assets/hero_studio/components/faro_cafe.glb",
@@ -1034,7 +1522,20 @@
             "olive 'faro' signage",
             "fire escape ladder",
             "brick patio"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -5.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.35,
+            "target_norm": [
+              0.0,
+              0.25,
+              0.0
+            ],
+            "fov_deg": 52.0,
+            "region": "Outdoor courtyard patio facade",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_05_bar_wide.jpg",
@@ -1049,7 +1550,20 @@
             "white painted brick",
             "green pendant lights",
             "hardwood floor"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 35.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 0.85,
+            "target_norm": [
+              0.2,
+              0.15,
+              -0.1
+            ],
+            "fov_deg": 58.0,
+            "region": "Main service counter interior",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_10_int_bookshelf.jpg",
@@ -1064,7 +1578,20 @@
             "distressed green chair",
             "white painted brick",
             "rear linen curtain"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -65.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 0.95,
+            "target_norm": [
+              -0.3,
+              0.2,
+              0.1
+            ],
+            "fov_deg": 55.0,
+            "region": "Interior seating and column",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_12_plants_ladder.jpg",
@@ -1079,7 +1606,20 @@
             "window bump-out",
             "beadboard wall paneling",
             "potted rubber plants"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 80.0,
+            "elevation_deg": 2.0,
+            "dist_factor": 0.75,
+            "target_norm": [
+              0.35,
+              0.1,
+              -0.2
+            ],
+            "fov_deg": 48.0,
+            "region": "Window plant shelving display",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -1181,7 +1721,7 @@
       "rank": 7,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797422883",
+      "build_rev": "20261219153500-1797422883",
       "tris": 25076,
       "replaces": [],
       "url": "assets/hero_studio/components/alden_harlow.glb",
@@ -1216,7 +1756,20 @@
             "red umbrellas",
             "brick paving",
             "patio heaters"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.05,
+              0.3,
+              -0.2
+            ],
+            "fov_deg": 50.0,
+            "region": "Outdoor courtyard patio dining area",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_alden_harlow/ref_08_alden_harlow_brattle_sign.jpg",
@@ -1230,7 +1783,20 @@
             "hexagonal blade sign",
             "black awnings",
             "brick facade"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 0.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "fov_deg": 55.0,
+            "region": "Yelp photo gallery overview grid",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_alden_harlow/ref_09_alden_harlow_bar.jpg",
@@ -1244,7 +1810,20 @@
             "marble bar top",
             "timber columns",
             "neon signage"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 0.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "fov_deg": 55.0,
+            "region": "Yelp interior photo gallery grid",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_alden_harlow/ref_10_alden_harlow_dining.jpg",
@@ -1258,7 +1837,20 @@
             "exposed wood beams",
             "timber columns",
             "multi-pane windows"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.1,
+              0.35,
+              -0.15
+            ],
+            "fov_deg": 52.0,
+            "region": "Subterranean main dining room interior",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -1330,7 +1922,7 @@
       "rank": 8,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797423660",
+      "build_rev": "20261219153500-1797423660",
       "tris": 39332,
       "replaces": [
         "bldg_0805"
@@ -1365,7 +1957,20 @@
             "vertical-ribbed limestone grid",
             "cantilevered canopy",
             "street clock"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.2,
+              0.48
+            ],
+            "fov_deg": 55.0,
+            "region": "main street exterior facade",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_palmer_bofa/bofa_interior_1.jpg",
@@ -1379,7 +1984,20 @@
             "curved white vault ceiling",
             "Charles River mural",
             "red modernist sofas"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 0.8,
+            "target_norm": [
+              0.1,
+              0.3,
+              0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "interior customer lounge area",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_palmer_bofa/bofa_interior_2.jpg",
@@ -1393,7 +2011,20 @@
             "white square columns",
             "glass stairwell balustrade",
             "terrazzo flooring"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 0.9,
+            "target_norm": [
+              -0.15,
+              0.25,
+              0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "interior main lobby floor",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -1465,7 +2096,7 @@
       "rank": 9,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797437767",
+      "build_rev": "20261219153500-1797437767",
       "tris": 38890,
       "replaces": [],
       "url": "assets/hero_studio/components/charles_schwab_1426.glb",
@@ -1500,7 +2131,20 @@
             "blind windows",
             "Charles Schwab signage",
             "glass storefront"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.4,
+              -0.2
+            ],
+            "fov_deg": 50.0,
+            "region": "Main facade storefronts",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_charles_schwab_1426/massave_neighbor_1416_angle.jpg",
@@ -1515,7 +2159,20 @@
             "red brick facade",
             "Charles Schwab signage",
             "street trees"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 35.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              0.2,
+              0.3,
+              -0.3
+            ],
+            "fov_deg": 55.0,
+            "region": "Sidewalk and adjacent storefronts",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -1617,7 +2274,7 @@
       "rank": 10,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797419098",
+      "build_rev": "20261219153500-1797419098",
       "tris": 32180,
       "replaces": [],
       "url": "assets/hero_studio/components/one_brattle_optical.glb",
@@ -1651,7 +2308,20 @@
             "red brick upper story",
             "GNC signage",
             "Eastern Bank signage"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.45,
+              0.0
+            ],
+            "fov_deg": 55.0,
+            "region": "One Brattle Square front facade",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_one_brattle_optical/wm_q2_109658783.jpg",
@@ -1665,7 +2335,20 @@
             "historic brick facades",
             "vintage awnings",
             "streetcar tracks"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.8,
+            "target_norm": [
+              -0.1,
+              0.3,
+              -0.2
+            ],
+            "fov_deg": 48.0,
+            "region": "Historical Brattle Street view",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -1722,7 +2405,7 @@
       "rank": 11,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797423738",
+      "build_rev": "20261219153500-1797423738",
       "tris": 54528,
       "replaces": [],
       "url": "assets/hero_studio/components/topdrawer.glb",
@@ -1757,7 +2440,20 @@
             "matte-black storefront framing",
             "illuminated blade sign",
             "white stone pier with Brattle Building text"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 0.9,
+            "target_norm": [
+              0.0,
+              0.35,
+              0.48
+            ],
+            "fov_deg": 48.0,
+            "region": "exterior storefront facade and entrance",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_02_int_wide_front.jpg",
@@ -1772,7 +2468,20 @@
             "blonde chevron wood paneling",
             "glass globe pendant lights",
             "hardwood flooring"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 175.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.0,
+              0.3,
+              -0.48
+            ],
+            "fov_deg": 55.0,
+            "region": "main interior retail floor looking rear",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_03_int_counter_saijo.jpg",
@@ -1787,7 +2496,20 @@
             "black glass-front apothecary cabinet",
             "\u6700\u4e0a Kanji lightbox sign",
             "biplane artwork"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 165.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              -0.1,
+              0.25,
+              -0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "rear interior counter and cash wrap",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_04_int_ink_pen_wall.jpg",
@@ -1802,7 +2524,20 @@
             "black testing counter",
             "yellow and white mushroom lamp",
             "framed vintage posters"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -85.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              -0.48,
+              0.2,
+              -0.3
+            ],
+            "fov_deg": 45.0,
+            "region": "left interior wall ink and pen displays",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_05_int_rear_slippers.jpg",
@@ -1817,7 +2552,20 @@
             "white floating shoe shelves",
             "central wood and metal display tables",
             "exposed ceiling pipes"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -5.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.1,
+              0.3,
+              0.48
+            ],
+            "fov_deg": 55.0,
+            "region": "interior retail floor looking front",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -1919,7 +2667,7 @@
       "rank": 12,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797451319",
+      "build_rev": "20261219153500-1797451319",
       "tris": 80492,
       "replaces": [],
       "url": "assets/hero_studio/components/cardullos.glb",
@@ -1955,7 +2703,20 @@
             "marble pier",
             "address plaque",
             "splayed vestibules"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 0.85,
+            "target_norm": [
+              0.0,
+              0.45,
+              0.0
+            ],
+            "fov_deg": 52.0,
+            "region": "main street front facade entrance",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cardullos/ref_04_int_cookie_deli_case.jpg",
@@ -1969,7 +2730,20 @@
             "curved-glass display case",
             "wood-paneled base",
             "wire shelving"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 35.0,
+            "elevation_deg": 18.0,
+            "dist_factor": 0.65,
+            "target_norm": [
+              0.15,
+              0.35,
+              -0.2
+            ],
+            "fov_deg": 48.0,
+            "region": "interior retail bakery display case",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cardullos/ref_05_int_wide_front_to_back.jpg",
@@ -1983,7 +2757,20 @@
             "search grid UI",
             "gondola shelving",
             "interior lighting"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 0.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "fov_deg": 45.0,
+            "region": "search engine collage overview",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cardullos/ref_08_int_tea_coffee_wall.jpg",
@@ -1997,7 +2784,20 @@
             "curved deli case",
             "overhead signage",
             "wood flooring"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 0.75,
+            "target_norm": [
+              -0.1,
+              0.4,
+              -0.2
+            ],
+            "fov_deg": 50.0,
+            "region": "interior deli and cheese counter",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cardullos/ref_09_int_wine_coolers_rear.jpg",
@@ -2011,7 +2811,20 @@
             "curved-glass display case",
             "wood-paneled base",
             "wire shelving"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 35.0,
+            "elevation_deg": 18.0,
+            "dist_factor": 0.65,
+            "target_norm": [
+              0.15,
+              0.35,
+              -0.2
+            ],
+            "fov_deg": 48.0,
+            "region": "interior retail bakery display case",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -2112,8 +2925,8 @@
       "name": "The Harvard Coop \u00b7 1400 Mass Ave (Hero ArchViz)",
       "rank": 13,
       "category": "building",
-      "status": "ACTIVE",
-      "build_rev": "20261219050250-1797573797",
+      "status": "LOCKED_GOLD",
+      "build_rev": "20261219153500-1797573797",
       "tris": 125842,
       "replaces": [
         "bldg_0804",
@@ -2153,7 +2966,20 @@
             "Georgian brick facade",
             "white columns",
             "hanging blade sign"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.0,
+              0.35,
+              0.1
+            ],
+            "fov_deg": 50.0,
+            "region": "main front facade exterior street view",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_03_sv_right_34_plaza.jpg",
@@ -2167,7 +2993,20 @@
             "segmental pediment",
             "Georgian brick",
             "white columns"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 25.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.3,
+            "target_norm": [
+              0.2,
+              0.3,
+              0.0
+            ],
+            "fov_deg": 48.0,
+            "region": "angled street view near entrance plaza",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_05_closeup_portico_sign.jpg",
@@ -2181,7 +3020,20 @@
             "projecting sign",
             "fluted columns",
             "coffered ceiling"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 35.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 0.7,
+            "target_norm": [
+              0.3,
+              0.4,
+              0.1
+            ],
+            "fov_deg": 55.0,
+            "region": "portico entrance signage closeup view",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_03_vestibule_perp_windows.jpg",
@@ -2196,7 +3048,20 @@
             "coffered ceiling",
             "hanging pendant lights",
             "walnut showcases"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 0.85,
+            "target_norm": [
+              0.0,
+              0.25,
+              0.0
+            ],
+            "fov_deg": 42.0,
+            "region": "central portico entrance vestibule symmetrical",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_harvard_coop/ref_04_atrium_8cols_stairs.jpg",
@@ -2211,7 +3076,20 @@
             "sweeping double stairs",
             "mezzanine bookshelves",
             "red banners"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 20.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.5,
+              0.3
+            ],
+            "fov_deg": 60.0,
+            "region": "interior main retail floor atrium",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -2328,7 +3206,7 @@
       "rank": 14,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797448820",
+      "build_rev": "20261219153500-1797448820",
       "tris": 33566,
       "replaces": [],
       "url": "assets/hero_studio/components/berryline.glb",
@@ -2363,7 +3241,20 @@
             "white clapboard siding",
             "projecting bay window",
             "fire escape"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -45.0,
+            "elevation_deg": 18.0,
+            "dist_factor": 1.45,
+            "target_norm": [
+              -0.15,
+              0.35,
+              -0.3
+            ],
+            "fov_deg": 55.0,
+            "region": "exterior street view facade",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_berryline/ref_02_sv_berryline_east_alcove.jpg",
@@ -2377,7 +3268,20 @@
             "cartoon murals",
             "colorful cafe tables",
             "white clapboard siding"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.1,
+              0.25,
+              -0.35
+            ],
+            "fov_deg": 52.0,
+            "region": "exterior corner storefront entrance",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_berryline/ref_03_ext_mural_patio_sign.jpg",
@@ -2391,7 +3295,20 @@
             "pass-through window",
             "cartoon murals",
             "storefront sign"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -10.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 0.75,
+            "target_norm": [
+              -0.05,
+              0.15,
+              -0.4
+            ],
+            "fov_deg": 48.0,
+            "region": "exterior order window and mural",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_berryline/ref_05_int_counter_overview.jpg",
@@ -2405,7 +3322,20 @@
             "chalkboard menu",
             "glass cookie jar",
             "froyo machines"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 2.0,
+            "dist_factor": 0.65,
+            "target_norm": [
+              0.0,
+              0.1,
+              -0.45
+            ],
+            "fov_deg": 45.0,
+            "region": "interior main service counter",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_berryline/ref_06_int_menu_machines.jpg",
@@ -2419,7 +3349,20 @@
             "stainless toppings pans",
             "color-coded menu boards",
             "froyo machines"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 0.7,
+            "target_norm": [
+              0.1,
+              0.15,
+              -0.4
+            ],
+            "fov_deg": 50.0,
+            "region": "interior chalkboard menu area",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_berryline/ref_07_int_toppings_looseleaf.jpg",
@@ -2433,7 +3376,20 @@
             "loose leaf section sign",
             "froyo machines",
             "service counter"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 25.0,
+            "dist_factor": 1.8,
+            "target_norm": [
+              0.0,
+              0.5,
+              -0.2
+            ],
+            "fov_deg": 62.0,
+            "region": "image search reference collage",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -2535,7 +3491,7 @@
       "rank": 15,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797662212",
+      "build_rev": "20261219153500-1797662212",
       "tris": 109400,
       "replaces": [],
       "url": "assets/hero_studio/components/cvs_pharmacy.glb",
@@ -2569,7 +3525,20 @@
             "curved sage-green facade",
             "honey-oak windows",
             "CVS signage"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -10.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              -0.05,
+              0.5,
+              -0.15
+            ],
+            "fov_deg": 55.0,
+            "region": "Harvard Square plaza facing CVS facade",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/scout_step_48_shot_1.jpg",
@@ -2583,7 +3552,20 @@
             "polished-copper elevator pavilion",
             "safety-yellow guardrails",
             "former Starbucks signage"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -55.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.3,
+              0.35,
+              -0.1
+            ],
+            "fov_deg": 48.0,
+            "region": "Plaza exterior near MBTA elevator",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/01_cvs_sv_corner_front.jpg",
@@ -2597,7 +3579,20 @@
             "curved corner facade",
             "pill blade sign",
             "BigBelly bins"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 0.85,
+            "target_norm": [
+              -0.15,
+              0.45,
+              -0.25
+            ],
+            "fov_deg": 52.0,
+            "region": "Street level exterior storefront corner",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/scout_step_56_shot_2.jpg",
@@ -2611,7 +3606,20 @@
             "vintage map mural",
             "red checkout counter",
             "apparel racks"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 0.9,
+            "target_norm": [
+              0.0,
+              0.25,
+              -0.4
+            ],
+            "fov_deg": 50.0,
+            "region": "The Harvard Shop interior counter",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/step_69_shot_4_cvs_photo_10.jpg",
@@ -2625,7 +3633,20 @@
             "retail shelving",
             "store elevator",
             "pegboard displays"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 4.0,
+            "dist_factor": 0.7,
+            "target_norm": [
+              0.1,
+              0.2,
+              -0.45
+            ],
+            "fov_deg": 45.0,
+            "region": "CVS interior retail store aisle",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
@@ -2727,14 +3748,14 @@
       "rank": 16,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219050250-1797662120",
+      "build_rev": "20261219153500-1797711489",
       "tris": 100628,
       "replaces": [
         "bldg_0839"
       ],
       "url": "assets/hero_studio/components/brattle_theatre.glb",
       "filename": "brattle_theatre.glb",
-      "kb": 8962.0,
+      "kb": 9571.5,
       "subtitle": "Blender 5.3 CAD Hero \u00b7 9.0/10 Layout \u00b7 Sunken S-Curve Courtyard Stairs, 'CINEMA' Awning, Casablanca Mural & Barrel-Vault Auditorium",
       "default_slice_y": 3.65,
       "highlights": [
@@ -2765,7 +3786,20 @@
             "red brick facade",
             "front gable",
             "dentiled canopy"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.8,
+            "target_norm": [
+              0.0,
+              0.45,
+              0.48
+            ],
+            "fov_deg": 55.0,
+            "region": "main front brick facade",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_brattle_theatre/brattle_poster_showcase_layout.jpg",
@@ -2779,7 +3813,20 @@
             "sunken stairs",
             "black cinema kiosk",
             "burgundy and navy awnings"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -35.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              -0.25,
+              0.3,
+              0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "entrance walkway and sidewalk kiosk",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_brattle_theatre/ref_03_box_office_banner_doors.jpg",
@@ -2793,7 +3840,20 @@
             "matte-black double doors",
             "vinyl banner",
             "clapboard siding"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": -5.0,
+            "elevation_deg": 3.0,
+            "dist_factor": 0.6,
+            "target_norm": [
+              -0.05,
+              0.15,
+              0.48
+            ],
+            "fov_deg": 45.0,
+            "region": "main entrance doors close-up",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_brattle_theatre/ref_04_auditorium_balcony_casablanca.jpg",
@@ -2807,7 +3867,20 @@
             "barrel-vaulted ceiling",
             "burgundy balcony",
             "Casablanca mural"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.35,
+              0.48
+            ],
+            "fov_deg": 58.0,
+            "region": "auditorium seating and balcony",
+            "source": "gemini_vlm"
+          }
         },
         {
           "url": "assets/refs/hero_brattle_theatre/ref_05_screen_north_by_northwest.jpg",
@@ -2820,7 +3893,20 @@
           "architectural_cues": [
             "movie screen",
             "balcony railing"
-          ]
+          ],
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 25.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.0,
+              0.55,
+              0.48
+            ],
+            "fov_deg": 52.0,
+            "region": "auditorium screen from balcony",
+            "source": "gemini_vlm"
+          }
         }
       ],
       "views": [
