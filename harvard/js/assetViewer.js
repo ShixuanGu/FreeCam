@@ -193,7 +193,9 @@ class IndependentAssetStudio {
     // Async load cancellation & dedicated scene root to guarantee ZERO overlapping assets!
     this._loadSeq = 0;
     this._loadAbortCtrl = null;
-    this.showRefCams = false;
+    this.showExtCams = false;
+    this.showIntCams = false;
+    this.hideExtWalls = false;
     this.refCamMeshes = [];
     this.raycaster = new THREE.Raycaster();
     this.refTexLoader = new THREE.TextureLoader();
@@ -777,6 +779,7 @@ class IndependentAssetStudio {
     sSl.value = String(maxH);
     this.setSliceY(null);
     this.setGlassXray(false);
+    this.setHideExtWalls(false);
 
     // Reset CityAgent look & articulation
     this.lookCtrl.mode = "rgb";
@@ -835,7 +838,13 @@ class IndependentAssetStudio {
 
     const pickView = (initialViewId && views.find((v) => v.id === initialViewId)) ? initialViewId : views[0].id;
     this.applyView(pickView, true);
-    if (this.showRefCams) this._rebuildRefCameraFrustums();
+    if (this.showIntCams) {
+      const defY = meta.default_slice_y ?? Math.min(3.5, Math.max(2.2, size.y * 0.35));
+      this.setSliceY(defY);
+      this.setGlassXray(true);
+      this.setHideExtWalls(true);
+    }
+    if (this.showExtCams || this.showIntCams) this._rebuildRefCameraFrustums();
     this.markShadowDirty();
 
     loader.classList.add("hidden");
@@ -945,20 +954,46 @@ class IndependentAssetStudio {
     this.markShadowDirty();
   }
 
-  setGlassXray(on) {
-    this.glassXray = Boolean(on);
-    document.getElementById("chk-glass-xray").checked = this.glassXray;
+  _isExteriorShellObj(obj) {
+    const nm = `${obj.name || ""} ${obj.userData?.materialName || ""} ${obj.material?.name || ""}`.toLowerCase();
+    const keepRe = /(floor|slab|terrazzo|paver|sidewalk|curb|street|asphalt|int_|_int|counter|shelf|shelv|table|chair|booth|stool|cooler|bar|case|display|sign|logo|decal|rug|kilim|duct|pipe|lamp|light|plant|vase|flower|bean|waffle|pizza|book|mug|cup|bag|tv|menu|register|pos|espresso|burner|grill|hood|oven|sink|rack|bin|stanchion|door_handle)/;
+    if (keepRe.test(nm)) return false;
+    const extRe = /(ext_wall|ext_facade|ext_brick|ext_clap|ext_siding|ext_upper|ext_pier|ext_cornice|ext_parapet|ext_roof|upper_|_roof|roof_|parapet|cornice|fascia|gable|dormer|eave|shingle|pilaster|spandrel|bulkhead|storefront_wall|facade|clapboard|wall_ext|ext_front_wall|ext_side_wall|ext_rear_wall|ext_shell)/;
+    return extRe.test(nm);
+  }
+
+  _applyVisibilityFlags() {
     if (!this.activeGroup) return;
     this.activeGroup.traverse((obj) => {
       if (!obj.isMesh) return;
       const mat = obj.userData.rgbMaterial || obj.material;
       const nm = String(mat?.name || "").toLowerCase();
       const isTransGlass = Boolean(mat?.transparent && !mat?.map) || nm.includes("glass_clear") || nm.includes("glass_window");
-      if (isTransGlass) {
-        obj.visible = !this.glassXray;
+      if (isTransGlass && (this.glassXray || this.hideExtWalls)) {
+        obj.visible = false;
+        return;
       }
+      if (this.hideExtWalls && this._isExteriorShellObj(obj)) {
+        obj.visible = false;
+        return;
+      }
+      obj.visible = true;
     });
     this.markShadowDirty();
+  }
+
+  setGlassXray(on) {
+    this.glassXray = Boolean(on);
+    const el = document.getElementById("chk-glass-xray");
+    if (el) el.checked = this.glassXray;
+    this._applyVisibilityFlags();
+  }
+
+  setHideExtWalls(on) {
+    this.hideExtWalls = Boolean(on);
+    const el = document.getElementById("chk-hide-ext-walls");
+    if (el) el.checked = this.hideExtWalls;
+    this._applyVisibilityFlags();
   }
 
   setLookMode(mode) {
@@ -1049,7 +1084,7 @@ class IndependentAssetStudio {
 
   _rebuildRefCameraFrustums() {
     this._clearRefCameraFrustums();
-    if (!this.showRefCams || !this.activeItem || !this.activeRefPhotos.length) {
+    if ((!this.showExtCams && !this.showIntCams) || !this.activeItem || !this.activeRefPhotos.length) {
       this.requestRender();
       return;
     }
@@ -1062,7 +1097,10 @@ class IndependentAssetStudio {
 
     this.activeRefPhotos.forEach((rp, idx) => {
       const isInt = rp.view_type === "interior";
-      const pose = this._computeRefCameraPose(rp, idx, isInt ? 0 : ei++, extList.length, isInt ? ii++ : 0, intList.length, size);
+      const curEi = isInt ? 0 : ei++;
+      const curIi = isInt ? ii++ : 0;
+      if (isInt ? !this.showIntCams : !this.showExtCams) return;
+      const pose = this._computeRefCameraPose(rp, idx, curEi, extList.length, curIi, intList.length, size);
       const colHex = isInt ? 0xf5c35b : 0x4da3ff;
       const g = new THREE.Group();
       g.position.copy(pose.pos);
@@ -1131,13 +1169,43 @@ class IndependentAssetStudio {
     this.requestRender();
   }
 
-  toggleRefCameras(forceVal = null) {
-    this.showRefCams = forceVal != null ? Boolean(forceVal) : !this.showRefCams;
-    const btn = document.getElementById("btn-ref-cams");
-    if (btn) btn.classList.toggle("active", this.showRefCams);
-    if (this.showRefCams) this._rebuildRefCameraFrustums();
-    else this._clearRefCameraFrustums();
+  toggleExtCameras(forceVal = null) {
+    this.showExtCams = forceVal != null ? Boolean(forceVal) : !this.showExtCams;
+    const btn = document.getElementById("btn-ext-cams");
+    if (btn) btn.classList.toggle("active", this.showExtCams);
+    if (this.showExtCams) {
+      this.refFilter = "exterior";
+      this._renderRefCards();
+    }
+    this._rebuildRefCameraFrustums();
     this.requestRender();
+  }
+
+  toggleIntCameras(forceVal = null) {
+    this.showIntCams = forceVal != null ? Boolean(forceVal) : !this.showIntCams;
+    const btn = document.getElementById("btn-int-cams");
+    if (btn) btn.classList.toggle("active", this.showIntCams);
+    if (this.showIntCams) {
+      const meta = this.studioMeta[this.activeItem?.id] || {};
+      const y = meta.default_slice_y ?? Math.min(3.5, Math.max(2.2, this.activeSize.y * 0.35));
+      this.setSliceY(y);
+      this.setGlassXray(true);
+      this.setHideExtWalls(true);
+      this.refFilter = "interior";
+      this._renderRefCards();
+    } else {
+      this.setHideExtWalls(false);
+      this.setGlassXray(false);
+      this.setSliceY(null);
+    }
+    this._rebuildRefCameraFrustums();
+    this.requestRender();
+  }
+
+  toggleRefCameras(forceVal = null) {
+    const next = forceVal != null ? Boolean(forceVal) : !(this.showExtCams && this.showIntCams);
+    this.toggleExtCameras(next);
+    this.toggleIntCameras(next);
   }
 
   alignToRefPhoto(rp, pose) {
@@ -1197,11 +1265,19 @@ class IndependentAssetStudio {
             const note = rp.annotation_note || "";
             const era = rp.estimated_era || "";
             const posBadge = rp.camera_pose?.region ? ` · ${rp.camera_pose.region}` : "";
+            let tierPill = "";
+            if (rp.view_type === "interior" && rp.registration_tier) {
+              const t = String(rp.registration_tier).toUpperCase();
+              if (t.includes("TIER_1")) tierPill = `<span class="r-pill t1" title="Anchored to exterior door/window/logo">T1 ANCHOR</span>`;
+              else if (t.includes("TIER_2")) tierPill = `<span class="r-pill t2" title="Overlaps Tier-1 interior fixtures">T2 OVERLAP</span>`;
+              else tierPill = `<span class="r-pill t3" title="Close-up / detail item placed hierarchically last">T3 DETAIL</span>`;
+            }
             return `
             <div class="ref-card" data-gidx="${globalIdx}" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt} · ${era}] ${note}`)}">
               <div class="ref-card-meta">
                 <span class="r-pill ${vt}">${vtTxt}</span>
                 <span class="r-pill ${bm.cls}">${bm.txt}</span>
+                ${tierPill}
                 <span class="r-era">${this._escHtml(era)}</span>
               </div>
               <img src="${this._escHtml(rp.url)}" alt="${this._escHtml(rp.label)}" />
@@ -1297,7 +1373,11 @@ class IndependentAssetStudio {
       e.currentTarget.classList.toggle("active", !p.classList.contains("collapsed"));
       setTimeout(() => this._resize(), 220);
     });
-    document.getElementById("btn-ref-cams")?.addEventListener("click", () => this.toggleRefCameras());
+    document.getElementById("btn-ext-cams")?.addEventListener("click", () => this.toggleExtCameras());
+    document.getElementById("btn-int-cams")?.addEventListener("click", () => this.toggleIntCameras());
+    document.getElementById("chk-hide-ext-walls")?.addEventListener("change", (e) => {
+      this.setHideExtWalls(e.target.checked);
+    });
     document.getElementById("slider-ref-ghost")?.addEventListener("input", (e) => {
       const v = Number(e.target.value);
       const ghost = document.getElementById("ref-ghost-img");
@@ -1344,6 +1424,7 @@ class IndependentAssetStudio {
     document.getElementById("btn-full-exterior").addEventListener("click", () => {
       this.setSliceY(null);
       this.setGlassXray(false);
+      this.setHideExtWalls(false);
     });
     document.getElementById("chk-glass-xray").addEventListener("change", (e) => {
       this.setGlassXray(e.target.checked);
@@ -1502,7 +1583,7 @@ class IndependentAssetStudio {
     this.canvas.addEventListener("pointerup", (e) => {
       const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
       dragging = false;
-      if (moved < 5 && this.showRefCams && this.refCamMeshes.length) {
+      if (moved < 5 && (this.showExtCams || this.showIntCams) && this.refCamMeshes.length) {
         const rect = this.canvas.getBoundingClientRect();
         const ndc = new THREE.Vector2(
           ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -1612,6 +1693,12 @@ class IndependentAssetStudio {
       getCatalogOrder: () => this.catalog.map((x) => ({ num: x.reviewNum, id: x.id, section: x.reviewSectionKey })),
       getAssetRootCount: () => this.assetRoot ? this.assetRoot.children.length : 0,
       getRefCamCount: () => this.refCamGroup ? this.refCamGroup.children.length : 0,
+      getExtCamCount: () => this.refCamMeshes.filter((m) => m.userData?.refPose?.viewType !== "interior").length,
+      getIntCamCount: () => this.refCamMeshes.filter((m) => m.userData?.refPose?.viewType === "interior").length,
+      toggleExtCameras: (v) => this.toggleExtCameras(v),
+      toggleIntCameras: (v) => this.toggleIntCameras(v),
+      setHideExtWalls: (v) => this.setHideExtWalls(v),
+      isHideExtWalls: () => this.hideExtWalls,
       toggleRefCameras: (v) => this.toggleRefCameras(v),
       getActive: () => ({
         id: this.activeItem?.id,

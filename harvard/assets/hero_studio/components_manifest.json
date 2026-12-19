@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219153500",
+  "build_rev": "20261219164523",
   "component_assets": [
     {
       "id": "hero_the_garage_tasty_burger",
@@ -7,7 +7,7 @@
       "rank": 0,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797712146",
+      "build_rev": "20261219164523-1797712146",
       "tris": 138838,
       "replaces": [],
       "url": "assets/hero_studio/components/the_garage_tasty_burger.glb",
@@ -19,10 +19,10 @@
         "Recessed 2F\u20134F sandstone-trimmed windows, sunlit Barre & Soul oak/mirror studio & neon-rimmed Tasty Burger diner."
       ],
       "ref_summary": {
-        "total": 12,
+        "total": 15,
         "exterior": 2,
-        "interior": 10,
-        "valid": 12,
+        "interior": 13,
+        "valid": 15,
         "flagged": 0
       },
       "ref_photos": [
@@ -79,7 +79,8 @@
             "fov_deg": 58.0,
             "region": "Main floor ordering counter",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/03_tb_int_wide_layout.jpg",
@@ -107,7 +108,12 @@
             "fov_deg": 60.0,
             "region": "Main floor interior seating overview",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "entrance_door",
+            "front_window"
+          ]
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/step_34.jpg",
@@ -138,28 +144,6 @@
           }
         },
         {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_01.jpg",
-          "label": "Interior S2 Tb 01",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Interior view showing the main order counter and staff.",
-          "camera_pose": {
-            "azimuth_deg": 10.0,
-            "elevation_deg": 12.0,
-            "dist_factor": 1.1,
-            "target_norm": [
-              0.0,
-              0.4,
-              0.48
-            ],
-            "fov_deg": 50.0,
-            "region": "Main order counter and kitchen",
-            "source": "gemini_vlm"
-          }
-        },
-        {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_02.jpg",
           "label": "Interior S2 Tb 02",
           "view_type": "interior",
@@ -179,73 +163,12 @@
             "fov_deg": 52.0,
             "region": "Window seating and ordering area",
             "source": "gemini_vlm"
-          }
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_03.jpg",
-          "label": "Interior S2 Tb 03",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Interior view showing the bar area with draft beer tap system.",
-          "camera_pose": {
-            "azimuth_deg": -15.0,
-            "elevation_deg": 8.0,
-            "dist_factor": 1.3,
-            "target_norm": [
-              -0.1,
-              0.3,
-              0.48
-            ],
-            "fov_deg": 48.0,
-            "region": "Bar counter and beverage station",
-            "source": "gemini_vlm"
-          }
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_04.jpg",
-          "label": "Interior S2 Tb 04",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Interior view showing seating area with patrons and TVs.",
-          "camera_pose": {
-            "azimuth_deg": -5.0,
-            "elevation_deg": 5.0,
-            "dist_factor": 1.4,
-            "target_norm": [
-              0.0,
-              0.25,
-              0.48
-            ],
-            "fov_deg": 45.0,
-            "region": "Dining room seating section",
-            "source": "gemini_vlm"
-          }
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_05.jpg",
-          "label": "Interior S2 Tb 05",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Interior view showing back dining area with pool table and artwork.",
-          "camera_pose": {
-            "azimuth_deg": -20.0,
-            "elevation_deg": 5.0,
-            "dist_factor": 1.5,
-            "target_norm": [
-              -0.15,
-              0.25,
-              0.48
-            ],
-            "fov_deg": 46.0,
-            "region": "Rear dining and pool table area",
-            "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window",
+            "brick_sidewalk"
+          ]
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_06.jpg",
@@ -267,7 +190,104 @@
             "fov_deg": 50.0,
             "region": "Front dining tables",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window",
+            "entrance_door"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_01.jpg",
+          "label": "Interior S2 Tb 01",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing the main order counter and staff.",
+          "camera_pose": {
+            "azimuth_deg": 10.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.0,
+              0.4,
+              0.48
+            ],
+            "fov_deg": 50.0,
+            "region": "Main order counter and kitchen",
+            "source": "gemini_vlm"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_03.jpg",
+          "label": "Interior S2 Tb 03",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing the bar area with draft beer tap system.",
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.3,
+            "target_norm": [
+              -0.1,
+              0.3,
+              0.48
+            ],
+            "fov_deg": 48.0,
+            "region": "Bar counter and beverage station",
+            "source": "gemini_vlm"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_04.jpg",
+          "label": "Interior S2 Tb 04",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing seating area with patrons and TVs.",
+          "camera_pose": {
+            "azimuth_deg": -5.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              0.0,
+              0.25,
+              0.48
+            ],
+            "fov_deg": 45.0,
+            "region": "Dining room seating section",
+            "source": "gemini_vlm"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_05.jpg",
+          "label": "Interior S2 Tb 05",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing back dining area with pool table and artwork.",
+          "camera_pose": {
+            "azimuth_deg": -20.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.5,
+            "target_norm": [
+              -0.15,
+              0.25,
+              0.48
+            ],
+            "fov_deg": 46.0,
+            "region": "Rear dining and pool table area",
+            "source": "gemini_vlm"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_07.jpg",
@@ -289,7 +309,54 @@
             "fov_deg": 52.0,
             "region": "Condiment and service station",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_09.jpg",
+          "label": "Interior S2 Tb 09",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Pool table and seating area in the basement bar lounge.",
+          "camera_pose": {
+            "azimuth_deg": 10.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 0.8,
+            "target_norm": [
+              0.0,
+              0.35,
+              0.2
+            ],
+            "fov_deg": 55.0,
+            "region": "Basement game and lounge area",
+            "source": "gemini_vlm"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_10.jpg",
+          "label": "Interior S2 Tb 10",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Condiments table with pool table and basement booth visible.",
+          "camera_pose": {
+            "azimuth_deg": -35.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 0.9,
+            "target_norm": [
+              -0.15,
+              0.3,
+              0.3
+            ],
+            "fov_deg": 50.0,
+            "region": "Basement seating and condiment station",
+            "source": "gemini_vlm"
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         },
         {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_08.jpg",
@@ -311,7 +378,40 @@
             "fov_deg": 42.0,
             "region": "Exterior storefront facade",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "window_logo",
+            "brick_sidewalk"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_11.jpg",
+          "label": "Interior S2 Tb 11",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Second floor windows featuring Barre & Soul and pride flag.",
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 35.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.0,
+              0.7,
+              -0.1
+            ],
+            "fov_deg": 45.0,
+            "region": "Second floor exterior windows",
+            "source": "gemini_vlm"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "window_logo"
+          ]
         }
       ],
       "views": [
@@ -353,7 +453,7 @@
       "rank": 1,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797654046",
+      "build_rev": "20261219164523-1797654046",
       "tris": 54276,
       "replaces": [],
       "url": "assets/hero_studio/components/ben_jerrys_37jfk.glb",
@@ -452,7 +552,7 @@
       "rank": 2,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797654197",
+      "build_rev": "20261219164523-1797654197",
       "tris": 38952,
       "replaces": [],
       "url": "assets/hero_studio/components/garage_annex_30jfk.glb",
@@ -551,7 +651,7 @@
       "rank": 3,
       "category": "building",
       "status": "LOCKED_GOLD",
-      "build_rev": "20261219153500-1797662101",
+      "build_rev": "20261219164523-1797662101",
       "tris": 119728,
       "replaces": [],
       "url": "assets/hero_studio/components/russell_house_tavern.glb",
@@ -653,7 +753,8 @@
             "fov_deg": 50.0,
             "region": "main dining room interior",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/07_russell_int_3.jpg",
@@ -680,7 +781,8 @@
             "fov_deg": 60.0,
             "region": "search results collage interior",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         },
         {
           "url": "assets/refs/hero_russell_house_tavern/08_russell_int_4.jpg",
@@ -707,7 +809,8 @@
             "fov_deg": 60.0,
             "region": "search results collage bar area",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         }
       ],
       "views": [
@@ -809,7 +912,7 @@
       "rank": 4,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797653861",
+      "build_rev": "20261219164523-1797653861",
       "tris": 42804,
       "replaces": [],
       "url": "assets/hero_studio/components/capital_one_cafe.glb",
@@ -911,7 +1014,8 @@
             "fov_deg": 60.0,
             "region": "Main interior cafe counter and seating",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/07_capone_int_5.jpg",
@@ -938,7 +1042,11 @@
             "fov_deg": 58.0,
             "region": "Interior bakery display and window counter",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window"
+          ]
         },
         {
           "url": "assets/refs/hero_capital_one_cafe/09_capone_int_8.jpg",
@@ -965,7 +1073,12 @@
             "fov_deg": 55.0,
             "region": "Interior looking toward main exit",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "entrance_door",
+            "front_window"
+          ]
         }
       ],
       "views": [
@@ -1097,7 +1210,7 @@
       "rank": 5,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797662137",
+      "build_rev": "20261219164523-1797662137",
       "tris": 168853,
       "replaces": [],
       "url": "assets/hero_studio/components/harvard_triangle_corner.glb",
@@ -1143,7 +1256,8 @@
             "fov_deg": 58.0,
             "region": "gym interior bouldering zone",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/03_crg_web_logo_walltopia_dome.jpg",
@@ -1170,7 +1284,8 @@
             "fov_deg": 60.0,
             "region": "gym interior climbing wall",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/01_tri_sv_nose.jpg",
@@ -1251,7 +1366,8 @@
             "fov_deg": 52.0,
             "region": "bank interior lobby columns",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/scout_step_70_shot_1.jpg",
@@ -1279,7 +1395,8 @@
             "fov_deg": 55.0,
             "region": "restaurant interior counter seating",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         }
       ],
       "views": [
@@ -1486,7 +1603,7 @@
       "rank": 6,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797451337",
+      "build_rev": "20261219164523-1797451337",
       "tris": 89992,
       "replaces": [],
       "url": "assets/hero_studio/components/faro_cafe.glb",
@@ -1563,7 +1680,8 @@
             "fov_deg": 58.0,
             "region": "Main service counter interior",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_10_int_bookshelf.jpg",
@@ -1591,7 +1709,8 @@
             "fov_deg": 55.0,
             "region": "Interior seating and column",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_faro_cafe/ref_12_plants_ladder.jpg",
@@ -1619,7 +1738,12 @@
             "fov_deg": 48.0,
             "region": "Window plant shelving display",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window",
+            "brick_sidewalk"
+          ]
         }
       ],
       "views": [
@@ -1721,7 +1845,7 @@
       "rank": 7,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797422883",
+      "build_rev": "20261219164523-1797422883",
       "tris": 25076,
       "replaces": [],
       "url": "assets/hero_studio/components/alden_harlow.glb",
@@ -1823,7 +1947,8 @@
             "fov_deg": 55.0,
             "region": "Yelp interior photo gallery grid",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         },
         {
           "url": "assets/refs/hero_alden_harlow/ref_10_alden_harlow_dining.jpg",
@@ -1850,7 +1975,8 @@
             "fov_deg": 52.0,
             "region": "Subterranean main dining room interior",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         }
       ],
       "views": [
@@ -1922,7 +2048,7 @@
       "rank": 8,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797423660",
+      "build_rev": "20261219164523-1797423660",
       "tris": 39332,
       "replaces": [
         "bldg_0805"
@@ -1997,7 +2123,12 @@
             "fov_deg": 50.0,
             "region": "interior customer lounge area",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window",
+            "entrance_door"
+          ]
         },
         {
           "url": "assets/refs/hero_palmer_bofa/bofa_interior_2.jpg",
@@ -2024,7 +2155,8 @@
             "fov_deg": 50.0,
             "region": "interior main lobby floor",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         }
       ],
       "views": [
@@ -2096,7 +2228,7 @@
       "rank": 9,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797437767",
+      "build_rev": "20261219164523-1797437767",
       "tris": 38890,
       "replaces": [],
       "url": "assets/hero_studio/components/charles_schwab_1426.glb",
@@ -2274,7 +2406,7 @@
       "rank": 10,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797419098",
+      "build_rev": "20261219164523-1797419098",
       "tris": 32180,
       "replaces": [],
       "url": "assets/hero_studio/components/one_brattle_optical.glb",
@@ -2405,7 +2537,7 @@
       "rank": 11,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797423738",
+      "build_rev": "20261219164523-1797423738",
       "tris": 54528,
       "replaces": [],
       "url": "assets/hero_studio/components/topdrawer.glb",
@@ -2481,7 +2613,8 @@
             "fov_deg": 55.0,
             "region": "main interior retail floor looking rear",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_03_int_counter_saijo.jpg",
@@ -2509,7 +2642,8 @@
             "fov_deg": 50.0,
             "region": "rear interior counter and cash wrap",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_04_int_ink_pen_wall.jpg",
@@ -2537,7 +2671,8 @@
             "fov_deg": 45.0,
             "region": "left interior wall ink and pen displays",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         },
         {
           "url": "assets/refs/hero_topdrawer/ref_05_int_rear_slippers.jpg",
@@ -2565,7 +2700,8 @@
             "fov_deg": 55.0,
             "region": "interior retail floor looking front",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         }
       ],
       "views": [
@@ -2667,7 +2803,7 @@
       "rank": 12,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797451319",
+      "build_rev": "20261219164523-1797451319",
       "tris": 80492,
       "replaces": [],
       "url": "assets/hero_studio/components/cardullos.glb",
@@ -2743,7 +2879,8 @@
             "fov_deg": 48.0,
             "region": "interior retail bakery display case",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         },
         {
           "url": "assets/refs/hero_cardullos/ref_05_int_wide_front_to_back.jpg",
@@ -2770,7 +2907,8 @@
             "fov_deg": 45.0,
             "region": "search engine collage overview",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_cardullos/ref_08_int_tea_coffee_wall.jpg",
@@ -2797,7 +2935,8 @@
             "fov_deg": 50.0,
             "region": "interior deli and cheese counter",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_cardullos/ref_09_int_wine_coolers_rear.jpg",
@@ -2824,7 +2963,8 @@
             "fov_deg": 48.0,
             "region": "interior retail bakery display case",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_3_CLOSEUP_DETAIL"
         }
       ],
       "views": [
@@ -2926,7 +3066,7 @@
       "rank": 13,
       "category": "building",
       "status": "LOCKED_GOLD",
-      "build_rev": "20261219153500-1797573797",
+      "build_rev": "20261219164523-1797573797",
       "tris": 125842,
       "replaces": [
         "bldg_0804",
@@ -3089,7 +3229,8 @@
             "fov_deg": 60.0,
             "region": "interior main retail floor atrium",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         }
       ],
       "views": [
@@ -3206,7 +3347,7 @@
       "rank": 14,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797448820",
+      "build_rev": "20261219164523-1797448820",
       "tris": 33566,
       "replaces": [],
       "url": "assets/hero_studio/components/berryline.glb",
@@ -3335,7 +3476,8 @@
             "fov_deg": 45.0,
             "region": "interior main service counter",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_berryline/ref_06_int_menu_machines.jpg",
@@ -3362,7 +3504,8 @@
             "fov_deg": 50.0,
             "region": "interior chalkboard menu area",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_berryline/ref_07_int_toppings_looseleaf.jpg",
@@ -3389,7 +3532,12 @@
             "fov_deg": 62.0,
             "region": "image search reference collage",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "exterior_anchors": [
+            "front_window",
+            "entrance_door"
+          ]
         }
       ],
       "views": [
@@ -3491,7 +3639,7 @@
       "rank": 15,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797662212",
+      "build_rev": "20261219164523-1797662212",
       "tris": 109400,
       "replaces": [],
       "url": "assets/hero_studio/components/cvs_pharmacy.glb",
@@ -3619,7 +3767,8 @@
             "fov_deg": 50.0,
             "region": "The Harvard Shop interior counter",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_cvs_pharmacy/step_69_shot_4_cvs_photo_10.jpg",
@@ -3646,7 +3795,8 @@
             "fov_deg": 45.0,
             "region": "CVS interior retail store aisle",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         }
       ],
       "views": [
@@ -3748,7 +3898,7 @@
       "rank": 16,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219153500-1797711489",
+      "build_rev": "20261219164523-1797711489",
       "tris": 100628,
       "replaces": [
         "bldg_0839"
@@ -3880,7 +4030,8 @@
             "fov_deg": 58.0,
             "region": "auditorium seating and balcony",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         },
         {
           "url": "assets/refs/hero_brattle_theatre/ref_05_screen_north_by_northwest.jpg",
@@ -3906,7 +4057,8 @@
             "fov_deg": 52.0,
             "region": "auditorium screen from balcony",
             "source": "gemini_vlm"
-          }
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP"
         }
       ],
       "views": [
