@@ -118,7 +118,7 @@
       "replaces": [],
       "url": "assets/hero_studio/harvard_sq_3blocks.glb",
       "filename": "harvard_sq_3blocks.glb",
-      "kb": 81142.8,
+      "kb": 81795.5,
       "subtitle": "20-Round Bird's-Eye Gemini 3.1 Pro OSM-Aligned Core \u00b7 Block 1 (Joe's Pizza & Coop) + Block 2 (1\u201339 JFK West) + Block 3 (MBTA Plaza, 1374\u20131380 Mass Ave & 6\u201340 JFK East)",
       "default_slice_y": null,
       "highlights": [
@@ -2448,6 +2448,228 @@
             -5.047
           ],
           "slice": 9.28
+        }
+      ]
+    },
+    {
+      "id": "hero_brattle_square_florist",
+      "name": "Brattle Square Florist \u00b7 52 / 31 Brattle St (Standalone GSD Hero)",
+      "rank": 25,
+      "replaces": [],
+      "url": "assets/hero_studio/brattle_square_florist.glb",
+      "filename": "brattle_square_florist.glb",
+      "kb": 12381.2,
+      "subtitle": "5-Round Gemini 3.1 Pro Refined \u00b7 Overflowing 3D Flower Buckets, White Script Decals, Exposed Brick, 3-Door Floral Cooler & Sputnik Chandelier (0 Collisions)",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "HISTORIC HARVARD SQUARE FLORIST (EST. 1917): Matte slate-gray fascia w/ 3D white channel letters 'BRATTLE SQUARE FLORIST', projecting olive/chartreuse tulip blade sign, sage-green bulkhead, silver anodized aluminum mullions, door marked '52' & white script window decals ('tulips', 'peonies', 'roses', 'orchids')!",
+        "OVERFLOWING 3D SIDEWALK FLOWER DISPLAYS: 32+ black & bright-yellow cylindrical buckets and terracotta/pastel ceramic pots brimming with sculpted 3D roses, tulips, sunflowers, gerbera daisies, hydrangeas, hyacinths, daffodils & orchids paired with alpha-cutout fern/boxwood foliage sprays & chalkboard price tags!",
+        "FULL WALK-IN FLORIST INTERIOR: Exposed red-brick wall w/ 3 tiers of potted plants, 3-door backlit black-framed glass walk-in refrigerated floral cooler, rustic kraft-paper & ribbon-spool workbench w/ POS, 24 sculpted ceramic vases, 12-arm black mid-century sputnik chandelier & hanging slatted wood trellis draped in trailing vines!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_brattle_square_florist/02_bsf_52_ext_front.jpg",
+          "label": "Real 52 Brattle St Exterior Storefront & Signage"
+        },
+        {
+          "url": "assets/refs/hero_brattle_square_florist/04_bsf_52_flower_buckets.jpg",
+          "label": "Real Sidewalk & Interior Flower Bucket Displays"
+        },
+        {
+          "url": "assets/refs/hero_brattle_square_florist/03_bsf_52_int_cooler_wide.jpg",
+          "label": "Real Brattle Square Florist Interior, Cooler & Chandelier"
+        },
+        {
+          "url": "assets/refs/hero_brattle_square_florist/06_bsf_31_historic_day.jpg",
+          "label": "Historic 31 Brattle St Storefront Reference"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "52 Brattle Storefront",
+          "pos": [
+            0.15,
+            3.03,
+            18.092
+          ],
+          "target": [
+            0.0,
+            4.23,
+            4.092
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34",
+          "label": "3/4 Street Angle",
+          "pos": [
+            -7.8,
+            2.63,
+            14.892
+          ],
+          "target": [
+            0.35,
+            3.43,
+            3.092
+          ],
+          "slice": null
+        },
+        {
+          "id": "flowers",
+          "label": "Sidewalk 3D Flowers Close-Up",
+          "pos": [
+            -1.95,
+            1.52,
+            7.742
+          ],
+          "target": [
+            -2.45,
+            0.92,
+            4.812
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_cooler",
+          "label": "Walk-In 3-Door Floral Cooler",
+          "pos": [
+            -0.18,
+            1.9,
+            3.772
+          ],
+          "target": [
+            -0.2,
+            1.76,
+            -6.908
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_bench",
+          "label": "Workbench, Vases & Buckets",
+          "pos": [
+            -1.95,
+            1.92,
+            0.042
+          ],
+          "target": [
+            3.25,
+            1.5,
+            -4.458
+          ],
+          "slice": null
+        }
+      ]
+    },
+    {
+      "id": "hero_van_leeuwen_ice_cream",
+      "name": "Van Leeuwen Ice Cream \u00b7 1 Brattle Square, Space C2 (Standalone GSD Hero)",
+      "rank": 26,
+      "replaces": [],
+      "url": "assets/hero_studio/van_leeuwen_ice_cream.glb",
+      "filename": "van_leeuwen_ice_cream.glb",
+      "kb": 7549.5,
+      "subtitle": "5-Round Gemini 3.1 Pro Refined \u00b7 Blush-Pink Awnings, Fluted Sprinkle Wall, 24 Swirled 3D Tubs, Turbo Air Pint Freezer & 3 Digital Menus (0 Collisions)",
+      "default_slice_y": 4.2,
+      "highlights": [
+        "EXACT 1 BRATTLE SQUARE (SPACE C2) STOREFRONT: Warm precast limestone facade, dark speckled granite plinth, matte-black mullions, left glass entry door w/ curved brass pull, twin sloped pastel blush-pink fabric awnings & rounded pink fascia plaque w/ 3D white cursive 'Van Leeuwen' channel letters!",
+        "DIPPING CABINETS & TURBO AIR PINT FREEZER: Twin stainless LED-lit glass dipping cabinets displaying 24 sculpted swirled 3D dairy & vegan ice cream tubs behind pastel flavor decals, 3 horizontal digital menu screens & upright Turbo Air double glass-door pint freezer reading 'IF YOU HAVE A MOUTH, WE HAVE A FLAVOR' packed with rainbow-grouped labeled Van Leeuwen pints!",
+        "SIGNATURE PASTEL INTERIOR: Vertical stacked glossy pink subway tiles, 126-rib 3D fluted pink wainscoting & full-height feature wall w/ diagonal 3D pastel sprinkle bars and black cursive 'Van Leeuwen' sign, staggered white opal globe pendants, round bistro & communal wood tables w/ blonde stools & wall prints!"
+      ],
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_van_leeuwen_ice_cream/02_vli_gmaps_exterior.jpg",
+          "label": "Real 1 Brattle Square Exterior Storefront & Blush Awnings"
+        },
+        {
+          "url": "assets/refs/hero_van_leeuwen_ice_cream/04_vli_gmaps_dipping_cabinet.jpg",
+          "label": "Real Dipping Cabinets, Pink Subway Tile & 3 Digital Menus"
+        },
+        {
+          "url": "assets/refs/hero_van_leeuwen_ice_cream/06_vli_gmaps_pint_freezer.jpg",
+          "label": "Real Turbo Air Pint Freezer & Rainbow Pint Shelves"
+        },
+        {
+          "url": "assets/refs/hero_van_leeuwen_ice_cream/05_vli_gmaps_feature_wall_pendants.jpg",
+          "label": "Real Fluted Pink Sprinkle Feature Wall & Globe Pendants"
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "1 Brattle Sq Storefront",
+          "pos": [
+            -0.6,
+            3.17,
+            16.71
+          ],
+          "target": [
+            -0.1,
+            3.87,
+            3.61
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34",
+          "label": "3/4 Street Angle",
+          "pos": [
+            -6.4,
+            2.57,
+            11.91
+          ],
+          "target": [
+            0.2,
+            2.87,
+            3.51
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_dipping",
+          "label": "Dipping Cabinet & Menus",
+          "pos": [
+            1.65,
+            1.78,
+            0.41
+          ],
+          "target": [
+            -1.75,
+            1.78,
+            -4.09
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_freezer",
+          "label": "Turbo Air Pint Freezer",
+          "pos": [
+            2.98,
+            1.46,
+            -2.07
+          ],
+          "target": [
+            3.15,
+            1.4,
+            -5.44
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_feature",
+          "label": "Fluted Sprinkle Wall & Pendants",
+          "pos": [
+            0.55,
+            1.84,
+            2.46
+          ],
+          "target": [
+            4.65,
+            2.1,
+            -0.84
+          ],
+          "slice": null
         }
       ]
     }

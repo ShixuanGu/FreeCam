@@ -826,15 +826,23 @@
       "replaces": [],
       "url": "assets/hero_studio/components/harvard_triangle_corner.glb",
       "filename": "harvard_triangle_corner.glb",
-      "kb": 12877.8,
-      "subtitle": "Blender 5.3 Standalone GSD CAD Hero (R6 \u00b7 0 Collisions) \u00b7 Rebuilt 1:1 Chase Bank & sweetgreen, Read Block Flatiron Nose, SoBol, Comedy Studio, El Jefe's, Union Sq Donuts & Central Rock Gym Exterior!",
+      "kb": 15351.6,
+      "subtitle": "Blender 5.3 Standalone GSD CAD Hero (CRG R6 \u00b7 0 Collisions) \u00b7 Transparent 2F/3F Central Rock Gym (433 3D Holds, Volumes & Kilter Board) + All 1F Walk-In Shops & Read Block Flatiron Nose!",
       "default_slice_y": 4.4,
       "highlights": [
-        "REBUILT 1:1 CHASE BANK HARVARD SQUARE (9\u201311 JFK ST): Warm 2K speckled cream terrazzo floor clipped flush to Brattle St, 3 square white columns w/ charcoal kickplates, recessed linear LED ceiling troughs, 3 sculpted multi-part NCR SelfServ 80 ATMs w/ glowing 2K Chase touchscreens & privacy wings, 2 recessed blonde-oak teller alcoves w/ glass barriers & dual monitors, 2K cobalt-blue Chase feature wall, navy banquette, glass private banking office w/ ficus & blue-octagon awning cheek!",
-        "REBUILT 1:1 SWEETGREEN: Dark charcoal-stained oak make-line w/ 12 sculpted mounded Gastronorm salad bowls, open glass-front produce cooler stocked w/ 4 tiers of salad crates, 2K 'SIGNATURE SALADS | CUSTOM' menu board + 7 track spotlights, 2K 'PASSION x PURPOSE' white-plank wall under glossy forest-green enamel pendants, warm oak bench + 4 tables + black spindle-back Windsor chairs!",
-        "HISTORIC 4-STORY READ BLOCK FLATIRON NOSE & ALL 1F WALK-IN SHOPS: Verdigris copper dentil cornice, fluted granite Doric SoBol portico w/ 2K menu, Comedy Studio neon doors, through-block El Jefe's Taqueria (2K backlit menu, 24 Picante hot-sauce bottles, giant scorpion mural & Tolix stools), Union Square Donuts (dual-group La Marzocco espresso machine, speed-rack, 36 donuts & watercolor prints) & Central Rock Gym bronze X-diamond exterior + green sedum rooftop garden!"
+        "TRANSPARENT 2F/3F CENTRAL ROCK GYM BOULDERING ARENA (20 BRATTLE ST \u00b7 26.9K TRIS, 433 SCULPTED 3D HOLDS): Hollowed double-height hall behind crystal-clear JFK & Brattle curtain walls showing 28 gritty Walltopia textured panels (T-nut grid & chalk scuffs), 62 macro volume facets (octagonal domes, pyramids & smooth emerald curved volumes), glowing LED Kilter Board, purple CRG octagon decal & 433 individual sculpted 3D holds across 56 color-coded routes!",
+        "REBUILT 1:1 CHASE BANK & SWEETGREEN: Warm 2K terrazzo floor, 3 NCR SelfServ 80 ATMs, blonde-oak teller alcoves, cobalt feature wall & private glass office + sweetgreen charcoal-oak make-line, 12 salad bowls, produce cooler, 2K menus & PASSION x PURPOSE wall!",
+        "HISTORIC READ BLOCK FLATIRON NOSE & ALL 1F WALK-IN SHOPS: Verdigris copper cornice, fluted Doric SoBol portico, Comedy Studio neon doors, through-block El Jefe's Taqueria, Union Square Donuts (dual-group La Marzocco, speed-rack & 36 donuts) & rooftop sedum garden!"
       ],
       "ref_photos": [
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/04_crg_gmaps_int_overhang_windows.jpg",
+          "label": "Real Central Rock Gym Harvard Sq Bouldering Walls, Volumes & Windows"
+        },
+        {
+          "url": "assets/refs/hero_harvard_triangle_corner/03_crg_web_logo_walltopia_dome.jpg",
+          "label": "Real Central Rock Gym Octagon Logo, Walltopia Panels & Dome Volume"
+        },
         {
           "url": "assets/refs/hero_harvard_triangle_corner/01_tri_sv_nose.jpg",
           "label": "Real 1 JFK St Curved Read Block Flatiron Nose & Verdigris Cornice"
@@ -850,14 +858,6 @@
         {
           "url": "assets/refs/hero_harvard_triangle_corner/scout_step_70_shot_1.jpg",
           "label": "Real Harvard Square sweetgreen Interior: Charcoal Oak Line, Menu & PASSION x PURPOSE"
-        },
-        {
-          "url": "assets/refs/hero_harvard_triangle_corner/step_80_shot_1.jpg",
-          "label": "Real El Jefe's Taqueria Walk-In Counter, Salsa Line & Pendant Lamps"
-        },
-        {
-          "url": "assets/refs/hero_harvard_triangle_corner/step_82_shot_2.jpg",
-          "label": "Real Union Square Donuts Subway Tile, Watercolor Art, Speed-Rack & Donut Showcase"
         }
       ],
       "views": [
@@ -888,6 +888,66 @@
             -2.5,
             6.44,
             10.38
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_crg",
+          "label": "2F/3F Central Rock Gym Exterior",
+          "pos": [
+            -7.2,
+            8.34,
+            25.08
+          ],
+          "target": [
+            -7.2,
+            8.24,
+            6.98
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_crg",
+          "label": "Walk-In 2F/3F Central Rock Gym Bouldering",
+          "pos": [
+            -16.6,
+            7.34,
+            -2.22
+          ],
+          "target": [
+            -4.8,
+            8.09,
+            1.78
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_crg_holds",
+          "label": "CRG 3D Holds & Volumes Macro",
+          "pos": [
+            -10.9,
+            7.39,
+            9.43
+          ],
+          "target": [
+            -8.8,
+            8.44,
+            6.73
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_crg_br",
+          "label": "CRG Brattle St Exterior",
+          "pos": [
+            0.0,
+            8.44,
+            -20.42
+          ],
+          "target": [
+            -7.4,
+            8.24,
+            -4.42
           ],
           "slice": null
         },
