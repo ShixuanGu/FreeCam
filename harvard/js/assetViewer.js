@@ -260,12 +260,15 @@ class IndependentAssetStudio {
     }
 
     try {
+      const bust = `v=${Date.now()}`;
       const [heroResp, compResp] = await Promise.all([
-        fetch("assets/hero_studio/hero_manifest.json"),
-        fetch("assets/hero_studio/components_manifest.json").catch(() => null),
+        fetch(`assets/hero_studio/hero_manifest.json?${bust}`),
+        fetch(`assets/hero_studio/components_manifest.json?${bust}`).catch(() => null),
       ]);
       const heroManifest = (heroResp && heroResp.ok) ? await heroResp.json() : { hero_assets: [] };
       const compManifest = (compResp && compResp.ok) ? await compResp.json() : { component_assets: [] };
+      const manifestRev = heroManifest.build_rev || compManifest.build_rev || String(Date.now());
+      this.manifestRev = manifestRev;
       const manifest = { sculpted_lod_assets: [], buildings: [], city_agent_buildings: [] };
       const caManifest = { buildings: [] };
       this.studioMeta = {};
@@ -288,6 +291,9 @@ class IndependentAssetStudio {
           id: h.id,
           name: h.name,
           kind: "hero",
+          category: h.category || "building",
+          status: h.status || "ACTIVE",
+          build_rev: h.build_rev || manifestRev,
           isHero: true,
           url: h.url,
           filename: h.filename || `${h.id}.glb`,
@@ -308,21 +314,25 @@ class IndependentAssetStudio {
           ref_photos: c.ref_photos || [],
           views: c.views || [],
         };
-        componentItems.push({
+        items.push({
           id: c.id,
           name: c.name,
           kind: "component",
-          isHero: false,
+          category: c.category || "building",
+          status: c.status || "ACTIVE",
+          build_rev: c.build_rev || manifestRev,
+          isHero: true,
           isComponent: true,
           url: c.url,
           filename: c.filename || `${c.id}.glb`,
           kb: c.kb || 0,
           parts: 0,
           joints: 0,
-          rank: c.rank ?? 50,
-          subtitle: c.subtitle || "Block Component .GLB",
+          rank: (c.rank ?? 50) + 100,
+          subtitle: c.subtitle || "Standalone Building .GLB",
           hasInterior: true,
         });
+        componentItems.push(items[items.length - 1]);
       }
       this.componentCatalog = componentItems;
       // 1. Harvard Yard Sculpted Landmarks (filtered so Hero Studio versions cleanly supersede duplicates!)
@@ -378,8 +388,10 @@ class IndependentAssetStudio {
       this.catalog = items;
       const statsEl = document.getElementById("asset-stats");
       if (statsEl) {
-        const heroCount = items.filter((x) => x.isHero).length;
-        statsEl.textContent = `${heroCount} Curated Heroes · ${componentItems.length} Parts`;
+        const bCount = items.filter((x) => x.category === "building").length;
+        const blkCount = items.filter((x) => x.category === "block").length;
+        const lCount = items.filter((x) => x.category === "landmark").length;
+        statsEl.textContent = `${bCount} Buildings · ${blkCount} Blocks · ${lCount} Landmarks`;
       }
       this._renderCatalog();
 
@@ -394,7 +406,6 @@ class IndependentAssetStudio {
       }
       if (!initial) initial = items.find((x) => x.isHero) || items[0];
       if (initial) {
-        if (initial.isComponent) this.filterKind = "component";
         await this.loadAsset(initial.id, params.get("view") || null);
       }
 
@@ -409,12 +420,11 @@ class IndependentAssetStudio {
   _renderCatalog() {
     const listEl = document.getElementById("cat-list");
     const q = this.searchQuery.trim().toLowerCase();
-    const pool = this.filterKind === "component" ? (this.componentCatalog || []) : this.catalog;
-    const filtered = pool.filter((it) => {
+    const filtered = this.catalog.filter((it) => {
+      if (this.filterKind === "building" && it.category !== "building") return false;
+      if (this.filterKind === "block" && it.category !== "block") return false;
+      if (this.filterKind === "landmark" && it.category !== "landmark") return false;
       if (this.filterKind === "hero" && !it.isHero) return false;
-      if (this.filterKind === "flagship" && it.kind !== "flagship" && !it.isHero) return false;
-      if (this.filterKind === "sculpted" && !it.isSculpted && !String(it.id).includes("yard") && !String(it.id).includes("widener") && !String(it.id).includes("memorial")) return false;
-      if (this.filterKind === "ca" && !it.isCityAgent) return false;
       if (q && !(it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || it.subtitle.toLowerCase().includes(q))) {
         return false;
       }
@@ -423,8 +433,9 @@ class IndependentAssetStudio {
 
     listEl.innerHTML = filtered
       .map((it) => {
-        const badgeCls = it.isHero ? "hero" : (it.isComponent ? "flagship" : (it.kind === "flagship" ? "flagship" : (it.isSculpted ? "sculpted" : "ca")));
-        const badgeTxt = it.isHero ? "★ HERO" : (it.isComponent ? "PART" : (it.kind === "flagship" ? "★ PHOTO" : (it.isSculpted ? "YARD L6" : String(it.tier || "CA").toUpperCase())));
+        const isGold = it.status === "LOCKED_GOLD";
+        const badgeCls = isGold ? "flagship" : (it.category === "block" ? "hero" : (it.category === "landmark" ? "sculpted" : "ca"));
+        const badgeTxt = isGold ? "🔒 GOLD" : (it.category === "block" ? "BLOCK" : (it.category === "landmark" ? "LANDMARK" : "BLDG"));
         const activeCls = this.activeItem?.id === it.id ? " active" : "";
         return `
           <div class="cat-item${activeCls}" data-id="${it.id}">
@@ -471,7 +482,8 @@ class IndependentAssetStudio {
       this.activeJoints = [];
     }
 
-    const resp = await fetch(item.url);
+    const fetchUrl = `${item.url}${item.url.includes("?") ? "&" : "?"}v=${encodeURIComponent(item.build_rev || this.manifestRev || "1")}`;
+    const resp = await fetch(fetchUrl);
     if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ${item.url}`);
     const buf = await resp.arrayBuffer();
     const parsed = parseGLBToThreeGroup(
@@ -574,7 +586,7 @@ class IndependentAssetStudio {
         .map(
           (rp) => `
           <div class="ref-card" data-src="${rp.url}" data-cap="${rp.label}">
-            <img src="${rp.url}" alt="${rp.label}" loading="lazy" />
+            <img src="${rp.url}" alt="${rp.label}" />
             <div class="ref-cap">${rp.label}</div>
           </div>`
         )

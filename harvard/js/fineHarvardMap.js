@@ -561,6 +561,10 @@ const elLoader = document.getElementById("loader");
 const elStats = document.getElementById("stats-line");
 const elStreamBadge = document.getElementById("stream-badge");
 
+const MAP_ASSET_REV = "20261219r6";
+function withRev(u) {
+  return `${u}${u.includes("?") ? "&" : "?"}v=${MAP_ASSET_REV}`;
+}
 function getLOD1Url(spec) {
   if (spec.lod1) return spec.lod1;
   const stem = spec.glb.split("/").pop().replace(/\.glb$/i, "");
@@ -651,9 +655,9 @@ async function loadLOD1Exterior(spec) {
   let buf = null;
   let isFallbackHD = false;
   try {
-    let resp = await fetch(lod1Url);
+    let resp = await fetch(withRev(lod1Url));
     if (!resp.ok) {
-      resp = await fetch(spec.glb);
+      resp = await fetch(withRev(spec.glb));
       isFallbackHD = true;
     }
     if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${lod1Url} / ${spec.glb}`);
@@ -714,7 +718,7 @@ async function loadFineHero(spec) {
   if (loadedHeroes.has(spec.id) || loadingHeroes.has(spec.id)) return;
   loadingHeroes.add(spec.id);
   try {
-    const resp = await fetch(spec.glb);
+    const resp = await fetch(withRev(spec.glb));
     if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${spec.glb}`);
     const buf = await resp.arrayBuffer();
     const { group: glbGroup, triCount, gpuBytes } = parseGLBToThreeGroup(

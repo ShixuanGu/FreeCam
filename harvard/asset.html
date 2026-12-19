@@ -248,9 +248,9 @@
         <input id="cat-search" type="search" placeholder="Search Joe's Pizza, John Harvard, Coop…" autocomplete="off" />
         <div class="cat-filters">
           <button class="cf-btn active" data-filter="all">All</button>
-          <button class="cf-btn" data-filter="hero">★ Hero</button>
-          <button class="cf-btn" data-filter="sculpted">Yard</button>
-          <button class="cf-btn" data-filter="component" title="Show archived block sub-components">Parts</button>
+          <button class="cf-btn" data-filter="building">Buildings</button>
+          <button class="cf-btn" data-filter="block">Blocks</button>
+          <button class="cf-btn" data-filter="landmark">Landmarks</button>
         </div>
       </div>
       <div id="cat-list"></div>
@@ -293,6 +293,15 @@
         </label>
       </section>
 
+      <!-- Real Google Maps / Street View Reference Photos (Prominent Top Side-by-Side Comparison!) -->
+      <section class="sec-box" id="sec-refs" style="display:none;">
+        <div class="sec-title">
+          <span>Real Street View / Photo Reference</span>
+          <span style="color:var(--muted);font-weight:500;">Click to zoom</span>
+        </div>
+        <div id="ref-grid" class="ref-grid"></div>
+      </section>
+
       <!-- CityAgent Look Modes & Articulation -->
       <section class="sec-box" id="sec-cityagent">
         <div class="sec-title">
@@ -329,15 +338,6 @@
       <section class="sec-box" id="sec-highlights" style="display:none;">
         <div class="sec-title"><span>Modeled Unique Photo Details</span></div>
         <ul id="hi-list" class="hi-list"></ul>
-      </section>
-
-      <!-- Real Google Maps / Internet Reference Comparison -->
-      <section class="sec-box" id="sec-refs" style="display:none;">
-        <div class="sec-title">
-          <span>Real Google Maps / Photo Reference</span>
-          <span style="color:var(--muted);font-weight:500;">Click to zoom</span>
-        </div>
-        <div id="ref-grid" class="ref-grid"></div>
       </section>
     </aside>
   </div>
