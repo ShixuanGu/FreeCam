@@ -67,6 +67,7 @@
       white-space: nowrap; transition: all 0.15s;
     }
     .btn:hover { background: rgba(255,255,255,0.14); border-color: var(--border-hi); }
+    .btn:disabled { opacity: 0.36; cursor: default; pointer-events: none; }
     .btn.primary { background: rgba(77, 163, 255, 0.22); border-color: var(--accent); color: #e9f5ff; }
     .btn.primary:hover { background: rgba(77, 163, 255, 0.34); }
     .btn.active { background: var(--accent); border-color: var(--accent); color: #061120; }
@@ -108,7 +109,20 @@
     }
     .cat-item:hover { background: rgba(77, 163, 255, 0.11); border-color: rgba(77, 163, 255, 0.28); }
     .cat-item.active { background: rgba(77, 163, 255, 0.20); border-color: var(--accent); }
-    .cat-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cat-sec-hdr {
+      font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #8ebeff; padding: 7px 6px 3px; margin-top: 4px;
+      border-top: 1px solid rgba(132, 168, 222, 0.16);
+    }
+    .cat-sec-hdr:first-child { margin-top: 0; border-top: none; }
+    .cat-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .cat-name-wrap { display: flex; align-items: flex-start; min-width: 0; }
+    .cat-num {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10px; font-weight: 700; color: #8fc5ff;
+      background: rgba(77, 163, 255, 0.14); border: 1px solid rgba(77, 163, 255, 0.3);
+      border-radius: 4px; padding: 0 4px; margin-right: 5px; flex-shrink: 0;
+    }
     .cat-name { font-weight: 600; font-size: 11.5px; color: #eef5ff; line-height: 1.25; }
     .cat-badge {
       font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; flex-shrink: 0;
@@ -280,6 +294,8 @@
     <div class="tb-left">
       <a class="back-link" href="index.html">← Full Harvard Square</a>
       <button id="btn-toggle-cat" class="btn small active" title="Toggle Asset Catalog">Catalog</button>
+      <button id="btn-prev-asset" class="btn small" title="Previous asset in evaluation list ([)">◀</button>
+      <button id="btn-next-asset" class="btn small" title="Next asset in evaluation list (])">▶</button>
       <div id="asset-title-wrap">
         <div id="asset-title">Independent 3D Asset &amp; Interior Studio</div>
         <div id="asset-subtitle">Loading Harvard Square &amp; Harvard Yard catalog…</div>
@@ -299,11 +315,11 @@
     <!-- Left Catalog Sidebar -->
     <aside id="catalog-panel">
       <div class="cat-header">
-        <input id="cat-search" type="search" placeholder="Search Joe's Pizza, John Harvard, Coop…" autocomplete="off" />
+        <input id="cat-search" type="search" placeholder="Search #1–#46, Joe's Pizza, Coop…" autocomplete="off" />
         <div class="cat-filters">
           <button class="cf-btn active" data-filter="all">All</button>
-          <button class="cf-btn" data-filter="building">Buildings</button>
           <button class="cf-btn" data-filter="block">Blocks</button>
+          <button class="cf-btn" data-filter="building">Buildings</button>
           <button class="cf-btn" data-filter="landmark">Landmarks</button>
         </div>
       </div>
@@ -447,6 +463,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/assetViewer.js"></script>
+  <script type="module" src="js/assetViewer.js?v=20261219_order46"></script>
 </body>
 </html>

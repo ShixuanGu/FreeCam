@@ -19,6 +19,95 @@ import { applyMacroWeathering } from "./macroWeathering.js";
 import { CityAgentLookController, CITY_AGENT_SEMANTICS } from "./cityAgentLook.js";
 import { mountContributePhotoUI } from "./photoVerifier.js";
 
+const REVIEW_SECTIONS = [
+  {
+    key: "A",
+    title: "A. Multi-Building Blocks",
+    ids: [
+      "hero_abbot_coop_block",
+      "hero_harvard_sq_3blocks",
+      "hero_arrow_st_block",
+      "hero_brattle_block",
+    ],
+  },
+  {
+    key: "B",
+    title: "B. Pipeline V2 & 20R Storefronts",
+    ids: [
+      "hero_jp_licks_gnomon",
+      "hero_leavitt_peirce",
+      "hero_warby_parker",
+      "hero_zinnekens_1154",
+      "hero_blank_street_coffee",
+      "hero_le_macaron_pastries",
+      "hero_the_friendly_toast",
+      "hero_hokkaido_ramen_santouka",
+      "hero_blue_bottle_coffee",
+      "hero_zinnia_jewelry",
+      "hero_petali_flowers",
+    ],
+  },
+  {
+    key: "C",
+    title: "C. Earlier Standalone Storefronts",
+    ids: [
+      "hero_brattle_square_florist",
+      "hero_van_leeuwen_ice_cream",
+      "hero_tatte_bakery",
+      "hero_harvard_mbta_plaza",
+      "hero_harvard_book_store",
+      "hero_out_of_town_news",
+    ],
+  },
+  {
+    key: "D",
+    title: "D. Block Sub-Components",
+    ids: [
+      "hero_harvard_triangle_corner",
+      "hero_the_garage_tasty_burger",
+      "hero_harvard_coop",
+      "hero_russell_house_tavern",
+      "hero_cvs_pharmacy",
+      "hero_brattle_theatre",
+      "hero_faro_cafe",
+      "hero_cardullos",
+      "hero_topdrawer",
+      "hero_ben_jerrys_37jfk",
+      "hero_capital_one_cafe",
+      "hero_palmer_bofa",
+      "hero_garage_annex_30jfk",
+      "hero_charles_schwab_1426",
+      "hero_berryline",
+      "hero_one_brattle_optical",
+      "hero_alden_harlow",
+    ],
+  },
+  {
+    key: "E",
+    title: "E. Harvard Landmarks",
+    ids: [
+      "hero_harvard_sec",
+      "hero_john_harvard_yard",
+      "hero_widener_library",
+      "hero_harvard_lampoon",
+      "hero_memorial_church",
+      "hero_weeks_footbridge",
+      "hero_weld_boathouse",
+      "hero_anderson_bridge",
+    ],
+  },
+];
+
+const REVIEW_ORDER_MAP = new Map();
+{
+  let idx = 1;
+  for (const sec of REVIEW_SECTIONS) {
+    for (const id of sec.ids) {
+      REVIEW_ORDER_MAP.set(id, { num: idx++, sectionKey: sec.key, sectionTitle: sec.title });
+    }
+  }
+}
+
 function buildStudioEnvMap(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
@@ -389,14 +478,24 @@ class IndependentAssetStudio {
         });
       }
 
-      items.sort((a, b) => (a.rank - b.rank) || a.name.localeCompare(b.name));
+      for (const it of items) {
+        const reviewMeta = REVIEW_ORDER_MAP.get(it.id);
+        it.reviewNum = reviewMeta ? reviewMeta.num : null;
+        it.reviewSectionKey = reviewMeta ? reviewMeta.sectionKey : "Z";
+        it.reviewSectionTitle = reviewMeta ? reviewMeta.sectionTitle : "Other Local Assets";
+      }
+      items.sort((a, b) => {
+        const ra = a.reviewNum ?? (1000 + a.rank);
+        const rb = b.reviewNum ?? (1000 + b.rank);
+        return (ra - rb) || a.name.localeCompare(b.name);
+      });
       this.catalog = items;
       const statsEl = document.getElementById("asset-stats");
       if (statsEl) {
         const bCount = items.filter((x) => x.category === "building").length;
         const blkCount = items.filter((x) => x.category === "block").length;
         const lCount = items.filter((x) => x.category === "landmark").length;
-        statsEl.textContent = `${bCount} Buildings · ${blkCount} Blocks · ${lCount} Landmarks`;
+        statsEl.textContent = `${blkCount} Blocks · ${bCount} Buildings · ${lCount} Landmarks`;
       }
       this._renderCatalog();
 
@@ -422,40 +521,101 @@ class IndependentAssetStudio {
     }
   }
 
-  _renderCatalog() {
-    const listEl = document.getElementById("cat-list");
+  _getFilteredCatalog() {
     const q = this.searchQuery.trim().toLowerCase();
-    const filtered = this.catalog.filter((it) => {
+    return this.catalog.filter((it) => {
       if (this.filterKind === "building" && it.category !== "building") return false;
       if (this.filterKind === "block" && it.category !== "block") return false;
       if (this.filterKind === "landmark" && it.category !== "landmark") return false;
       if (this.filterKind === "hero" && !it.isHero) return false;
-      if (q && !(it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || it.subtitle.toLowerCase().includes(q))) {
-        return false;
+      if (q) {
+        const numStr = it.reviewNum != null ? `#${it.reviewNum} ${it.reviewNum}` : "";
+        const hit = it.name.toLowerCase().includes(q)
+          || it.id.toLowerCase().includes(q)
+          || it.subtitle.toLowerCase().includes(q)
+          || (numStr && (q === `#${it.reviewNum}` || q === `${it.reviewNum}` || numStr.includes(q)));
+        if (!hit) return false;
       }
       return true;
     });
+  }
 
-    listEl.innerHTML = filtered
-      .map((it) => {
-        const isGold = it.status === "LOCKED_GOLD";
-        const badgeCls = isGold ? "flagship" : (it.category === "block" ? "hero" : (it.category === "landmark" ? "sculpted" : "ca"));
-        const badgeTxt = isGold ? "🔒 GOLD" : (it.category === "block" ? "BLOCK" : (it.category === "landmark" ? "LANDMARK" : "BLDG"));
-        const activeCls = this.activeItem?.id === it.id ? " active" : "";
-        return `
+  _syncStepButtons() {
+    const prevBtn = document.getElementById("btn-prev-asset");
+    const nextBtn = document.getElementById("btn-next-asset");
+    if (!prevBtn || !nextBtn) return;
+    const filtered = this._getFilteredCatalog();
+    const list = filtered.some((x) => x.id === this.activeItem?.id) ? filtered : this.catalog;
+    const idx = list.findIndex((x) => x.id === this.activeItem?.id);
+    if (idx < 0 || list.length === 0) {
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      return;
+    }
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= list.length - 1;
+    const prevIt = list[idx - 1];
+    const nextIt = list[idx + 1];
+    prevBtn.title = prevIt
+      ? `Previous: ${prevIt.reviewNum != null ? `#${prevIt.reviewNum} ` : ""}${prevIt.name} ([)`
+      : "At first asset";
+    nextBtn.title = nextIt
+      ? `Next: ${nextIt.reviewNum != null ? `#${nextIt.reviewNum} ` : ""}${nextIt.name} (])`
+      : "At last asset";
+  }
+
+  stepAsset(delta) {
+    const filtered = this._getFilteredCatalog();
+    const list = filtered.some((x) => x.id === this.activeItem?.id) ? filtered : this.catalog;
+    if (!list.length) return;
+    const idx = list.findIndex((x) => x.id === this.activeItem?.id);
+    const targetIdx = idx < 0 ? 0 : Math.max(0, Math.min(list.length - 1, idx + delta));
+    if (targetIdx === idx && idx >= 0) return;
+    this.loadAsset(list[targetIdx].id);
+  }
+
+  _renderCatalog() {
+    const listEl = document.getElementById("cat-list");
+    const filtered = this._getFilteredCatalog();
+
+    const secCounts = new Map();
+    for (const it of filtered) {
+      const k = it.reviewSectionTitle || "Other Local Assets";
+      secCounts.set(k, (secCounts.get(k) || 0) + 1);
+    }
+
+    const parts = [];
+    let lastSec = null;
+    for (const it of filtered) {
+      const secTitle = it.reviewSectionTitle || "Other Local Assets";
+      if (secTitle !== lastSec) {
+        parts.push(`<div class="cat-sec-hdr">${this._escHtml(secTitle)} (${secCounts.get(secTitle)})</div>`);
+        lastSec = secTitle;
+      }
+      const isGold = it.status === "LOCKED_GOLD";
+      const badgeCls = isGold ? "flagship" : (it.category === "block" ? "hero" : (it.category === "landmark" ? "sculpted" : "ca"));
+      const badgeTxt = isGold ? "🔒 GOLD" : (it.category === "block" ? "BLOCK" : (it.category === "landmark" ? "LANDMARK" : "BLDG"));
+      const activeCls = this.activeItem?.id === it.id ? " active" : "";
+      const numBadge = it.reviewNum != null ? `<span class="cat-num">#${it.reviewNum}</span>` : "";
+      parts.push(`
           <div class="cat-item${activeCls}" data-id="${it.id}">
             <div class="cat-item-top">
-              <div class="cat-name">${it.name}</div>
+              <div class="cat-name-wrap">
+                ${numBadge}
+                <div class="cat-name">${this._escHtml(it.name)}</div>
+              </div>
               <span class="cat-badge ${badgeCls}">${badgeTxt}</span>
             </div>
-            <div class="cat-sub">${it.kb ? `${Math.round(it.kb)} KB` : ""}${it.joints ? ` · ${it.joints} joints` : ""} · ${it.subtitle}</div>
-          </div>`;
-      })
-      .join("");
+            <div class="cat-sub">${it.kb ? `${Math.round(it.kb)} KB` : ""}${it.joints ? ` · ${it.joints} joints` : ""} · ${this._escHtml(it.subtitle)}</div>
+          </div>`);
+    }
+    listEl.innerHTML = parts.join("");
 
     listEl.querySelectorAll(".cat-item").forEach((el) => {
       el.addEventListener("click", () => this.loadAsset(el.dataset.id));
     });
+    listEl.querySelector(".cat-item.active")?.scrollIntoView({ block: "nearest" });
+    this._syncStepButtons();
   }
 
   async loadAsset(assetId, initialViewId = null) {
@@ -475,7 +635,8 @@ class IndependentAssetStudio {
     loader.classList.remove("hidden");
     loaderMsg.textContent = `Loading ${item.name} (${item.filename})…`;
 
-    document.getElementById("asset-title").textContent = item.name;
+    document.getElementById("asset-title").textContent =
+      item.reviewNum != null ? `#${item.reviewNum} · ${item.name}` : item.name;
     document.getElementById("asset-subtitle").textContent = item.subtitle;
     const dl = document.getElementById("btn-download");
     dl.href = item.url;
@@ -841,7 +1002,7 @@ class IndependentAssetStudio {
       });
       if (!matching.length) continue;
       totAssets++;
-      rows.push(`<tr class="asset-grp"><td colspan="6">${this._escHtml(it.name)} <span style="color:#89b8ff;font-weight:500;">(${this._escHtml(it.id)} · ${String(it.category || "building").toUpperCase()} · ${matching.length} shown)</span></td></tr>`);
+      rows.push(`<tr class="asset-grp"><td colspan="6">${it.reviewNum != null ? `#${it.reviewNum} · ` : ""}${this._escHtml(it.name)} <span style="color:#89b8ff;font-weight:500;">(${this._escHtml(it.id)} · ${String(it.category || "building").toUpperCase()} · ${matching.length} shown)</span></td></tr>`);
       for (const rp of matching) {
         totPh++;
         if (rp.view_type === "interior") totInt++; else totExt++;
@@ -883,6 +1044,8 @@ class IndependentAssetStudio {
       e.currentTarget.classList.toggle("active", !p.classList.contains("collapsed"));
       setTimeout(() => this._resize(), 220);
     });
+    document.getElementById("btn-prev-asset")?.addEventListener("click", () => this.stepAsset(-1));
+    document.getElementById("btn-next-asset")?.addEventListener("click", () => this.stepAsset(1));
     document.getElementById("btn-toggle-insp").addEventListener("click", (e) => {
       const p = document.getElementById("inspector-panel");
       p.classList.toggle("collapsed");
@@ -1083,6 +1246,14 @@ class IndependentAssetStudio {
 
     window.addEventListener("keydown", (e) => {
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === "[") {
+        this.stepAsset(-1);
+        return;
+      }
+      if (e.key === "]") {
+        this.stepAsset(1);
+        return;
+      }
       this.keys.add(e.key.toLowerCase());
     });
     window.addEventListener("keyup", (e) => this.keys.delete(e.key.toLowerCase()));
@@ -1157,6 +1328,7 @@ class IndependentAssetStudio {
       setArticulation: (q) => this.setArticulation(q),
       flyTo: (p, t) => this.flyTo(p, t, 0),
       getCatalogCount: () => this.catalog.length,
+      getCatalogOrder: () => this.catalog.map((x) => ({ num: x.reviewNum, id: x.id, section: x.reviewSectionKey })),
       getActive: () => ({
         id: this.activeItem?.id,
         name: this.activeItem?.name,
