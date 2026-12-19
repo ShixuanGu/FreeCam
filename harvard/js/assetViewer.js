@@ -73,6 +73,11 @@ class IndependentAssetStudio {
     this.activeSize = new THREE.Vector3(20, 12, 20);
     this.pbrCache = {};
     this.filterKind = "all";
+    this.refFilter = "all";
+    this.activeRefPhotos = [];
+    this.auditCatFilter = "all";
+    this.auditStFilter = "all";
+    this.auditSearch = "";
     this.searchQuery = "";
 
     // Camera & Orbit state
@@ -579,21 +584,11 @@ class IndependentAssetStudio {
     }
 
     const refSec = document.getElementById("sec-refs");
-    const refGrid = document.getElementById("ref-grid");
-    if (meta.ref_photos && meta.ref_photos.length) {
+    this.activeRefPhotos = meta.ref_photos || [];
+    this.refFilter = "all";
+    if (this.activeRefPhotos.length) {
       refSec.style.display = "block";
-      refGrid.innerHTML = meta.ref_photos
-        .map(
-          (rp) => `
-          <div class="ref-card" data-src="${rp.url}" data-cap="${rp.label}">
-            <img src="${rp.url}" alt="${rp.label}" />
-            <div class="ref-cap">${rp.label}</div>
-          </div>`
-        )
-        .join("");
-      refGrid.querySelectorAll(".ref-card").forEach((c) => {
-        c.addEventListener("click", () => this._openLightbox(c.dataset.src, c.dataset.cap));
-      });
+      this._renderRefCards();
     } else {
       refSec.style.display = "none";
     }
@@ -767,9 +762,117 @@ class IndependentAssetStudio {
     this.markShadowDirty();
   }
 
-  _openLightbox(src, cap) {
+  _refBadgeMeta(status) {
+    const s = String(status || "COLLAGE_REVIEW").toUpperCase();
+    if (s === "VALID_CURRENT") return { cls: "valid", txt: "✓ VALID" };
+    if (s === "OUTDATED") return { cls: "outdated", txt: "⚠ OUTDATED" };
+    if (s === "WRONG_BUILDING") return { cls: "wrong", txt: "✕ WRONG TARGET" };
+    return { cls: "review", txt: "ℹ REVIEW" };
+  }
+
+  _escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  _renderRefCards() {
+    const refGrid = document.getElementById("ref-grid");
+    const all = this.activeRefPhotos || [];
+    const extCnt = all.filter((r) => r.view_type === "exterior").length;
+    const intCnt = all.filter((r) => r.view_type === "interior").length;
+    const tabs = document.querySelectorAll("#ref-tabs .ref-tab");
+    tabs.forEach((t) => {
+      const k = t.dataset.rf;
+      if (k === "all") t.textContent = `All (${all.length})`;
+      else if (k === "exterior") t.textContent = `Exterior (${extCnt})`;
+      else if (k === "interior") t.textContent = `Interior (${intCnt})`;
+      t.classList.toggle("active", k === this.refFilter);
+    });
+    const list = all.filter((r) => this.refFilter === "all" || r.view_type === this.refFilter);
+    refGrid.innerHTML = list.length
+      ? list
+          .map((rp) => {
+            const bm = this._refBadgeMeta(rp.validity_status);
+            const vt = rp.view_type === "interior" ? "int" : "ext";
+            const vtTxt = vt === "int" ? "INTERIOR" : "EXTERIOR";
+            const note = rp.annotation_note || "";
+            const era = rp.estimated_era || "";
+            return `
+            <div class="ref-card" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt} · ${era}] ${note}`)}">
+              <div class="ref-card-meta">
+                <span class="r-pill ${vt}">${vtTxt}</span>
+                <span class="r-pill ${bm.cls}">${bm.txt}</span>
+                <span class="r-era">${this._escHtml(era)}</span>
+              </div>
+              <img src="${this._escHtml(rp.url)}" alt="${this._escHtml(rp.label)}" />
+              <div class="ref-cap">${this._escHtml(rp.label)}</div>
+              ${note ? `<div class="ref-note">${this._escHtml(note)}</div>` : ""}
+            </div>`;
+          })
+          .join("")
+      : `<div style="font-size:10.5px;color:#8ea6c7;padding:8px 2px;">No ${this.refFilter} reference photos assigned to this asset yet.</div>`;
+    refGrid.querySelectorAll(".ref-card").forEach((c) => {
+      c.addEventListener("click", () => this._openLightbox(c.dataset.src, c.dataset.cap, c.dataset.note));
+    });
+  }
+
+  _renderAuditModal() {
+    const tbody = document.getElementById("audit-tbody");
+    const statsEl = document.getElementById("audit-stats");
+    const q = this.auditSearch.trim().toLowerCase();
+    let totAssets = 0, totPh = 0, totExt = 0, totInt = 0, totVal = 0, totFlag = 0;
+    const rows = [];
+    for (const it of this.catalog || []) {
+      if (this.auditCatFilter !== "all" && it.category !== this.auditCatFilter) continue;
+      const meta = this.studioMeta[it.id] || {};
+      const rps = meta.ref_photos || [];
+      const matching = rps.filter((rp) => {
+        const isValid = rp.validity_status === "VALID_CURRENT" && rp.matches_target !== false;
+        if (this.auditStFilter === "valid" && !isValid) return false;
+        if (this.auditStFilter === "flagged" && isValid) return false;
+        if (q) {
+          const hay = `${it.name} ${it.id} ${rp.label} ${rp.annotation_note} ${rp.validity_status} ${rp.view_type}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (!matching.length) continue;
+      totAssets++;
+      rows.push(`<tr class="asset-grp"><td colspan="6">${this._escHtml(it.name)} <span style="color:#89b8ff;font-weight:500;">(${this._escHtml(it.id)} · ${String(it.category || "building").toUpperCase()} · ${matching.length} shown)</span></td></tr>`);
+      for (const rp of matching) {
+        totPh++;
+        if (rp.view_type === "interior") totInt++; else totExt++;
+        const isValid = rp.validity_status === "VALID_CURRENT" && rp.matches_target !== false;
+        if (isValid) totVal++; else totFlag++;
+        const bm = this._refBadgeMeta(rp.validity_status);
+        const vt = rp.view_type === "interior" ? "int" : "ext";
+        const vtTxt = vt === "int" ? "INTERIOR" : "EXTERIOR";
+        rows.push(`
+          <tr>
+            <td><img class="audit-thumb" src="${this._escHtml(rp.url)}" alt="" data-src="${this._escHtml(rp.url)}" data-cap="${this._escHtml(rp.label)}" data-note="${this._escHtml(`[${vtTxt} · ${bm.txt}] ${rp.annotation_note || ""}`)}" /></td>
+            <td><strong>${this._escHtml(rp.label)}</strong><div style="font-size:9.5px;color:#8ba3c4;">${this._escHtml(rp.url)}</div></td>
+            <td><span class="r-pill ${vt}">${vtTxt}</span></td>
+            <td><span class="r-pill ${bm.cls}">${bm.txt}</span></td>
+            <td style="font-size:10px;color:#a9c1df;">${this._escHtml(rp.estimated_era || "")}</td>
+            <td style="line-height:1.35;">${this._escHtml(rp.annotation_note || "")}</td>
+          </tr>`);
+      }
+    }
+    statsEl.innerHTML = `<span><b>${totAssets}</b> assets</span><span><b>${totPh}</b> photos (${totExt} ext / ${totInt} int)</span><span style="color:#8ff8ce;"><b>${totVal}</b> valid</span><span style="color:#fcd381;"><b>${totFlag}</b> flagged</span>`;
+    tbody.innerHTML = rows.join("") || `<tr><td colspan="6" style="padding:18px;text-align:center;color:#8ea6c7;">No matching reference photos.</td></tr>`;
+    tbody.querySelectorAll(".audit-thumb").forEach((img) => {
+      img.addEventListener("click", () => this._openLightbox(img.dataset.src, img.dataset.cap, img.dataset.note));
+    });
+  }
+
+  _openLightbox(src, cap, note) {
     document.getElementById("lightbox-img").src = src;
     document.getElementById("lightbox-cap").textContent = cap || "";
+    const nEl = document.getElementById("lightbox-note");
+    if (nEl) nEl.textContent = note || "";
     document.getElementById("lightbox").classList.add("open");
   }
 
@@ -852,6 +955,39 @@ class IndependentAssetStudio {
 
     document.getElementById("lightbox").addEventListener("click", () => {
       document.getElementById("lightbox").classList.remove("open");
+    });
+
+    document.querySelectorAll("#ref-tabs .ref-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        this.refFilter = b.dataset.rf;
+        this._renderRefCards();
+      });
+    });
+
+    const aModal = document.getElementById("audit-modal");
+    document.getElementById("btn-audit-table")?.addEventListener("click", () => {
+      this._renderAuditModal();
+      aModal.classList.add("open");
+    });
+    document.getElementById("btn-close-audit")?.addEventListener("click", () => aModal.classList.remove("open"));
+    aModal?.addEventListener("click", (e) => { if (e.target === aModal) aModal.classList.remove("open"); });
+    document.querySelectorAll(".audit-cat-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        this.auditCatFilter = b.dataset.acat;
+        document.querySelectorAll(".audit-cat-btn").forEach((x) => x.classList.toggle("active", x === b));
+        this._renderAuditModal();
+      });
+    });
+    document.querySelectorAll(".audit-st-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        this.auditStFilter = b.dataset.ast;
+        document.querySelectorAll(".audit-st-btn").forEach((x) => x.classList.toggle("active", x === b));
+        this._renderAuditModal();
+      });
+    });
+    document.getElementById("audit-search")?.addEventListener("input", (e) => {
+      this.auditSearch = e.target.value || "";
+      this._renderAuditModal();
     });
   }
 

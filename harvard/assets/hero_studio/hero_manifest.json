@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219035947",
+  "build_rev": "20261219050250",
   "hero_assets": [
     {
       "id": "hero_harvard_sec",
@@ -7,7 +7,7 @@
       "rank": 0,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797584414",
+      "build_rev": "20261219050250-1797584414",
       "tris": 921812,
       "replaces": [],
       "url": "assets/hero_studio/harvard_sec.glb",
@@ -20,22 +20,69 @@
         "10-ROUND MATCHED-PAIR GEMINI 3.1 PRO REFINED: Tuned directly against official Behnisch ArchDaily exterior & atrium photography (`SEC-14`, `SEC-01`, `SEC-06`) across 921k+ triangles and 50 material textures (`<= 80 MB`).",
         "INTERACTIVE 6-FLOOR INTERIOR Z-CUTAWAY: Slide Z-cutaway down floor-by-floor to inspect Winokur Auditorium, REEF Makerspace, L1 Main & West Atria, L2 Library Commons, and L3\u2013L6 faculty offices & wet/dry labs."
       ],
+      "ref_summary": {
+        "total": 4,
+        "exterior": 2,
+        "interior": 2,
+        "valid": 4,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_harvard_sec/SEC-14_ad_ext_360_plates_corners.jpg",
-          "label": "Official Behnisch South Courtyard & Hydroformed Steel Screens Reference"
+          "label": "Official Behnisch South Courtyard & Hydroformed Steel Screens Reference",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Clear aerial exterior view showcasing the SEC's signature hydroformed stainless-steel screens and stepped green terraces.",
+          "architectural_cues": [
+            "hydroformed stainless-steel screens",
+            "stepped green terraces",
+            "glass facade"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_sec/SEC-01_main_atrium_stairs_up.jpg",
-          "label": "Main Atrium Open Crisscross Staircases & Oculi Skylights Reference"
+          "label": "Main Atrium Open Crisscross Staircases & Oculi Skylights Reference",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Interior upward shot capturing the complex crisscross staircases and circular oculi skylights of the main atrium.",
+          "architectural_cues": [
+            "crisscross staircases",
+            "circular oculi skylights",
+            "slatted ceiling panels"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_sec/SEC-06_west_atrium_crisscross.jpg",
-          "label": "West Atrium Acoustic Curtains & Multi-Story Glass Reference"
+          "label": "West Atrium Acoustic Curtains & Multi-Story Glass Reference",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Interior view of the west atrium highlighting the multi-story glass partitions and vibrant acoustic curtains.",
+          "architectural_cues": [
+            "colorful acoustic curtains",
+            "multi-story glass partitions",
+            "crisscross walkways"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_sec/gate_02_south_ad_aerial.jpg",
-          "label": "South Courtyard & Podium Terraces Reference"
+          "label": "South Courtyard & Podium Terraces Reference",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Duplicate aerial exterior view providing a comprehensive look at the south courtyard, podium terraces, and steel screens.",
+          "architectural_cues": [
+            "hydroformed stainless-steel screens",
+            "stepped green terraces",
+            "south courtyard landscaping"
+          ]
         }
       ],
       "views": [
@@ -122,7 +169,7 @@
       "rank": 1,
       "category": "block",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662907",
+      "build_rev": "20261219050250-1797662907",
       "tris": 1586501,
       "replaces": [],
       "url": "assets/hero_studio/harvard_sq_3blocks.glb",
@@ -134,26 +181,84 @@
         "EXACT 252-SEGMENT OSM STREET NETWORK & 20-ROUND GEMINI ALIGNMENT (`0.00 m` ROAD ENCROACHMENT): Mass Ave, Brattle St, JFK St, Mt Auburn St, Church St, Palmer St & Dunster St with herringbone sidewalks & crosswalks.",
         "2024\u20132026 STREET VIEW VERIFIED TENANTS (ZERO STARBUCKS): Block 1 Abbot/Joe's Pizza/Coop across Brattle & Mass Ave from Block 2 (Central Rock, El Jefe's, Chase, Union Sq Donuts, 25 JFK Map Doors, sweetgreen, Ben & Jerry's) & Block 3 (Visitor Dome, Barrel-Vault Red Line, Cambridge Savings, Le Macaron, Blank Street Coffee, Harvard Shop, 2F CVS, Russell House, Capital One, The Garage & Tasty Burger)."
       ],
+      "ref_summary": {
+        "total": 5,
+        "exterior": 5,
+        "interior": 0,
+        "valid": 5,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_harvard_sq_3blocks/master_layout_map_2k.jpg",
-          "label": "2D Polygon Master Map & Per-Edge Orientation Layout"
+          "label": "2D Polygon Master Map & Per-Edge Orientation Layout",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "2D polygon master map showing the layout and orientation of the 3-block area in Harvard Square.",
+          "architectural_cues": [
+            "polygon map",
+            "street layout",
+            "building footprints"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_sq_3blocks/bev_overlay_check.jpg",
-          "label": "3-Block BEV Footprint Alignment Verification (IoU >= 0.91)"
+          "label": "3-Block BEV Footprint Alignment Verification (IoU >= 0.91)",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Bird's-eye view overlay verifying the footprint alignment of the 3-block area.",
+          "architectural_cues": [
+            "aerial view",
+            "building footprints",
+            "street layout"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_sq_3blocks/step_10.jpg",
-          "label": "Sep 2026 Street View 1374\u20131380 Mass Ave & MBTA Plaza"
+          "label": "Sep 2026 Street View 1374\u20131380 Mass Ave & MBTA Plaza",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Street view showing the exterior of Le Macaron and Blank Street Coffee at 1380 Mass Ave.",
+          "architectural_cues": [
+            "stone facade",
+            "large storefront windows",
+            "blade signs"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_sq_3blocks/step_34.jpg",
-          "label": "Sep 2026 36\u201340 JFK The Garage & Tasty Burger"
+          "label": "Sep 2026 36\u201340 JFK The Garage & Tasty Burger",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Street view showing the exterior of The Garage and Tasty Burger at 36-40 JFK St.",
+          "architectural_cues": [
+            "red brick facade",
+            "neon sign",
+            "storefront windows"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_sq_3blocks/step_53.jpg",
-          "label": "Sep 2026 1 JFK Curved Corner"
+          "label": "Sep 2026 1 JFK Curved Corner",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Street view showing the curved corner building at 1 JFK St with large windows.",
+          "architectural_cues": [
+            "curved corner",
+            "stone base",
+            "red brick upper facade",
+            "large windows"
+          ]
         }
       ],
       "views": [
@@ -225,7 +330,7 @@
       "rank": 2,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662193",
+      "build_rev": "20261219050250-1797662193",
       "tris": 42920,
       "replaces": [],
       "url": "assets/hero_studio/harvard_mbta_plaza.glb",
@@ -238,18 +343,56 @@
         "MIRROR-POLISHED COPPER ELEVATOR W/ RED-BRICK & GRANITE DRUM BASE: Overhanging copper canopy w/ LED soffit, glass cab & 3D newspaper dispenser boxes.",
         "1374\u20131380 MASS AVE 2026 TENANTS (ZERO STARBUCKS): Limestone + brick-pilaster upper stories above Cambridge Savings Bank, Le Macaron French Pastries (angled rainbow macaron showcase), Blank Street Coffee (mint espresso bar, menu & sidewalk A-frame), and The Harvard Shop (vintage map mural & hoodie racks)."
       ],
+      "ref_summary": {
+        "total": 3,
+        "exterior": 3,
+        "interior": 0,
+        "valid": 3,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_harvard_mbta_plaza/step_10.jpg",
-          "label": "Sep 2026 Street View 1374\u20131380 Mass Ave (Le Macaron, Blank Street, Harvard Shop)"
+          "label": "Sep 2026 Street View 1374\u20131380 Mass Ave (Le Macaron, Blank Street, Harvard Shop)",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear street view showing the current storefronts of Le Macaron, Blank Street Coffee, and the Harvard Shop at 1380 Mass Ave.",
+          "architectural_cues": [
+            "large glass windows",
+            "blade signs",
+            "stone facade"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_mbta_plaza/step_12.jpg",
-          "label": "Sep 2026 Curved Steel-and-Glass MBTA Barrel-Vault Canopy & Copper Elevator"
+          "label": "Sep 2026 Curved Steel-and-Glass MBTA Barrel-Vault Canopy & Copper Elevator",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Shows the curved steel-and-glass MBTA entrance canopy and the adjacent copper-clad elevator structure.",
+          "architectural_cues": [
+            "curved glass canopy",
+            "copper elevator structure",
+            "brick base",
+            "MBTA T logo"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_mbta_plaza/step_8.jpg",
-          "label": "Sep 2026 1380 Mass Ave Storefront Context"
+          "label": "Sep 2026 1380 Mass Ave Storefront Context",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Near-duplicate view of the current storefronts at 1380 Mass Ave, confirming the presence of Le Macaron and Blank Street Coffee.",
+          "architectural_cues": [
+            "large glass windows",
+            "blade signs",
+            "stone facade"
+          ]
         }
       ],
       "views": [
@@ -321,7 +464,7 @@
       "rank": 3,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797667899",
+      "build_rev": "20261219050250-1797667899",
       "tris": 136010,
       "replaces": [],
       "url": "assets/hero_studio/le_macaron_pastries.glb",
@@ -334,26 +477,82 @@
         "90+ SCULPTED FRENCH MACARONS & JUMBO PASTRIES: Refrigerated glass showcase packed with ruffled Pastel macarons, 4 hero jumbo pastries (matcha/coral raspberry, tiramisu, funfetti birthday cake on lace doilies), pink satin-bow gift boxes, \u00e9clairs, lemon meringue tartlets & 8 chalkboard flavor tags!",
         "VIBRANT PARISIAN INTERIOR: Berry-magenta walls w/ framed B&W Paris skyline 'PARIS' sign, brushed stainless sliding barn door to kitchen, tiered crystal-bead chandeliers, marble POS counter, espresso bar & pink Parisian bistro seating!"
       ],
+      "ref_summary": {
+        "total": 5,
+        "exterior": 3,
+        "interior": 2,
+        "valid": 2,
+        "flagged": 3
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_le_macaron_pastries/01_ext_front.jpg",
-          "label": "Real 1374 Mass Ave Exterior, BANK Entablature & Le Macaron Fascia"
+          "label": "Real 1374 Mass Ave Exterior, BANK Entablature & Le Macaron Fascia",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Exterior front view of the storefront and bank entablature, flagged for Google Maps UI elements and map inset.",
+          "architectural_cues": [
+            "black fascia sign",
+            "glass storefront",
+            "limestone entablature"
+          ]
         },
         {
           "url": "assets/refs/hero_le_macaron_pastries/02_ext_34_angle.jpg",
-          "label": "Real 3/4 Street Angle & Projecting Blade Sign"
+          "label": "Real 3/4 Street Angle & Projecting Blade Sign",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Angled exterior view clearly showing the storefront windows and projecting blade sign.",
+          "architectural_cues": [
+            "projecting blade sign",
+            "glass storefront",
+            "limestone piers"
+          ]
         },
         {
           "url": "assets/refs/hero_le_macaron_pastries/03_int_display_case.jpg",
-          "label": "Real Refrigerated Macaron Display Case & Jumbo Pastries"
+          "label": "Real Refrigerated Macaron Display Case & Jumbo Pastries",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Close-up of jumbo macarons in the display case, flagged for Google Maps UI elements.",
+          "architectural_cues": [
+            "jumbo macarons",
+            "refrigerated display"
+          ]
         },
         {
           "url": "assets/refs/hero_le_macaron_pastries/04_int_counter_paris.jpg",
-          "label": "Real Counter & Magenta PARIS Wall"
+          "label": "Real Counter & Magenta PARIS Wall",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Interior view showing the display counter and magenta wall with PARIS sign.",
+          "architectural_cues": [
+            "magenta wall",
+            "PARIS sign",
+            "glass display case"
+          ]
         },
         {
           "url": "assets/refs/hero_le_macaron_pastries/00_sv_1380_mass_ave_context.jpg",
-          "label": "Real 1374\u20131380 Mass Ave Block Context"
+          "label": "Real 1374\u20131380 Mass Ave Block Context",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024 Current",
+          "annotation_note": "Street view context of the block showing the storefront and adjacent bank signage, flagged for heavy UI.",
+          "architectural_cues": [
+            "engraved bank sign",
+            "limestone facade",
+            "brick sidewalk"
+          ]
         }
       ],
       "views": [
@@ -470,7 +669,7 @@
       "rank": 4,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797666039",
+      "build_rev": "20261219050250-1797666039",
       "tris": 102784,
       "replaces": [],
       "url": "assets/hero_studio/blank_street_coffee.glb",
@@ -483,30 +682,98 @@
         "MODERN WALK-IN ESPRESSO & MATCHA BAR: Speckled terrazzo floor, sage-green square tile backsplash, matte-black Eversys Cameo espresso machine & batch brewer, crisp 'CLASSICS / SIGNATURES' & 'SEASONALS & MATCHA' menu boards, glass pastry case & sliding cold-drink cooler!",
         "SIGNATURE PEGBOARD MERCH WALL: Perforated white pegboard stocked w/ walnut dowel hooks, draped cream canvas 'BLANK STREET' tote bag, mint coffee pouches, matcha tins & white ceramic mugs beside a full-height wood-framed mirror!"
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 4,
+        "interior": 2,
+        "valid": 3,
+        "flagged": 3
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_blank_street_coffee/01_ext_front.jpg",
-          "label": "Real 1380 Mass Ave Blank Street Storefront & Signage"
+          "label": "Real 1380 Mass Ave Blank Street Storefront & Signage",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear exterior shot of the current Blank Street Coffee storefront featuring slate pilasters and ochre window trim.",
+          "architectural_cues": [
+            "slate pilasters",
+            "ochre window trim",
+            "fascia signage"
+          ]
         },
         {
           "url": "assets/refs/hero_blank_street_coffee/02_ext_34_angle.jpg",
-          "label": "Real 3/4 Street View & Neighboring Le Macaron"
+          "label": "Real 3/4 Street View & Neighboring Le Macaron",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "A 3/4 street view confirming the shop's context next to Le Macaron and showing the projecting blade sign.",
+          "architectural_cues": [
+            "blade sign",
+            "slate pilasters",
+            "neighboring storefront"
+          ]
         },
         {
           "url": "assets/refs/hero_blank_street_coffee/03_signage_closeup.jpg",
-          "label": "Real Blank Street Fascia & Door Close-Up"
+          "label": "Real Blank Street Fascia & Door Close-Up",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Close-up of the storefront detailing the fascia sign, blade sign, and the ochre trim around the glass.",
+          "architectural_cues": [
+            "fascia sign",
+            "blade sign",
+            "ochre trim"
+          ]
         },
         {
           "url": "assets/refs/hero_blank_street_coffee/04_ext_detail.jpg",
-          "label": "Real Corner Glass Pavilion & Blade Sign"
+          "label": "Real Corner Glass Pavilion & Blade Sign",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Google Maps screenshot showing the shop's exterior context near the Harvard Square glass pavilion, flagged for UI overlays.",
+          "architectural_cues": [
+            "glass pavilion",
+            "blade sign",
+            "brick sidewalk"
+          ]
         },
         {
           "url": "assets/refs/hero_blank_street_coffee/05_int_counter.jpg",
-          "label": "Real Interior Counter, Coolers & Sage Tile"
+          "label": "Real Interior Counter, Coolers & Sage Tile",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Interior screenshot showing the wood counter, pegboard merch wall, and Eversys espresso bar, flagged for UI elements.",
+          "architectural_cues": [
+            "pegboard wall",
+            "wood counter",
+            "Eversys espresso bar",
+            "sage tile"
+          ]
         },
         {
           "url": "assets/refs/hero_blank_street_coffee/06_int_wide.jpg",
-          "label": "Real Pegboard Merch Wall & Terrazzo Floor"
+          "label": "Real Pegboard Merch Wall & Terrazzo Floor",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Interior screenshot capturing the terrazzo floor, pegboard wall, and pastry display, flagged for UI overlays.",
+          "architectural_cues": [
+            "terrazzo floor",
+            "pegboard wall",
+            "pastry display"
+          ]
         }
       ],
       "views": [
@@ -618,12 +885,910 @@
       ]
     },
     {
+      "id": "hero_leavitt_peirce",
+      "name": "Leavitt & Peirce \u00b7 1316 Mass Ave (Est. 1883 \u00b7 Pipeline V2 Hero)",
+      "rank": 5,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219050250-1797674258",
+      "tris": 224754,
+      "replaces": [],
+      "url": "assets/hero_studio/leavitt_peirce.glb",
+      "filename": "leavitt_peirce.glb",
+      "kb": 16418.3,
+      "subtitle": "Pipeline V2 (48 Refs \u00b7 Stage 3 Layout 8.5/10 \u00b7 20 Iconic-Feature Rounds \u00b7 225k tris \u00b7 0 Collisions) \u00b7 Gold-Leaf Fascia, Maiden Statue, Pipes & Chess Mezzanine",
+      "default_slice_y": 3.8,
+      "highlights": [
+        "4 ICONIC EXTERIOR FEATURES: Painted wooden Cigar Store Maiden statue above the entry, glossy black gold-leaf ':- LEAVITT & PEIRCE -:' / ':- GIFTS -: TOBACCO :- GAMES -:' fascia & transom signs, deep angled recessed vestibule extending checkerboard floor outside, and crimson-lined display windows under wrought-iron fire escape!",
+        "7 ICONIC INTERIOR FEATURES: Continuous diagonal black-and-white checkerboard floor, dark-walnut vitrines lined in green felt w/ 360 sculpted briar pipes, vintage red Chesterfield cabinet w/ apothecary drawers & J-hook umbrellas, crossed wooden crew oars, 20 sepia Harvard prints on crimson beadboard, inlaid chess tables & 5 Art Deco stepped milk-glass pendants!",
+        "BUILT WITH GLOBAL REUSABLE LIBRARY: Contributed 5 new reusable items to global_library/ (dark_green_historic_plaster, crimson_red_beadboard, vintage_rowing_oar, art_deco_stepped_pendant, chess_table_wooden)!"
+      ],
+      "ref_summary": {
+        "total": 10,
+        "exterior": 5,
+        "interior": 5,
+        "valid": 8,
+        "flagged": 2
+      },
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_leavitt_peirce/ext_21_wikimedia_storefront.jpg",
+          "label": "Real 1316 Mass Ave Unobstructed Storefront",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "pre-2018",
+          "annotation_note": "Storefront view from a slight left angle. The former neighboring business, ZIPA jewelry, is visible next door.",
+          "architectural_cues": [
+            "Gold leaf lettering on black signband",
+            "Wooden figure above door",
+            "Recessed entrance with checkered floor"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/ext_22_web_straight_door.jpg",
+          "label": "Real Doorway, Cigar Maiden Statue & Gold Transom",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "unknown",
+          "annotation_note": "Straight-on view of the entrance and display windows.",
+          "architectural_cues": [
+            "Wooden figure above door",
+            "Checkered tile floor in entryway",
+            "Gold leaf lettering"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/ext_05_sv_signage_closeup.jpg",
+          "label": "Real Street View Gold-Leaf Signage Close-Up",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Google Street View screenshot with UI elements; closer view of the storefront and signage.",
+          "architectural_cues": [
+            "Black painted wood storefront",
+            "Gold painted lettering",
+            "Carved figure above entrance"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/ext_17_sv_unobstr_front.jpg",
+          "label": "Real Street View Full Elevation",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Google Street View screenshot with visible UI elements.",
+          "architectural_cues": [
+            "black storefront framing",
+            "gold lettering on sign band",
+            "wooden figure above door"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/ext_24_web_flickr_hdr_lit.jpg",
+          "label": "Real Twilight Lit Storefront",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "pre-2018",
+          "annotation_note": "HDR storefront view. ZIPA jewelry is visible to the left, and J. August to the right.",
+          "architectural_cues": [
+            "Gold leaf lettering",
+            "Wooden figure above door",
+            "Recessed entrance"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/int_02_maps_04_checkered_counter.jpg",
+          "label": "Real Diagonal Checkerboard Floor & Glass Counters",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "unknown",
+          "annotation_note": "Main interior view showing the length of the store. Google Maps UI visible.",
+          "architectural_cues": [
+            "black and white checkered floor",
+            "long glass display counters",
+            "vintage Chesterfield sign",
+            "green walls with oars"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/int_01_maps_02_chess_tables.jpg",
+          "label": "Real Elevated Chess Mezzanine & Green Enamel Lamps",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "unknown",
+          "annotation_note": "Interior seating area with chess tables. Google Maps UI visible (capture date shows 2026, likely a typo for a recent year).",
+          "architectural_cues": [
+            "chess tables",
+            "red chairs",
+            "oars mounted on wall",
+            "green paneled walls"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/int_19_sa_chesterfield_wall.jpg",
+          "label": "Real Vintage Red Chesterfield Tobacco Cabinet",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "pre-2018",
+          "annotation_note": "Elevated view looking down at the counter and back wall displays.",
+          "architectural_cues": [
+            "Chesterfield cigarettes sign",
+            "wooden apothecary drawers",
+            "glass display cases",
+            "memorabilia"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/int_16_yelp_harvard_wall.jpg",
+          "label": "Real Crimson Wall Salon-Hung Harvard Prints",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2022",
+          "annotation_note": "Close-up of the red wall with framed historical Harvard photos above retail shelving.",
+          "architectural_cues": [
+            "red paneled wall",
+            "framed historical photos",
+            "retail shelving"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_leavitt_peirce/int_17_tripadvisor_pipes.jpg",
+          "label": "Real Green-Felt Briar Pipe Display Case",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2022",
+          "annotation_note": "Close-up of a glass display case containing smoking pipes.",
+          "architectural_cues": [
+            "glass display case",
+            "checkerboard floor reflection",
+            "wooden case trim"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Front Elevation \u00b7 1316 Mass Ave",
+          "pos": [
+            0.0,
+            2.73,
+            19.62
+          ],
+          "target": [
+            0.0,
+            5.23,
+            6.62
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 View \u00b7 West",
+          "pos": [
+            -7.4,
+            2.58,
+            16.42
+          ],
+          "target": [
+            0.0,
+            4.08,
+            6.62
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 East",
+          "pos": [
+            7.4,
+            2.58,
+            16.42
+          ],
+          "target": [
+            0.0,
+            4.08,
+            6.62
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Gold-Leaf Fascia & Maiden Statue",
+          "pos": [
+            0.0,
+            3.23,
+            13.82
+          ],
+          "target": [
+            0.0,
+            3.33,
+            6.62
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 Checkerboard, Oars & Pendants",
+          "pos": [
+            0.02,
+            1.84,
+            4.38
+          ],
+          "target": [
+            0.22,
+            1.9,
+            -5.58
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Pipe Cases & Chesterfield Cabinet",
+          "pos": [
+            -0.55,
+            1.88,
+            0.42
+          ],
+          "target": [
+            2.45,
+            1.73,
+            -2.58
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            18.18,
+            -2.38
+          ],
+          "target": [
+            0.0,
+            0.18,
+            -2.38
+          ],
+          "slice": 3.98
+        }
+      ],
+      "iconic_features": {
+        "exterior": [
+          {
+            "id": "ext_01_cigar_store_maiden_statue",
+            "name": "Cigar Store Maiden Statue",
+            "description": "A painted wooden statue of a woman in a blue dress holding tobacco leaves, mounted centrally on a small bracket above the main entrance.",
+            "target_materials": [
+              "painted wood",
+              "blue",
+              "flesh tones",
+              "weathered"
+            ],
+            "key_geometry_parts": [
+              "female figure",
+              "tobacco leaf bundle",
+              "mounting bracket"
+            ]
+          },
+          {
+            "id": "ext_02_gold_leaf_fascia_signage",
+            "name": "Gold-Leaf Fascia Signage",
+            "description": "Black wooden signboards spanning the storefront with distinctive gold-leaf style lettering, featuring dashes and colons (e.g., ':-LEAVITT & PEIRCE-:' and ':-GIFTS-:-TOBACCO-:-GAMES-:').",
+            "target_materials": [
+              "matte black wood",
+              "gold leaf paint",
+              "reflective gold"
+            ],
+            "key_geometry_parts": [
+              "upper main signboard",
+              "lower segmented signboards",
+              "raised lettering"
+            ]
+          },
+          {
+            "id": "ext_03_recessed_storefront_vestibule",
+            "name": "Recessed Storefront Vestibule",
+            "description": "A deep, angled recessed entryway leading to a central glass door, allowing the interior black-and-white checkerboard floor to extend out to the exterior threshold.",
+            "target_materials": [
+              "black painted wood framing",
+              "glass",
+              "black and white tile"
+            ],
+            "key_geometry_parts": [
+              "angled display windows",
+              "glass entry door",
+              "tiled threshold"
+            ]
+          },
+          {
+            "id": "ext_04_red_lined_display_windows",
+            "name": "Red-Lined Display Windows",
+            "description": "Large glass storefront display windows with a distinct crimson red base trim and lining visible just behind the glass, filled with assorted gifts and pipes.",
+            "target_materials": [
+              "glass",
+              "crimson red fabric/wood",
+              "black exterior framing"
+            ],
+            "key_geometry_parts": [
+              "window panes",
+              "red display base",
+              "interior shelving"
+            ]
+          }
+        ],
+        "interior": [
+          {
+            "id": "int_01_diagonal_checkerboard_floor",
+            "name": "Diagonal Checkerboard Floor",
+            "description": "High-contrast black and white square tiles laid on a diagonal pattern, running continuously from the front door to the back of the shop.",
+            "placement_zone": "entire floor area, y=0..20m",
+            "rotation_facing": "upwards (+Z)",
+            "target_materials": [
+              "black and white vinyl/ceramic tile",
+              "glossy finish",
+              "scuffed"
+            ],
+            "key_geometry_parts": [
+              "floor plane",
+              "diagonal tile grid"
+            ]
+          },
+          {
+            "id": "int_02_green_felt_pipe_counters",
+            "name": "Green Felt Pipe Display Counters",
+            "description": "Long, continuous glass-topped wooden display cases lined with bright green felt, densely packed with smoking pipes.",
+            "placement_zone": "along the right (+X) wall, approx y=2..15m",
+            "rotation_facing": "faces -X toward main aisle",
+            "target_materials": [
+              "dark walnut wood",
+              "glass",
+              "bright green felt"
+            ],
+            "key_geometry_parts": [
+              "glass top",
+              "wooden base cabinet",
+              "felt display bed"
+            ]
+          },
+          {
+            "id": "int_03_chesterfield_vintage_cabinet",
+            "name": "Chesterfield Vintage Cabinet",
+            "description": "A tall wooden shelving unit featuring a prominent vintage red and white 'Chesterfield' branded header, displaying umbrellas and tobacco products.",
+            "placement_zone": "mid-store along the right (+X) wall, approx y=8..12m",
+            "rotation_facing": "faces -X toward main aisle",
+            "target_materials": [
+              "dark wood",
+              "red and white painted sign",
+              "aged metal"
+            ],
+            "key_geometry_parts": [
+              "Chesterfield header sign",
+              "wooden shelving",
+              "umbrella rack"
+            ]
+          },
+          {
+            "id": "int_04_rowing_oar_memorabilia_wall",
+            "name": "Rowing Oar Memorabilia Wall",
+            "description": "Dark green upper walls decorated with crossed wooden rowing oars, vintage framed portraits, and silver trophies.",
+            "placement_zone": "upper walls along both +X and -X sides, y=2..15m",
+            "rotation_facing": "faces inward toward center aisle",
+            "target_materials": [
+              "dark green paint",
+              "varnished wood",
+              "silver metal",
+              "glass frames"
+            ],
+            "key_geometry_parts": [
+              "crossed oars",
+              "framed photos",
+              "trophy shelf"
+            ]
+          },
+          {
+            "id": "int_05_crimson_photo_gallery_wall",
+            "name": "Crimson Photo Gallery Wall",
+            "description": "A specific section of the wall painted crimson red with a beadboard texture, densely packed with framed historical Harvard class photos above retail shelving.",
+            "placement_zone": "rear-left quadrant along -X wall, approx y=10..16m",
+            "rotation_facing": "faces +X toward main aisle",
+            "target_materials": [
+              "crimson red paint",
+              "wood beadboard",
+              "sepia photos",
+              "dark wood frames"
+            ],
+            "key_geometry_parts": [
+              "beadboard wall panel",
+              "framed photo clusters",
+              "lower shelving"
+            ]
+          },
+          {
+            "id": "int_06_front_window_chess_seating",
+            "name": "Front Window Chess Seating",
+            "description": "A small seating area featuring square wooden tables with inlaid chess boards, surrounded by red metal folding/bistro chairs.",
+            "placement_zone": "front-left corner near the window, -X wall, y=1..4m",
+            "rotation_facing": "faces +Y inward and +X toward aisle",
+            "target_materials": [
+              "warm oak wood",
+              "inlaid light/dark wood",
+              "red painted metal"
+            ],
+            "key_geometry_parts": [
+              "chess table",
+              "red metal chairs"
+            ]
+          },
+          {
+            "id": "int_07_art_deco_stepped_pendants",
+            "name": "Art Deco Stepped Pendants",
+            "description": "White milk-glass stepped Art Deco pendant light fixtures hanging from the dark tin ceiling down the center of the store.",
+            "placement_zone": "ceiling center line, y=2..18m spaced evenly",
+            "rotation_facing": "hangs downward (-Z)",
+            "target_materials": [
+              "white milk glass",
+              "brushed steel/nickel",
+              "emissive warm light"
+            ],
+            "key_geometry_parts": [
+              "stepped glass shade",
+              "metal downrod",
+              "ceiling canopy"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero_jp_licks_gnomon",
+      "name": "J.P. Licks Homemade Ice Cream \u00b7 1312 Mass Ave (Pipeline V2 Hero)",
+      "rank": 6,
+      "category": "building",
+      "status": "ACTIVE",
+      "build_rev": "20261219050250-1797674423",
+      "tris": 255270,
+      "replaces": [],
+      "url": "assets/hero_studio/jp_licks.glb",
+      "filename": "jp_licks.glb",
+      "kb": 19001.4,
+      "subtitle": "Pipeline V2 (49 Refs \u00b7 Stage 3 Layout 7.5/10 \u00b7 20 Iconic-Feature Rounds \u00b7 255k tris \u00b7 0 Collisions) \u00b7 Glass Block Transoms, Faux-Grass Walls & Udder Lights",
+      "default_slice_y": 3.8,
+      "highlights": [
+        "4 ICONIC EXTERIOR FEATURES: 10\u00d74 beveled 3D glass-block transom windows, dimensional white Georgia Bold serif 'J.P. LICKS' fascia lettering, double-sided hanging cow-logo blade sign on interlocking 3D chains & angled recessed vestibule w/ oval cow medallion!",
+        "6 ICONIC INTERIOR FEATURES: Continuous vibrant green faux-grass walls (1312 Mass Ave authentic!), glowing white multi-globe cow-udder chandeliers, 4 organic wavy chalkboard menus w/ brushed standoffs & Pride flags, curved glass dipping cabinets w/ swirled gelato, red-paneled granite-top counter & exposed silver wall conduit!",
+        "BUILT WITH GLOBAL REUSABLE LIBRARY: Contributed 7 new reusable items to global_library/ (glass_block_grid_2k, faux_grass_wall_2k, black_painted_wood_trim, curved_glass_dipping_cabinet, stacked_bakery_drink_case, vertical_cake_freezer, udder_globe_pendant_light)!"
+      ],
+      "ref_summary": {
+        "total": 10,
+        "exterior": 5,
+        "interior": 5,
+        "valid": 5,
+        "flagged": 5
+      },
+      "ref_photos": [
+        {
+          "url": "assets/refs/hero_jp_licks/ext_12_gmaps_facade_clean.jpg",
+          "label": "Real 1312 Mass Ave Clean Storefront Facade",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2018-2022",
+          "annotation_note": "Google Maps screenshot with split-screen UI, map, and photo gallery.",
+          "architectural_cues": [
+            "J.P. Licks signage",
+            "cow logo",
+            "black storefront"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/ext_15__shot_1_cand_ta_01.jpg",
+          "label": "Real Glass-Block Transom & Hanging Cow Logo",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Front view of the storefront showing the black facade, glass block transoms, and main signage. Reflection of Harvard Yard brick buildings visible in the glass.",
+          "architectural_cues": [
+            "black painted facade",
+            "glass block transom windows",
+            "dimensional lettering sign",
+            "cow logo medallion"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/ext_17_jplicks_cand_yp_11.jpg",
+          "label": "Real Full-Res Exterior Storefront",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Slightly angled view from the left showing the entrance, blade sign, and the wrought iron balcony railing on the floor above.",
+          "architectural_cues": [
+            "black painted facade",
+            "glass block transom windows",
+            "blade sign",
+            "wrought iron balcony railing above"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/ext_14_fficial_storefront.jpg",
+          "label": "Real Official J.P. Licks Harvard Sq Exterior",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2018-2022",
+          "annotation_note": "Website screenshot containing a photo of the exterior, text, and a map.",
+          "architectural_cues": [
+            "J.P. Licks signage",
+            "cow logo",
+            "black storefront"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/ext_02_7_sv_sidewalk_door.jpg",
+          "label": "Real Street View Sidewalk & Recessed Entry",
+          "view_type": "exterior",
+          "validity_status": "WRONG_BUILDING",
+          "matches_target": false,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Focuses on Leavitt & Peirce and J. August Co. J.P. Licks is only partially visible on the far left edge.",
+          "architectural_cues": [
+            "Leavitt & Peirce storefront",
+            "J. August Co. signage",
+            "brick sidewalk"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/int_01_counter_green_wall.jpg",
+          "label": "Real Faux-Grass Wall & Wavy Chalkboard Menus",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Google Maps screenshot with split screen and UI elements.",
+          "architectural_cues": [
+            "green faux-grass wall",
+            "menu boards",
+            "pastry case"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/int_04_aps_window_photo10.jpg",
+          "label": "Real Wide Interior, Espresso Bar & Bakery Case",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Google Maps screenshot with split screen and UI elements.",
+          "architectural_cues": [
+            "green faux-grass wall",
+            "menu boards",
+            "pastry case"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/int_07__shot_4_cand_ta_04.jpg",
+          "label": "Real Molecular Udder Chandeliers & Black Ceiling",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "View of the main counter and menu boards.",
+          "architectural_cues": [
+            "green faux-grass wall",
+            "menu boards",
+            "pastry case",
+            "distinctive white globe light fixture"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/int_05__shot_2_cand_ta_02.jpg",
+          "label": "Real Cone & Cup Size Display Case",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "Close-up of cone and cup display at the counter.",
+          "architectural_cues": [
+            "branded cups",
+            "cone display rack",
+            "black speckled counter"
+          ]
+        },
+        {
+          "url": "assets/refs/hero_jp_licks/int_08__shot_6_cand_ta_06.jpg",
+          "label": "Real Seating Area & Framed Local Artwork",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2023-2026",
+          "annotation_note": "View of the seating area along the wall.",
+          "architectural_cues": [
+            "green faux-grass wall",
+            "framed artwork",
+            "tables and chairs"
+          ]
+        }
+      ],
+      "views": [
+        {
+          "id": "ext_front",
+          "label": "Front Elevation \u00b7 1312 Mass Ave",
+          "pos": [
+            0.0,
+            2.55,
+            12.39
+          ],
+          "target": [
+            0.0,
+            2.95,
+            2.39
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_left",
+          "label": "3/4 View \u00b7 Blade Sign & Entry",
+          "pos": [
+            -7.4,
+            2.75,
+            10.39
+          ],
+          "target": [
+            -0.3,
+            2.95,
+            2.19
+          ],
+          "slice": null
+        },
+        {
+          "id": "ext_34_right",
+          "label": "3/4 View \u00b7 East Facade",
+          "pos": [
+            7.2,
+            2.75,
+            10.39
+          ],
+          "target": [
+            0.2,
+            2.95,
+            2.19
+          ],
+          "slice": null
+        },
+        {
+          "id": "signage_closeup",
+          "label": "Glass Blocks, Logo & Cow Medallion",
+          "pos": [
+            -2.35,
+            3.55,
+            6.94
+          ],
+          "target": [
+            -1.25,
+            3.65,
+            2.54
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_main",
+          "label": "Interior \u00b7 Grass Walls & Udder Lights",
+          "pos": [
+            1.85,
+            1.92,
+            1.67
+          ],
+          "target": [
+            -0.65,
+            2.02,
+            -3.61
+          ],
+          "slice": null
+        },
+        {
+          "id": "int_counter_detail",
+          "label": "Dipping Cabinet & Wavy Menus",
+          "pos": [
+            1.35,
+            1.82,
+            -2.36
+          ],
+          "target": [
+            -2.05,
+            1.68,
+            -3.36
+          ],
+          "slice": null
+        },
+        {
+          "id": "cutaway_plan",
+          "label": "Cutaway Floor Plan",
+          "pos": [
+            0.0,
+            16.7,
+            -2.66
+          ],
+          "target": [
+            0.0,
+            1.0,
+            -2.66
+          ],
+          "slice": 4.0
+        }
+      ],
+      "iconic_features": {
+        "exterior": [
+          {
+            "id": "ext_01_glass_block_transoms",
+            "name": "Glass Block Transom Windows",
+            "description": "Large, grid-patterned glass block transom windows spanning the upper section of the storefront above the main clear display windows and entrance.",
+            "target_materials": [
+              "translucent glass block",
+              "black painted mullions"
+            ],
+            "key_geometry_parts": [
+              "glass block grid panels",
+              "horizontal dividing mullion"
+            ]
+          },
+          {
+            "id": "ext_02_dimensional_fascia_signage",
+            "name": "Dimensional J.P. LICKS Sign",
+            "description": "Large, white, serif-style dimensional letters spelling 'J.P. LICKS' mounted directly onto the flat black fascia board above the storefront.",
+            "target_materials": [
+              "white acrylic/metal",
+              "matte black painted wood/metal"
+            ],
+            "key_geometry_parts": [
+              "individual dimensional letters",
+              "fascia backboard"
+            ]
+          },
+          {
+            "id": "ext_03_cow_logo_blade_sign",
+            "name": "Hanging Cow Blade Sign",
+            "description": "A double-sided, black rectangular blade sign featuring the signature circular cow logo and 'Homemade Ice Cream Cafe' text, suspended from a black metal bracket.",
+            "target_materials": [
+              "painted metal",
+              "vinyl graphic"
+            ],
+            "key_geometry_parts": [
+              "rectangular sign panel",
+              "mounting bracket",
+              "hanging chains/rings"
+            ]
+          },
+          {
+            "id": "ext_04_recessed_entry_medallion",
+            "name": "Recessed Entry with Oval Medallion",
+            "description": "An angled, recessed entryway leading to a glass door, featuring a prominent oval-shaped J.P. Licks cow logo medallion mounted directly above the door frame.",
+            "target_materials": [
+              "clear glass",
+              "black aluminum framing",
+              "printed acrylic"
+            ],
+            "key_geometry_parts": [
+              "angled glass sidelights",
+              "glass entry door",
+              "oval logo plaque"
+            ]
+          }
+        ],
+        "interior": [
+          {
+            "id": "int_01_faux_grass_walls",
+            "name": "Faux-Grass Accent Walls",
+            "description": "Bright green, textured faux-grass/turf material covering the upper half of the back service wall and the side seating wall.",
+            "placement_zone": "upper walls along +Y (rear) and -X (left seating area)",
+            "rotation_facing": "faces -Y and +X toward the main customer area",
+            "target_materials": [
+              "synthetic green turf/grass"
+            ],
+            "key_geometry_parts": [
+              "wall panels",
+              "trim borders"
+            ]
+          },
+          {
+            "id": "int_02_udder_globe_lights",
+            "name": "Cow Udder Ceiling Lights",
+            "description": "Distinctive, custom multi-globe pendant light fixtures resembling cow udders, featuring a central hub with four protruding white spherical bulbs.",
+            "placement_zone": "suspended from the ceiling along the central aisle (y=2..8m)",
+            "rotation_facing": "downward facing (-Z)",
+            "target_materials": [
+              "white frosted glass",
+              "white plastic/metal housing"
+            ],
+            "key_geometry_parts": [
+              "central hub",
+              "spherical glass globes",
+              "suspension rod"
+            ]
+          },
+          {
+            "id": "int_03_wavy_menu_boards",
+            "name": "Organic Wavy Menu Boards",
+            "description": "Black chalkboard-style menu panels with distinctively curved, organic/wavy edges, mounted directly onto the faux-grass wall.",
+            "placement_zone": "mounted on the -X left wall above the counter line (3 wavy boards) + 1 board on the +Y rear wall (photo-verified via int_04/int_07)",
+            "rotation_facing": "faces +X toward customer aisle (3 boards) and -Y toward entrance (cakes board)",
+            "target_materials": [
+              "matte black chalkboard",
+              "white/colored chalk text"
+            ],
+            "key_geometry_parts": [
+              "wavy backer board",
+              "standoff mounts"
+            ]
+          },
+          {
+            "id": "int_04_curved_dipping_cabinets",
+            "name": "Curved Glass Ice Cream Cases",
+            "description": "Commercial ice cream dipping cabinets with curved glass sneeze guards, displaying rows of ice cream tubs.",
+            "placement_zone": "along the -X counter line, running +Y from the entrance behind espresso & bakery cases (photo-verified via ext_12/int_04/int_07)",
+            "rotation_facing": "faces +X toward the customer queue",
+            "target_materials": [
+              "curved clear glass",
+              "stainless steel",
+              "black trim"
+            ],
+            "key_geometry_parts": [
+              "curved glass canopy",
+              "refrigerated base",
+              "tub dividers"
+            ]
+          },
+          {
+            "id": "int_05_red_speckled_counter",
+            "name": "Red Base Service Counter",
+            "description": "The main service counter featuring a dark, speckled (terrazzo/quartz) countertop and a base clad in red painted wood paneling.",
+            "placement_zone": "below the dipping cabinets and POS stations along -X (photo-verified via ext_12/int_04)",
+            "rotation_facing": "faces +X toward the customer queue",
+            "target_materials": [
+              "black speckled quartz/terrazzo",
+              "red painted wood"
+            ],
+            "key_geometry_parts": [
+              "countertop surface",
+              "paneled base front",
+              "kickplate"
+            ]
+          },
+          {
+            "id": "int_06_exposed_silver_conduit",
+            "name": "Exposed Silver Wall Conduit",
+            "description": "Industrial silver metal piping/conduit running horizontally along the top edge of the faux-grass wall, adding an industrial touch.",
+            "placement_zone": "high along the -X counter wall, +Y rear wall, and +X wall just below the black ceiling (photo-verified via int_07)",
+            "rotation_facing": "runs horizontally along the Y axis (-X/+X walls) and X axis (+Y rear wall)",
+            "target_materials": [
+              "galvanized steel/aluminum"
+            ],
+            "key_geometry_parts": [
+              "cylindrical pipes",
+              "elbow joints",
+              "wall brackets"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "hero_harvard_lampoon",
       "name": "The Harvard Lampoon Castle \u00b7 44 Bow St / Mt Auburn St (Standalone GSD Hero)",
-      "rank": 5,
+      "rank": 7,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662189",
+      "build_rev": "20261219050250-1797662189",
       "tris": 88600,
       "replaces": [],
       "url": "assets/hero_studio/harvard_lampoon.glb",
@@ -637,22 +1802,69 @@
         "1876 & 1909 CROW-STEPPED FLEMISH GABLES & RESTORED TERRACOTTA ROOF: Twin towering stepped brick gables pierced by 2-story Gothic arched leaded windows, 3 smaller stepped roof dormers, warm terracotta clay tile roof, twin tall Flemish brick chimneys & octagonal rear cupola!",
         "EAST PLYMPTON ST ELEVATION & BOW ST STREETSCAPE: Projecting wrought-iron balcony resting on sculpted limestone corbels, multi-pane ground windows w/ warm cream curtains, Cambridge mint-green fire hydrant, brick sidewalk & Adirondack chairs!"
       ],
+      "ref_summary": {
+        "total": 4,
+        "exterior": 4,
+        "interior": 0,
+        "valid": 4,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_harvard_lampoon/00_user_lampoon.jpg",
-          "label": "Real 44 Bow St Harvard Lampoon Castle Front Turret, Saltire Doors & Crow-Stepped Gables"
+          "label": "Real 44 Bow St Harvard Lampoon Castle Front Turret, Saltire Doors & Crow-Stepped Gables",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132024 Recent",
+          "annotation_note": "Clear view of the front facade featuring the distinctive face-like brick turret and purple and gold saltire doors.",
+          "architectural_cues": [
+            "flemish-bond brick turret",
+            "purple/gold saltire doors",
+            "copper dome"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_lampoon/2017_Harvard_Lampoon_Building_front__Cambridge__Massachusetts.jpg",
-          "label": "Real Bow St Front Facade & Plaza Steps"
+          "label": "Real Bow St Front Facade & Plaza Steps",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2017 Recent",
+          "annotation_note": "Direct frontal elevation showing the plaza steps, saltire doors, and the iconic face-like turret design.",
+          "architectural_cues": [
+            "plaza steps",
+            "saltire doors",
+            "circular windows"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_lampoon/2017_Harvard_Lampoon_from_east__Cambridge__Massachusetts.jpg",
-          "label": "Real East Plympton St Elevation, Slate Roof, Dormers & Wrought-Iron Balcony"
+          "label": "Real East Plympton St Elevation, Slate Roof, Dormers & Wrought-Iron Balcony",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2017 Recent",
+          "annotation_note": "Side elevation view highlighting the crow-stepped gables, slate roof dormers, and wrought-iron balcony.",
+          "architectural_cues": [
+            "crow-stepped gables",
+            "wrought-iron balcony",
+            "slate roof"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_lampoon/Harvard_Lampoon_Building_detail_-_DSC05345.jpg",
-          "label": "Real Copper Dome & Openwork Filigree Lattice Lantern Detail"
+          "label": "Real Copper Dome & Openwork Filigree Lattice Lantern Detail",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "Historic Landmark Ref",
+          "annotation_note": "Close-up detail of the copper dome, openwork filigree lattice lantern, and the signature ibis finial.",
+          "architectural_cues": [
+            "copper dome",
+            "filigree lattice lantern",
+            "ibis finial"
+          ]
         }
       ],
       "views": [
@@ -751,10 +1963,10 @@
     {
       "id": "hero_abbot_coop_block",
       "name": "Enlarged Harvard Sq Corner Block \u00b7 Abbot/Joe's + Coop + BofA + Charles Schwab",
-      "rank": 6,
+      "rank": 8,
       "category": "block",
       "status": "LOCKED_GOLD",
-      "build_rev": "20261219035947-1797574710",
+      "build_rev": "20261219050250-1797574710",
       "tris": 848782,
       "replaces": [],
       "url": "assets/hero_studio/abbot_coop_block.glb",
@@ -768,18 +1980,58 @@
         "THE HARVARD COOP & EXACT STREET FURNITURE: Purple floral 'H' removed with Coop's red 'H' centered in portico, glowing recessed oak-shelf left street window, flat flush ADA ramp brick apron behind granite bollards, and exact twin BigBelly solar bins near the curb (backs facing street, LEFT brushed stainless hood, RIGHT dark-grey hood)!",
         "MODERNIST BANK OF AMERICA + CHARLES SCHWAB: Ground-up limestone vertical-ribbed Bank of America w/ cantilevered canopy, photographic Charles River skyline mural & X-curved vaulted ceiling, continuing up Mass Ave to 4-story red-brick & Mansard-roofed Charles Schwab!"
       ],
+      "ref_summary": {
+        "total": 3,
+        "exterior": 3,
+        "interior": 0,
+        "valid": 3,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_abbot_coop_block/corner_bins_closeup.jpg",
-          "label": "Real Mass Ave Twin BigBelly Solar Bins (Stainless Left Hood, Dark-Grey Right Hood) & Bollard"
+          "label": "Real Mass Ave Twin BigBelly Solar Bins (Stainless Left Hood, Dark-Grey Right Hood) & Bollard",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Close-up street view detailing the twin BigBelly solar bins and stone bollard situated in front of the Harvard Coop.",
+          "architectural_cues": [
+            "BigBelly solar bins",
+            "stone bollard",
+            "brick facade",
+            "Doric columns"
+          ]
         },
         {
           "url": "assets/refs/hero_abbot_coop_block/ref_05_satellite_corner_angle.jpg",
-          "label": "Real Google Maps Satellite Showing Exact ~124\u00b0 Obtuse Joe's Pizza Corner & Mass Ave Curve"
+          "label": "Real Google Maps Satellite Showing Exact ~124\u00b0 Obtuse Joe's Pizza Corner & Mass Ave Curve",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Satellite aerial view clearly displaying the roof footprints of the 4-building block and the specific 124-degree obtuse angle at Joe's Pizza.",
+          "architectural_cues": [
+            "obtuse building corner",
+            "roof footprints",
+            "HVAC equipment",
+            "street curve"
+          ]
         },
         {
           "url": "assets/refs/hero_abbot_coop_block/ref_02_sv_coop_front.jpg",
-          "label": "Real 1400 Mass Ave Harvard Coop Georgian Portico & Hanging Sign"
+          "label": "Real 1400 Mass Ave Harvard Coop Georgian Portico & Hanging Sign",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Direct street view of the Harvard Coop facade highlighting the Georgian portico, columns, and hanging sign next to Joe's Pizza.",
+          "architectural_cues": [
+            "Georgian portico",
+            "white Doric columns",
+            "hanging Coop sign",
+            "wrought iron balcony"
+          ]
         }
       ],
       "views": [
@@ -863,10 +2115,10 @@
     {
       "id": "hero_brattle_block",
       "name": "32\u201342 Brattle St Block \u00b7 Eastern Bank/GNC + Sunken Brattle Theatre + 40 Brattle Hall",
-      "rank": 7,
+      "rank": 9,
       "category": "block",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662132",
+      "build_rev": "20261219050250-1797662132",
       "tris": 107892,
       "replaces": [],
       "url": "assets/hero_studio/brattle_block.glb",
@@ -880,22 +2132,73 @@
         "DOWNSTAIRS BRATTLE THEATRE & ALDEN & HARLOW SUNKEN STAIRWAY: 2-flight granite/brick descending stairs going DOWNSTAIRS (Z = -1.60 m) bounded by the sweeping 19-point curved red-brick retaining wall, wrought-iron railing & 3 shepherd's-crook lamps \u2014 leading directly to the NAVY-BLUE 'ALDEN & HARLOW' awning flush beside the BURGUNDY 'BRATTLE THEATRE' awning!",
         "SLEEK MATTE-BLACK MONOLITH POSTER KIOSK AT UPPER ALLEY MOUTH: Glowing backlit round white 'The Brattle' logo on top, illuminated vertical PULP FICTION 35mm movie poster below, vertical white 'CINEMA \u2198' edge w/ brochure box, plus white 'HARVARD YEARBOOK PUBLICATIONS' A-frame!"
       ],
+      "ref_summary": {
+        "total": 4,
+        "exterior": 3,
+        "interior": 1,
+        "valid": 1,
+        "flagged": 3
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_brattle_block/brattle_hall_front_full.jpg",
-          "label": "Real 40 Brattle Hall Red-Brick Gambrel Gable, 6 Steps UP, Dentiled Canopy & Longfellow Neon"
+          "label": "Real 40 Brattle Hall Red-Brick Gambrel Gable, 6 Steps UP, Dentiled Canopy & Longfellow Neon",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Shows the front facade of 40 Brattle Hall, but is a low-resolution Street View capture with visible UI elements requiring a cleaner crop.",
+          "architectural_cues": [
+            "red-brick facade",
+            "gambrel roof",
+            "dentiled canopy",
+            "entrance steps"
+          ]
         },
         {
           "url": "assets/refs/hero_brattle_block/brattle_poster_showcase_layout.jpg",
-          "label": "Real Matte-Black Monolith Kiosk, Sunken Stairs, Navy Alden & Harlow + Burgundy Brattle Awnings"
+          "label": "Real Matte-Black Monolith Kiosk, Sunken Stairs, Navy Alden & Harlow + Burgundy Brattle Awnings",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2023 Recent",
+          "annotation_note": "Accurately depicts the Brattle Theatre sunken entrance and kiosk, but is a UI-heavy Google Maps screenshot that needs cropping.",
+          "architectural_cues": [
+            "matte-black monolith kiosk",
+            "sunken stairs",
+            "burgundy and navy awnings",
+            "clapboard siding"
+          ]
         },
         {
           "url": "assets/refs/hero_brattle_block/brattle_theatre_stairs_down_1.jpg",
-          "label": "Real Descending Sunken Stairway, Sweeping Brick Retaining Wall & Shepherd's-Crook Lamps"
+          "label": "Real Descending Sunken Stairway, Sweeping Brick Retaining Wall & Shepherd's-Crook Lamps",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2023 Recent",
+          "annotation_note": "Provides a good angle of the descending stairway and kiosk profile, though it is a screenshot cluttered with map UI overlays.",
+          "architectural_cues": [
+            "descending stairway",
+            "black metal railings",
+            "cinema kiosk side-profile",
+            "navy awning"
+          ]
         },
         {
           "url": "assets/refs/hero_brattle_block/ref_04_auditorium_balcony_casablanca.jpg",
-          "label": "Real Downstairs Barrel-Vaulted Brattle Theatre Auditorium & Casablanca Mural"
+          "label": "Real Downstairs Barrel-Vaulted Brattle Theatre Auditorium & Casablanca Mural",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Clear interior view of the Brattle Theatre auditorium highlighting the balcony and the iconic Casablanca mural.",
+          "architectural_cues": [
+            "barrel-vaulted ceiling",
+            "balcony structure",
+            "Casablanca mural",
+            "theater seating"
+          ]
         }
       ],
       "views": [
@@ -979,10 +2282,10 @@
     {
       "id": "hero_arrow_st_block",
       "name": "Enlarged Arrow St & Mass Ave Block \u00b7 Faro Caf\u00e9 + BerryLine + Pocket Park + 1154\u20131158 Mass Ave",
-      "rank": 8,
+      "rank": 10,
       "category": "block",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662095",
+      "build_rev": "20261219050250-1797662095",
       "tris": 137978,
       "replaces": [],
       "url": "assets/hero_studio/arrow_st_block.glb",
@@ -996,18 +2299,58 @@
         "3 Arrow St (BerryLine): Photo-exact 45\u00b0-chamfered bay window ('3' on top-right corner, 'ICE CREAM + SORBET' chalkboard), left double-windows, grey door + gooseneck lamp, shifted 'berry\ud83c\udf66line' signboard directly over the transparent black-line-art winged froyo-cup mural, 5x2nd & 5x3rd aligned windows & anchored diagonal fire-escape stair!",
         "1154\u20131158 Mass Ave: Butter-yellow colonial clapboard on red-brick plinth w/ 3 granite entry steps, 8 shuttered 2nd-floor windows, 4 pitched roof dormers & walk-in Zinneken's, Tibets Jinten & Coming Tea shops!"
       ],
+      "ref_summary": {
+        "total": 3,
+        "exterior": 3,
+        "interior": 0,
+        "valid": 3,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_arrow_st_block/ref_01_sv_faro_patio_left.jpg",
-          "label": "Real 5 Arrow St Red-Brick Neighbor, Faro Courtyard Patio & Service Door"
+          "label": "Real 5 Arrow St Red-Brick Neighbor, Faro Courtyard Patio & Service Door",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Shows the brick courtyard patio and service door of Faro Cafe on Arrow St.",
+          "architectural_cues": [
+            "red brick wall",
+            "white clapboard siding",
+            "fire escape",
+            "brick paving"
+          ]
         },
         {
           "url": "assets/refs/hero_arrow_st_block/ref_02_sv_faro_berryline_full.jpg",
-          "label": "Real Full 3\u20135 Arrow St Faro Caf\u00e9 + BerryLine Clapboard Elevation"
+          "label": "Real Full 3\u20135 Arrow St Faro Caf\u00e9 + BerryLine Clapboard Elevation",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Captures the full white clapboard facade of Faro Cafe and BerryLine along Arrow St.",
+          "architectural_cues": [
+            "white clapboard siding",
+            "fire escape",
+            "outdoor seating",
+            "brick sidewalk"
+          ]
         },
         {
           "url": "assets/refs/hero_arrow_st_block/ref_03_sv_berryline_east_alcove.jpg",
-          "label": "Real 3 Arrow St BerryLine East Mural Patio Alcove, Hedge & Steps"
+          "label": "Real 3 Arrow St BerryLine East Mural Patio Alcove, Hedge & Steps",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Depicts the BerryLine patio alcove with murals, adjacent hedge, and steps leading to the raised Mass Ave grade.",
+          "architectural_cues": [
+            "wall murals",
+            "stone steps",
+            "hedge",
+            "white clapboard siding"
+          ]
         }
       ],
       "views": [
@@ -1091,10 +2434,10 @@
     {
       "id": "hero_zinnekens_1154",
       "name": "Zinneken's Belgian Waffles \u00b7 1154 Mass Ave (Standalone GSD Hero)",
-      "rank": 9,
+      "rank": 11,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797670288",
+      "build_rev": "20261219050250-1797670288",
       "tris": 63216,
       "replaces": [],
       "url": "assets/hero_studio/zinnekens_1154.glb",
@@ -1107,30 +2450,101 @@
         "DISTRESSED APOTHECARY COUNTER & ELEKTRA BAR: Blue-and-white starburst ceramic entry tiles transitioning to dark walnut planks, wall-mounted self-order kiosk, charcoal ceiling w/ Edison bulbs & 4 brass dome pendants, white Shaker drawer-front counter w/ cup pulls, 3D 'ELEKTRA' espresso machine, tea tins, 'TIPS jar' & 'Cold Drinks' cooler!",
         "MOROCCAN TILE KITCHEN & WAFFLE STATION: Black-and-white Moroccan patterned tile pass-through revealing 5 sculpted cast-iron Belgian waffle irons, framed waffle photography & sculpted Li\u00e8ge waffles w/ strawberries, bananas, chocolate & whipped cream!"
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 1,
+        "interior": 5,
+        "valid": 6,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_zinnekens_1154/01_ext_34_1154.jpg",
-          "label": "Real 1154 Mass Ave Storefront, Corner Wing & Dormers"
+          "label": "Real 1154 Mass Ave Storefront, Corner Wing & Dormers",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Exterior view of the standalone clapboard building at 1154 Mass Ave housing Zinneken's.",
+          "architectural_cues": [
+            "colonial clapboard siding",
+            "brick foundation",
+            "dormer windows",
+            "window signage"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnekens_1154/02_logo_closeup.jpg",
-          "label": "Real ZINNEken'S Waffle-Grid Wordmark Logo"
+          "label": "Real ZINNEken'S Waffle-Grid Wordmark Logo",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Close-up graphic of the official Zinneken's waffle-grid wordmark logo.",
+          "architectural_cues": [
+            "wordmark logo",
+            "waffle grid graphic",
+            "brown and tan color palette"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnekens_1154/03_int_waffle_irons.jpg",
-          "label": "Real 5 Cast-Iron Belgian Waffle Irons & Wall Art"
+          "label": "Real 5 Cast-Iron Belgian Waffle Irons & Wall Art",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Interior shot showing the five cast-iron Belgian waffle makers used in the shop.",
+          "architectural_cues": [
+            "cast-iron waffle irons",
+            "stainless steel counter",
+            "waffle wall art"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnekens_1154/04_int_counter.jpg",
-          "label": "Real Apothecary-Drawer Counter, ELEKTRA & Moroccan Tile"
+          "label": "Real Apothecary-Drawer Counter, ELEKTRA & Moroccan Tile",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "View of the main service counter featuring apothecary drawers, an ELEKTRA espresso machine, and Moroccan tile backsplash.",
+          "architectural_cues": [
+            "apothecary-drawer counter",
+            "ELEKTRA espresso machine",
+            "Moroccan patterned tile",
+            "pendant lighting"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnekens_1154/05_int_wide.jpg",
-          "label": "Real Entry Starburst Tile, Kiosk & Main Caf\u00e9"
+          "label": "Real Entry Starburst Tile, Kiosk & Main Caf\u00e9",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Wide interior view from the entrance showing the starburst floor tile, ordering kiosk, and main caf\u00e9 space.",
+          "architectural_cues": [
+            "starburst floor tile",
+            "digital ordering kiosk",
+            "wood plank flooring",
+            "dark painted walls"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnekens_1154/06_int_waffles_detail.jpg",
-          "label": "Real Li\u00e8ge Belgian Waffles w/ Fruit & Chocolate"
+          "label": "Real Li\u00e8ge Belgian Waffles w/ Fruit & Chocolate",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Close-up of the signature Li\u00e8ge Belgian waffles topped with fresh fruit, chocolate drizzle, and whipped cream.",
+          "architectural_cues": [
+            "Li\u00e8ge waffle",
+            "strawberry and banana toppings",
+            "chocolate drizzle",
+            "whipped cream"
+          ]
         }
       ],
       "views": [
@@ -1244,10 +2658,10 @@
     {
       "id": "hero_tatte_bakery",
       "name": "Tatte Bakery & Cafe \u00b7 1288 Mass Ave (Hero ArchViz)",
-      "rank": 10,
+      "rank": 12,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797661971",
+      "build_rev": "20261219050250-1797661971",
       "tris": 79502,
       "replaces": [],
       "url": "assets/hero_studio/tatte_bakery.glb",
@@ -1263,26 +2677,88 @@
         "Signature diagonal black-and-white penny-hex mosaic floor, curved-fan Hungarian bakery scale, oak apothecary cookie drawers & 60+ sculpted croissants, kouign-amann & cake domes",
         "5-plank reclaimed-oak communal harvest table under warm golden tungsten pendant light pools"
       ],
+      "ref_summary": {
+        "total": 5,
+        "exterior": 2,
+        "interior": 3,
+        "valid": 5,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_tatte_bakery/ref_01_ext_gmaps_wide.jpg",
-          "label": "Real 1288 Mass Ave Full Storefront & White Umbrellas"
+          "label": "Real 1288 Mass Ave Full Storefront & White Umbrellas",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "This image provides a clear, wide view of the current Tatte Bakery storefront at 1288 Mass Ave, featuring its signature white umbrellas and outdoor seating.",
+          "architectural_cues": [
+            "red brick facade",
+            "white patio umbrellas",
+            "Tatte storefront signage",
+            "concrete pillars"
+          ]
         },
         {
           "url": "assets/refs/hero_tatte_bakery/ref_02_ext_gmaps_front.jpg",
-          "label": "Real 1288 Entrance Door, Raised Tatte Signs & Blade Sign"
+          "label": "Real 1288 Entrance Door, Raised Tatte Signs & Blade Sign",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "A closer exterior shot accurately showing the main entrance door with the 1288 address, raised lettering, and the hanging blade sign.",
+          "architectural_cues": [
+            "white entrance door",
+            "1288 address numbering",
+            "raised Tatte lettering",
+            "blade sign"
+          ]
         },
         {
           "url": "assets/refs/hero_tatte_bakery/ref_09_int_entry.jpg",
-          "label": "Real Dining Hall, Corrugated Ceiling, Harvest Table & Hex Floor"
+          "label": "Real Dining Hall, Corrugated Ceiling, Harvest Table & Hex Floor",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "This interior view accurately captures the dining hall's aesthetic, including the corrugated ceiling, communal harvest table, and distinctive hex tile floor.",
+          "architectural_cues": [
+            "corrugated ceiling",
+            "hex tile floor",
+            "harvest table",
+            "industrial pendant lights"
+          ]
         },
         {
           "url": "assets/refs/hero_tatte_bakery/ref_12_pastry_croissants.jpg",
-          "label": "Real Oak Apothecary Drawers, Fan Scale & Croissant Counter"
+          "label": "Real Oak Apothecary Drawers, Fan Scale & Croissant Counter",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "The photo clearly displays the pastry counter details, highlighting the oak apothecary drawers, vintage fan scale, and glass display case.",
+          "architectural_cues": [
+            "oak apothecary drawers",
+            "vintage fan scale",
+            "glass pastry case",
+            "white subway tile"
+          ]
         },
         {
           "url": "assets/refs/hero_tatte_bakery/ref_16_espresso_station.jpg",
-          "label": "Real 90\u00b0 Espresso Bar, ATO Clock & HARVARD SQUARE Mosaic"
+          "label": "Real 90\u00b0 Espresso Bar, ATO Clock & HARVARD SQUARE Mosaic",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "This image accurately depicts the espresso bar area, featuring the prominent ATO clock and the location-specific HARVARD SQUARE mosaic tile sign.",
+          "architectural_cues": [
+            "ATO clock",
+            "HARVARD SQUARE mosaic",
+            "dark wood counter",
+            "globe pendant light"
+          ]
         }
       ],
       "views": [
@@ -1381,10 +2857,10 @@
     {
       "id": "hero_harvard_book_store",
       "name": "Harvard Book Store \u00b7 1256 Mass Ave / Hampden Hall (Hero ArchViz)",
-      "rank": 11,
+      "rank": 13,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797583525",
+      "build_rev": "20261219050250-1797583525",
       "tris": 34112,
       "replaces": [
         "bldg_0890"
@@ -1401,30 +2877,97 @@
         "Walk-in Lower Used Books & Remainders Basement (z = -2.85..0.0 m) connected by the compact right-side Plympton St staircase under the bold crimson 'Used Books & More / Remainders Downstairs' sign: white plaster ceiling, exposed pipes, round columns, birch Remainder display tables under oval 'Remainders 40%-80% Off List' signs & wall-to-wall used stacks",
         "40 REAL PUBLISHED OPENLIBRARY BOOK COVERS & DISCRETE 3D SPINE ROWS: Every main-floor display rack, Staff Recommendations tier, browsing aisle end-cap, postcard spinner & lower Remainder table showcases crisp real book covers (`Thinking, Fast and Slow`, `Educated`, `Dune`, `Sapiens`, `Circe`, etc.) + discrete unstretched shelf book rows (zero abstract color blocks!)."
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 2,
+        "interior": 4,
+        "valid": 0,
+        "flagged": 6
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_harvard_book_store/ref_01_ext_massave_front.jpg",
-          "label": "Real 1256 Mass Ave Storefront, Gold Fascia & Paperback/Hardcover Windows"
+          "label": "Real 1256 Mass Ave Storefront, Gold Fascia & Paperback/Hardcover Windows",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Shows the main Mass Ave storefront with gold fascia, but is a UI-heavy screenshot with a side search grid.",
+          "architectural_cues": [
+            "gold fascia lettering",
+            "splayed vestibule",
+            "display windows"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_book_store/ref_02_ext_plympton_corner.jpg",
-          "label": "Real 1902 Hampden Hall Corner, Twin Oval Blade Signs & Wrought-Iron Balconies"
+          "label": "Real 1902 Hampden Hall Corner, Twin Oval Blade Signs & Wrought-Iron Balconies",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Depicts the Hampden Hall corner and twin blade signs, but contains heavy Google Maps UI elements requiring a cleaner crop.",
+          "architectural_cues": [
+            "red brick facade",
+            "twin oval blade signs",
+            "wrought-iron balconies"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_book_store/ref_03_int_aisles_ovals.jpg",
-          "label": "Real Main Floor Long Browsing Aisles, Oval Section Signs & Ceiling Fans"
+          "label": "Real Main Floor Long Browsing Aisles, Oval Section Signs & Ceiling Fans",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Shows the main floor browsing aisles and oval signs, but is a screenshot with a side gallery grid that needs cropping.",
+          "architectural_cues": [
+            "oval section signs",
+            "wood bookshelves",
+            "ceiling fans"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_book_store/ref_04_int_staff_recommendations.jpg",
-          "label": "Real Black Stepped 'Staff Recommendations' Stand & Review Cards"
+          "label": "Real Black Stepped 'Staff Recommendations' Stand & Review Cards",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Captures the stepped staff recommendations stand, but is a UI-heavy screenshot with a side gallery grid.",
+          "architectural_cues": [
+            "black stepped stand",
+            "staff review cards",
+            "front window view"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_book_store/ref_05_int_used_books_stairs.jpg",
-          "label": "Real Right-Side Staircase & Crimson 'Used Books & More' Sign"
+          "label": "Real Right-Side Staircase & Crimson 'Used Books & More' Sign",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "Unknown",
+          "annotation_note": "Shows the staircase to the used books basement, but is a heavily letterboxed and watermarked screenshot requiring a cleaner source.",
+          "architectural_cues": [
+            "crimson basement sign",
+            "staircase handrail",
+            "brick wall detail"
+          ]
         },
         {
           "url": "assets/refs/hero_harvard_book_store/ref_06_int_remainders_basement.jpg",
-          "label": "Real Lower Used Books & Remainders Basement Tables & Columns"
+          "label": "Real Lower Used Books & Remainders Basement Tables & Columns",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Displays the lower level remainders tables and columns, but is a UI-heavy screenshot with a side gallery grid.",
+          "architectural_cues": [
+            "white structural columns",
+            "exposed ceiling pipes",
+            "wood display tables"
+          ]
         }
       ],
       "views": [
@@ -1523,10 +3066,10 @@
     {
       "id": "hero_out_of_town_news",
       "name": "Out of Town News \u00b7 Harvard Square Kiosk (0 Harvard Sq \u00b7 Hero ArchViz)",
-      "rank": 12,
+      "rank": 14,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662188",
+      "build_rev": "20261219050250-1797662188",
       "tris": 24018,
       "replaces": [
         "bldg_0720"
@@ -1543,18 +3086,55 @@
         "Recessed bronze-framed central entrance housing the curved glass-and-bronze cylindrical Cashier Booth, glowing Coca-Cola cooler stocked w/ chilled drink bottles & twin open postcard racks",
         "Flanking illuminated glass display bays ('NATIONAL & FOREIGN PUBLICATIONS \u00b7 1955' & 'OUT OF TOWN NEWS \u00b7 1955') stocked w/ 5 stepped oak shelves & 80 sculpted 3D tilted magazine volumes, framed by banded red-brick & 3D Indiana limestone piers + side entry doors"
       ],
+      "ref_summary": {
+        "total": 3,
+        "exterior": 3,
+        "interior": 0,
+        "valid": 0,
+        "flagged": 3
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_out_of_town_news/ref_01_ext_front_plaza.jpg",
-          "label": "Real 0 Harvard Square Front Plaza Elevation, 'HARVARD SQUARE' Arch & Red Neon"
+          "label": "Real 0 Harvard Square Front Plaza Elevation, 'HARVARD SQUARE' Arch & Red Neon",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "Historic Landmark Ref",
+          "annotation_note": "This image shows the correct Out of Town News kiosk with its iconic arch and neon sign, but it is a UI-heavy search engine screenshot requiring a cleaner crop.",
+          "architectural_cues": [
+            "HARVARD SQUARE arch",
+            "red neon sign",
+            "magazine bays"
+          ]
         },
         {
           "url": "assets/refs/hero_out_of_town_news/ref_02_ext_34_east_corner.jpg",
-          "label": "Real 3/4 Plaza View: Banded Brick Piers, Magazine Bays & Copper Roof"
+          "label": "Real 3/4 Plaza View: Banded Brick Piers, Magazine Bays & Copper Roof",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "Historic Landmark Ref",
+          "annotation_note": "The image accurately depicts the kiosk's banded brick piers and cylindrical cashier booth, but it is flagged due to being an uncropped screenshot with UI elements.",
+          "architectural_cues": [
+            "banded brick piers",
+            "curved copper roof",
+            "cylindrical cashier booth"
+          ]
         },
         {
           "url": "assets/refs/hero_out_of_town_news/ref_03_aerial_copper_roof.jpg",
-          "label": "Real Aerial View: Curved Verdigris Copper Roof & Central Clerestory Cupola"
+          "label": "Real Aerial View: Curved Verdigris Copper Roof & Central Clerestory Cupola",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "Historic Landmark Ref",
+          "annotation_note": "This aerial view captures the kiosk's verdigris roof within the Harvard Square context, but is presented as a heavily UI-cluttered screenshot.",
+          "architectural_cues": [
+            "verdigris copper roof",
+            "central clerestory cupola",
+            "brick plaza"
+          ]
         }
       ],
       "views": [
@@ -1638,10 +3218,10 @@
     {
       "id": "hero_weeks_footbridge",
       "name": "John W. Weeks Footbridge \u00b7 Charles River (Hero ArchViz)",
-      "rank": 13,
+      "rank": 15,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797451322",
+      "build_rev": "20261219050250-1797451322",
       "tris": 42956,
       "replaces": [],
       "url": "assets/hero_studio/weeks_footbridge.glb",
@@ -1656,14 +3236,42 @@
         "Continuous cambered classical turned-baluster Indiana limestone balustrade (hundreds of lathe-turned vase balusters between stone pier pedestals) + bronze memorial bridge plaque",
         "True 45-degree interlocking herringbone red-brick pedestrian walkway, 8 ornate wrought-iron & bronze acorn-globe lanterns w/ scroll brackets & cage ribs, obelisk bollards & landscaped riverside approaches"
       ],
+      "ref_summary": {
+        "total": 2,
+        "exterior": 2,
+        "interior": 0,
+        "valid": 2,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_weeks_footbridge/ref_01_elevation.jpg",
-          "label": "Real John W. Weeks Footbridge 3-Arch Red-Brick Elevation & Pier Medallions"
+          "label": "Real John W. Weeks Footbridge 3-Arch Red-Brick Elevation & Pier Medallions",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear elevation view of the Weeks Footbridge highlighting the three arches, red brickwork, and carved pier medallions.",
+          "architectural_cues": [
+            "red brick facade",
+            "three hollow arches",
+            "carved pier medallions",
+            "stone balustrade"
+          ]
         },
         {
           "url": "assets/refs/hero_weeks_footbridge/ref_02_approach.jpg",
-          "label": "Real Weeks Footbridge Panoramic Charles River View toward Harvard Houses"
+          "label": "Real Weeks Footbridge Panoramic Charles River View toward Harvard Houses",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Panoramic contextual view of the footbridge spanning the Charles River with the Harvard skyline in the background.",
+          "architectural_cues": [
+            "three-arch profile",
+            "river context",
+            "red brick construction"
+          ]
         }
       ],
       "views": [
@@ -1747,10 +3355,10 @@
     {
       "id": "hero_anderson_bridge",
       "name": "Anderson Memorial Bridge \u00b7 JFK St / Charles River (Hero ArchViz)",
-      "rank": 14,
+      "rank": 16,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797450391",
+      "build_rev": "20261219050250-1797450391",
       "tris": 33316,
       "replaces": [],
       "url": "assets/hero_studio/anderson_bridge.glb",
@@ -1765,18 +3373,55 @@
         "Exact 4-lane asphalt roadway w/ double-yellow centerline, dashed lane lines, painted dedicated BIKE LANES w/ bicycle + arrow markings, upright 'BIKE LANE' street signs, cast-iron storm grates & ADA yellow curb ramps",
         "Wide raised cream concrete sidewalks, deeply recessed concrete parapet panels framed by projecting 3D red-brick borders, carved 1913 Nicholas Longworth Anderson memorial stone tablets & 14 tall ornate dark-bronze lampposts"
       ],
+      "ref_summary": {
+        "total": 3,
+        "exterior": 3,
+        "interior": 0,
+        "valid": 3,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_anderson_bridge/ref_01_elevation.jpg",
-          "label": "Real Anderson Memorial Bridge 3-Arch Charles River Elevation"
+          "label": "Real Anderson Memorial Bridge 3-Arch Charles River Elevation",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Wide elevation view of the Anderson Memorial Bridge showing its three arches spanning the Charles River.",
+          "architectural_cues": [
+            "three-arch span",
+            "red brick detailing",
+            "concrete structure"
+          ]
         },
         {
           "url": "assets/refs/hero_anderson_bridge/ref_02_anderson.jpg",
-          "label": "Real Roadway, Painted Bike Lanes, 'BIKE LANE' Sign & Sidewalk Lampposts"
+          "label": "Real Roadway, Painted Bike Lanes, 'BIKE LANE' Sign & Sidewalk Lampposts",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Street-level view of the bridge deck displaying the roadway, painted bike lanes, and historic-style lampposts.",
+          "architectural_cues": [
+            "painted bike lane",
+            "decorative lampposts",
+            "brick parapet walls"
+          ]
         },
         {
           "url": "assets/refs/hero_anderson_bridge/ref_03_anderson.jpg",
-          "label": "Real Banded Red-Brick Quoin Pier Pilasters, Brick Arch Rings & Parapets"
+          "label": "Real Banded Red-Brick Quoin Pier Pilasters, Brick Arch Rings & Parapets",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Detailed view of the bridge's arches highlighting the Beaux-Arts banded red-brick quoin pilasters and brick arch rings.",
+          "architectural_cues": [
+            "banded red-brick quoin pilasters",
+            "brick arch rings",
+            "concrete spandrels"
+          ]
         }
       ],
       "views": [
@@ -1860,10 +3505,10 @@
     {
       "id": "hero_weld_boathouse",
       "name": "Weld Boathouse \u00b7 971 Memorial Dr (Hero ArchViz)",
-      "rank": 15,
+      "rank": 17,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797451329",
+      "build_rev": "20261219050250-1797451329",
       "tris": 37808,
       "replaces": [],
       "url": "assets/hero_studio/weld_boathouse.glb",
@@ -1879,18 +3524,58 @@
         "WALK-IN GROUND-FLOOR BOAT-BAY ROWING SHELL STORAGE HALL: 15 sculpted 3D needle-tapered glossy white & Harvard Crimson racing shells (17m 8-oared eights, fours & singles w/ cockpits, sliding seats & stainless aluminum outriggers) racked two-high on heavy Douglas-fir timber racks + on the floating dock!",
         "32 crimson-bladed Harvard sweeping oars on wall racks, crimson 'H' boathouse banners & honest CAD plaque marking private 2nd-floor athletic locker/erg rooms"
       ],
+      "ref_summary": {
+        "total": 3,
+        "exterior": 3,
+        "interior": 0,
+        "valid": 3,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_weld_boathouse/ref_02_weld.jpg",
-          "label": "Real Weld Boathouse Aerial, Twin Inclined Launch Ramps & Anderson Bridge"
+          "label": "Real Weld Boathouse Aerial, Twin Inclined Launch Ramps & Anderson Bridge",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Aerial view clearly showing the Weld Boathouse's twin inclined launch ramps, red clay tile roof, and its proximity to the Anderson Bridge.",
+          "architectural_cues": [
+            "red clay tile roof",
+            "twin inclined launch ramps",
+            "brick quoins",
+            "arched boat portals"
+          ]
         },
         {
           "url": "assets/refs/hero_weld_boathouse/ref_03_weld.jpg",
-          "label": "Real Semicircular Palladian Gable Fanlight, Clay Tile Roof & Side Windows"
+          "label": "Real Semicircular Palladian Gable Fanlight, Clay Tile Roof & Side Windows",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Exterior perspective highlighting the semicircular Palladian gable fanlight, side windows, and the stucco facade with brick detailing.",
+          "architectural_cues": [
+            "semicircular Palladian fanlight",
+            "stucco facade with brick quoins",
+            "red clay tile roof",
+            "arched side windows"
+          ]
         },
         {
           "url": "assets/refs/hero_weld_boathouse/ref_05_weld.jpg",
-          "label": "Real 9-Arch Riverfront Elevation, Corbel Terrace, Copper Dormers & Chimneys"
+          "label": "Real 9-Arch Riverfront Elevation, Corbel Terrace, Copper Dormers & Chimneys",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Riverfront elevation displaying the nine arched boat portals, central corbel terrace, copper dormers, and tall chimneys.",
+          "architectural_cues": [
+            "9 arched boat portals",
+            "central corbel terrace",
+            "copper dormers",
+            "tall chimneys"
+          ]
         }
       ],
       "views": [
@@ -1989,10 +3674,10 @@
     {
       "id": "hero_john_harvard_yard",
       "name": "John Harvard Statue & University Hall \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 16,
+      "rank": 18,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662047",
+      "build_rev": "20261219050250-1797662047",
       "tris": 235472,
       "replaces": [
         "john_harvard_statue",
@@ -2009,14 +3694,42 @@
         "Charles Bulfinch's historic 1815 white Chelmsford granite University Hall rising directly behind the statue: 6 giant classical pilasters, tall arched 2nd-floor Georgian windows, dual ceremonial granite staircases & balustraded parapet",
         "Authentic Old Harvard Yard diorama: red-brick ceremonial walkways, lush emerald Yard lawn, historic black-iron globe lampposts, 6 colorful Harvard Yard Fermob metal chairs & volumetric American Elm shade trees"
       ],
+      "ref_summary": {
+        "total": 2,
+        "exterior": 2,
+        "interior": 0,
+        "valid": 2,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_john_harvard_yard/detail_john_harvard_statue.jpg",
-          "label": "Real Carved Quincy Granite 'JOHN HARVARD \u00b7 FOUNDER \u00b7 1638' Inscription"
+          "label": "Real Carved Quincy Granite 'JOHN HARVARD \u00b7 FOUNDER \u00b7 1638' Inscription",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "Historic Landmark Ref",
+          "annotation_note": "Close-up detail of the carved Quincy granite base inscription of the John Harvard statue.",
+          "architectural_cues": [
+            "carved granite",
+            "engraved text",
+            "stone texture"
+          ]
         },
         {
           "url": "assets/refs/hero_john_harvard_yard/university_hall_canonical.jpg",
-          "label": "Real 1815 Bulfinch White Chelmsford Granite University Hall Forecourt"
+          "label": "Real 1815 Bulfinch White Chelmsford Granite University Hall Forecourt",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "Historic Landmark Ref",
+          "annotation_note": "Clear exterior view of the white Chelmsford granite facade of University Hall.",
+          "architectural_cues": [
+            "white granite facade",
+            "arched windows",
+            "pilasters",
+            "chimneys"
+          ]
         }
       ],
       "views": [
@@ -2115,10 +3828,10 @@
     {
       "id": "hero_widener_library",
       "name": "Widener Memorial Library \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 17,
+      "rank": 19,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797450252",
+      "build_rev": "20261219050250-1797450252",
       "tris": 147300,
       "replaces": [
         "widener_library"
@@ -2134,14 +3847,43 @@
         "Deep walk-in honed Italian Bottecino cream marble Vestibule & Grand Ceremonial Staircase carpeted in woven crimson-and-gold runner w/ brass stair rods under coffered ceilings & twin 16-arm gilded chandeliers",
         "Harry Elkins Widener Memorial Room: 6 recessed 2-story mahogany bookcase bays stocked w/ 600+ real 3D staggered leather-bound books, brass gallery railing, illuminated Gutenberg Bible vitrine & reading tables w/ emerald Harvard banker's lamps"
       ],
+      "ref_summary": {
+        "total": 2,
+        "exterior": 2,
+        "interior": 0,
+        "valid": 2,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_widener_library/widener_library.jpg",
-          "label": "Real Widener Corinthian Colonnade, Carved Frieze, Veritas Relief & Bronze Grilles"
+          "label": "Real Widener Corinthian Colonnade, Carved Frieze, Veritas Relief & Bronze Grilles",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear, modern view of the main entrance colonnade, frieze, and carved Veritas relief.",
+          "architectural_cues": [
+            "Corinthian columns",
+            "Veritas relief",
+            "bronze grilles",
+            "red brick facade"
+          ]
         },
         {
           "url": "assets/refs/hero_widener_library/widener_canonical.jpg",
-          "label": "Real Widener Memorial Library Grand Steps & Cheek-Walls"
+          "label": "Real Widener Memorial Library Grand Steps & Cheek-Walls",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "Historic Landmark Ref",
+          "annotation_note": "Historic photograph showing the grand steps, cheek-walls, and overall colonnade massing.",
+          "architectural_cues": [
+            "grand steps",
+            "cheek-walls",
+            "colonnade",
+            "cornice"
+          ]
         }
       ],
       "views": [
@@ -2225,10 +3967,10 @@
     {
       "id": "hero_memorial_church",
       "name": "The Memorial Church \u00b7 Harvard Yard (Hero ArchViz)",
-      "rank": 18,
+      "rank": 20,
       "category": "landmark",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662059",
+      "build_rev": "20261219050250-1797662059",
       "tris": 84352,
       "replaces": [
         "memorial_church"
@@ -2244,14 +3986,42 @@
         "Soaring 34m 4-stage Georgian brick tower, balustraded corner urn finials, white wooden belfry stage, 8-column octagonal open cupola lantern, slender needle spire & gleaming 24K golden orb + weathervane",
         "Luminous ivory-white wainscoted Walk-In Georgian Sanctuary: fluted white columns, coffered ceiling, white-and-mahogany box pews w/ crimson cushions, wineglass pulpit, altar & 3-tower golden-pipe Fisk Memorial Organ"
       ],
+      "ref_summary": {
+        "total": 2,
+        "exterior": 2,
+        "interior": 0,
+        "valid": 1,
+        "flagged": 1
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_memorial_church/memorial_church.jpg",
-          "label": "Real Memorial Church of Harvard University, Doric Portico, Blue Door & Autumn Trees"
+          "label": "Real Memorial Church of Harvard University, Doric Portico, Blue Door & Autumn Trees",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Clear, unobstructed view of the Memorial Church's main facade, showing the Doric portico, blue door, and white spire.",
+          "architectural_cues": [
+            "Doric portico",
+            "Robin's-egg blue door",
+            "White spire",
+            "Red brick facade"
+          ]
         },
         {
           "url": "assets/refs/hero_memorial_church/01_mem_gmaps_side_roof.jpg",
-          "label": "Real Side Sanctuary Wall, Dentiled Cornice & Slate Roof"
+          "label": "Real Side Sanctuary Wall, Dentiled Cornice & Slate Roof",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Shows the correct building but is a Google Maps screenshot with UI elements and heavy tree occlusion.",
+          "architectural_cues": [
+            "Red brick facade",
+            "White spire",
+            "Doric columns"
+          ]
         }
       ],
       "views": [
@@ -2335,10 +4105,10 @@
     {
       "id": "hero_brattle_square_florist",
       "name": "Brattle Square Florist \u00b7 52 / 31 Brattle St (Standalone GSD Hero)",
-      "rank": 19,
+      "rank": 21,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797658740",
+      "build_rev": "20261219050250-1797658740",
       "tris": 139037,
       "replaces": [],
       "url": "assets/hero_studio/brattle_square_florist.glb",
@@ -2351,22 +4121,71 @@
         "OVERFLOWING 3D SIDEWALK FLOWER DISPLAYS: 32+ black & bright-yellow cylindrical buckets and terracotta/pastel ceramic pots brimming with sculpted 3D roses, tulips, sunflowers, gerbera daisies, hydrangeas, hyacinths, daffodils & orchids paired with alpha-cutout fern/boxwood foliage sprays & chalkboard price tags!",
         "FULL WALK-IN FLORIST INTERIOR: Exposed red-brick wall w/ 3 tiers of potted plants, 3-door backlit black-framed glass walk-in refrigerated floral cooler, rustic kraft-paper & ribbon-spool workbench w/ POS, 24 sculpted ceramic vases, 12-arm black mid-century sputnik chandelier & hanging slatted wood trellis draped in trailing vines!"
       ],
+      "ref_summary": {
+        "total": 4,
+        "exterior": 3,
+        "interior": 1,
+        "valid": 2,
+        "flagged": 2
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_brattle_square_florist/02_bsf_52_ext_front.jpg",
-          "label": "Real 52 Brattle St Exterior Storefront & Signage"
+          "label": "Real 52 Brattle St Exterior Storefront & Signage",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear exterior view of the current 52 Brattle St storefront, accurately showing the grey sign band and white script window decals.",
+          "architectural_cues": [
+            "red brick facade",
+            "grey sign band",
+            "white script window decals",
+            "yellow blade sign"
+          ]
         },
         {
           "url": "assets/refs/hero_brattle_square_florist/04_bsf_52_flower_buckets.jpg",
-          "label": "Real Sidewalk & Interior Flower Bucket Displays"
+          "label": "Real Sidewalk & Interior Flower Bucket Displays",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "This screenshot contains a large search-grid UI on the left and requires a cleaner crop to focus on the sidewalk flower bucket displays.",
+          "architectural_cues": [
+            "flower buckets",
+            "concrete sidewalk",
+            "cut floral displays"
+          ]
         },
         {
           "url": "assets/refs/hero_brattle_square_florist/03_bsf_52_int_cooler_wide.jpg",
-          "label": "Real Brattle Square Florist Interior, Cooler & Chandelier"
+          "label": "Real Brattle Square Florist Interior, Cooler & Chandelier",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Excellent, wide interior shot accurately depicting the exposed brick wall, extensive flower displays, and the distinctive sputnik chandelier.",
+          "architectural_cues": [
+            "exposed brick wall",
+            "sputnik chandelier",
+            "flower buckets",
+            "terrazzo-style flooring"
+          ]
         },
         {
           "url": "assets/refs/hero_brattle_square_florist/06_bsf_31_historic_day.jpg",
-          "label": "Historic 31 Brattle St Storefront Reference"
+          "label": "Historic 31 Brattle St Storefront Reference",
+          "view_type": "exterior",
+          "validity_status": "OUTDATED",
+          "matches_target": true,
+          "estimated_era": "Pre-2023 Outdated",
+          "annotation_note": "This UI-heavy screenshot shows the historic 31 Brattle St location with its old green awning, which is obsolete for the current 52 Brattle St 3D asset.",
+          "architectural_cues": [
+            "green awning",
+            "concrete plaza seating",
+            "stone facade"
+          ]
         }
       ],
       "views": [
@@ -2450,10 +4269,10 @@
     {
       "id": "hero_van_leeuwen_ice_cream",
       "name": "Van Leeuwen Ice Cream \u00b7 1 Brattle Square, Space C2 (Standalone GSD Hero)",
-      "rank": 20,
+      "rank": 22,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797662173",
+      "build_rev": "20261219050250-1797662173",
       "tris": 85940,
       "replaces": [],
       "url": "assets/hero_studio/van_leeuwen_ice_cream.glb",
@@ -2466,22 +4285,69 @@
         "DIPPING CABINETS & TURBO AIR PINT FREEZER: Twin stainless LED-lit glass dipping cabinets displaying 24 sculpted swirled 3D dairy & vegan ice cream tubs behind pastel flavor decals, 3 horizontal digital menu screens & upright Turbo Air double glass-door pint freezer reading 'IF YOU HAVE A MOUTH, WE HAVE A FLAVOR' packed with rainbow-grouped labeled Van Leeuwen pints!",
         "SIGNATURE PASTEL INTERIOR: Vertical stacked glossy pink subway tiles, 126-rib 3D fluted pink wainscoting & full-height feature wall w/ diagonal 3D pastel sprinkle bars and black cursive 'Van Leeuwen' sign, staggered white opal globe pendants, round bistro & communal wood tables w/ blonde stools & wall prints!"
       ],
+      "ref_summary": {
+        "total": 4,
+        "exterior": 1,
+        "interior": 3,
+        "valid": 0,
+        "flagged": 4
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_van_leeuwen_ice_cream/02_vli_gmaps_exterior.jpg",
-          "label": "Real 1 Brattle Square Exterior Storefront & Blush Awnings"
+          "label": "Real 1 Brattle Square Exterior Storefront & Blush Awnings",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "This Google Maps screenshot shows the correct exterior with blush-pink awnings but includes heavy UI elements and a side collage.",
+          "architectural_cues": [
+            "blush-pink awnings",
+            "script logo signage",
+            "glass storefront"
+          ]
         },
         {
           "url": "assets/refs/hero_van_leeuwen_ice_cream/04_vli_gmaps_dipping_cabinet.jpg",
-          "label": "Real Dipping Cabinets, Pink Subway Tile & 3 Digital Menus"
+          "label": "Real Dipping Cabinets, Pink Subway Tile & 3 Digital Menus",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "The image accurately depicts the interior dipping cabinets and pink subway tile, but is flagged for being a UI-heavy screenshot.",
+          "architectural_cues": [
+            "pink subway tile",
+            "glass dipping cabinets",
+            "digital menu boards"
+          ]
         },
         {
           "url": "assets/refs/hero_van_leeuwen_ice_cream/06_vli_gmaps_pint_freezer.jpg",
-          "label": "Real Turbo Air Pint Freezer & Rainbow Pint Shelves"
+          "label": "Real Turbo Air Pint Freezer & Rainbow Pint Shelves",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "This screenshot captures the Turbo Air pint freezer with rainbow shelves, though it requires a cleaner crop to remove the search interface.",
+          "architectural_cues": [
+            "glass door freezer",
+            "rainbow pint shelves",
+            "illuminated top sign"
+          ]
         },
         {
           "url": "assets/refs/hero_van_leeuwen_ice_cream/05_vli_gmaps_feature_wall_pendants.jpg",
-          "label": "Real Fluted Pink Sprinkle Feature Wall & Globe Pendants"
+          "label": "Real Fluted Pink Sprinkle Feature Wall & Globe Pendants",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "The fluted pink sprinkle feature wall and globe pendants are visible, but the image is a screenshot with significant UI clutter.",
+          "architectural_cues": [
+            "fluted pink wall",
+            "oversized sprinkle decor",
+            "globe pendant lights"
+          ]
         }
       ],
       "views": [
@@ -2565,10 +4431,10 @@
     {
       "id": "hero_petali_flowers",
       "name": "Petali Flowers \u00b7 92 Mt. Auburn St (Standalone GSD Hero)",
-      "rank": 21,
+      "rank": 23,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797665889",
+      "build_rev": "20261219050250-1797665889",
       "tris": 145302,
       "replaces": [],
       "url": "assets/hero_studio/petali_flowers.glb",
@@ -2581,30 +4447,97 @@
         "BOHEMIAN LOFT INTERIOR: Exposed concrete columns & spiral HVAC ductwork, directional warm track spotlights, 5 draped patterned kilim rugs w/ swaying fringes, Persian floor runner, gunmetal 3-door stainless floral cooler & antique cream apothecary cabinet!",
         "SCULPTED 3D FLORALS & TABLES: Barrel & wavy live-edge timber flower tables brimming with 15 sculpted vases of 36-petal sunflowers, calla lilies & roses, eucalyptus filler, painted forest-green display table & botanical books!"
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 3,
+        "interior": 3,
+        "valid": 6,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_petali_flowers/01_ext_34_streetview.jpg",
-          "label": "Real 92 Mt. Auburn St Street View Curtain Wall & Planters"
+          "label": "Real 92 Mt. Auburn St Street View Curtain Wall & Planters",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Street view captures the modern glass curtain wall facade, gold window lettering, and hanging planters of the floral shop.",
+          "architectural_cues": [
+            "glass curtain wall",
+            "hanging planters",
+            "gold window lettering"
+          ]
         },
         {
           "url": "assets/refs/hero_petali_flowers/02_ext_front_doorway.jpg",
-          "label": "Real Front Doorway, Canopy & Gold Glass Lettering"
+          "label": "Real Front Doorway, Canopy & Gold Glass Lettering",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Angled view of the storefront entrance highlights the weathered wood blade sign, glass door, and outdoor potted plants.",
+          "architectural_cues": [
+            "weathered wood blade sign",
+            "glass entrance door",
+            "potted plants"
+          ]
         },
         {
           "url": "assets/refs/hero_petali_flowers/03_signage_closeup.jpg",
-          "label": "Real Weathered Wood 'petali flowers' Blade Sign"
+          "label": "Real Weathered Wood 'petali flowers' Blade Sign",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Detailed view focusing on the rustic wooden blade sign with the shop's logo hanging from a metal bracket above the entrance.",
+          "architectural_cues": [
+            "wooden blade sign",
+            "metal sign bracket",
+            "glass facade"
+          ]
         },
         {
           "url": "assets/refs/hero_petali_flowers/04_int_main.jpg",
-          "label": "Real Interior Counter, Displays & Track Lighting"
+          "label": "Real Interior Counter, Displays & Track Lighting",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "Pre-2023 Outdated",
+          "annotation_note": "Older interior view displays the rustic display tables, track lighting, and exposed ductwork characteristic of the shop's design.",
+          "architectural_cues": [
+            "exposed ductwork",
+            "track lighting",
+            "rustic display tables"
+          ]
         },
         {
           "url": "assets/refs/hero_petali_flowers/05_int_flowers.jpg",
-          "label": "Real Fresh Flower Table & Exposed Ductwork"
+          "label": "Real Fresh Flower Table & Exposed Ductwork",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Interior shot focuses on a round display table filled with fresh flower arrangements in glass vases beneath exposed ductwork.",
+          "architectural_cues": [
+            "round display table",
+            "glass vases",
+            "exposed ductwork"
+          ]
         },
         {
           "url": "assets/refs/hero_petali_flowers/06_int_wide.jpg",
-          "label": "Real Hanging Kilim Rugs & Stainless Floral Cooler"
+          "label": "Real Hanging Kilim Rugs & Stainless Floral Cooler",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Wide interior perspective reveals hanging kilim rugs, concrete columns, and various floral displays including a stainless cooler.",
+          "architectural_cues": [
+            "hanging kilim rugs",
+            "concrete column",
+            "floral cooler"
+          ]
         }
       ],
       "views": [
@@ -2718,10 +4651,10 @@
     {
       "id": "hero_warby_parker",
       "name": "Warby Parker Cambridge \u00b7 39 JFK St, Suite A1 (Standalone GSD Hero)",
-      "rank": 22,
+      "rank": 24,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797665856",
+      "build_rev": "20261219050250-1797665856",
       "tris": 178612,
       "replaces": [],
       "url": "assets/hero_studio/warby_parker.glb",
@@ -2734,30 +4667,101 @@
         "ICONIC LIBRARY & MURAL INTERIOR: Glossy diagonal checkerboard terrazzo floor, mirrored ceiling grid, floor-to-ceiling walnut eyewear bays holding ~300 varied hardcover library books & sculpted 3D eyeglass frames, card-catalog island & 'THE FINCH ROOM' case alcove!",
         "FLUTED MARBLE REFERENCE DESK: 64-flute Carrara marble counter w/ brushed gold-brass 'REFERENCE DESK' letters, LED kickplate, iPad POS stations, optical lensometer, opal globe pendants & 2K Harvard Square eyewear line-art mural!"
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 2,
+        "interior": 4,
+        "valid": 6,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_warby_parker/01_ext_front.jpg",
-          "label": "Real 39 JFK St Chamfered Corner Building & Blue Doors"
+          "label": "Real 39 JFK St Chamfered Corner Building & Blue Doors",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2021 Recent",
+          "annotation_note": "Shows the exterior chamfered corner building with the Warby Parker signage and distinctive blue doors.",
+          "architectural_cues": [
+            "red brick facade",
+            "chamfered corner",
+            "blue double doors",
+            "canopy signage"
+          ]
         },
         {
           "url": "assets/refs/hero_warby_parker/02_signage_doorway.jpg",
-          "label": "Real WARBY PARKER Canopy Signage & Doorway"
+          "label": "Real WARBY PARKER Canopy Signage & Doorway",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2021 Recent",
+          "annotation_note": "Provides a clear view of the storefront entrance, featuring the blue grid doors and illuminated canopy sign.",
+          "architectural_cues": [
+            "blue grid doors",
+            "illuminated canopy sign",
+            "brick pillars"
+          ]
         },
         {
           "url": "assets/refs/hero_warby_parker/03_int_main.jpg",
-          "label": "Real Eyewear Showroom & Library Bays"
+          "label": "Real Eyewear Showroom & Library Bays",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2022 Recent",
+          "annotation_note": "Displays the interior showroom with walnut library bays, terrazzo flooring, and a portion of the custom mural.",
+          "architectural_cues": [
+            "walnut library bays",
+            "terrazzo flooring",
+            "custom mural",
+            "central display counter"
+          ]
         },
         {
           "url": "assets/refs/hero_warby_parker/04_int_shelves.jpg",
-          "label": "Real Walnut Eyewear Wall Shelves & Books"
+          "label": "Real Walnut Eyewear Wall Shelves & Books",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2019 Recent",
+          "annotation_note": "Close-up of the eyewear products displayed on the signature walnut shelving with brass price tags.",
+          "architectural_cues": [
+            "walnut shelving",
+            "brass price tag",
+            "eyewear products"
+          ]
         },
         {
           "url": "assets/refs/hero_warby_parker/05_int_counter_mural.jpg",
-          "label": "Real Marble Reference Desk & Harvard Sq Mural"
+          "label": "Real Marble Reference Desk & Harvard Sq Mural",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2019 Recent",
+          "annotation_note": "Shows the marble reference desk, the custom Harvard Square mural, and the illuminated eyewear bays.",
+          "architectural_cues": [
+            "marble reference desk",
+            "custom mural",
+            "illuminated shelving bays",
+            "checkered terrazzo floor"
+          ]
         },
         {
           "url": "assets/refs/hero_warby_parker/06_int_wide.jpg",
-          "label": "Real Terrazzo Floor, Fluted Desk & Wide Layout"
+          "label": "Real Terrazzo Floor, Fluted Desk & Wide Layout",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018 Recent",
+          "annotation_note": "Wide interior shot highlighting the fluted marble reference desk, the full custom mural, and the terrazzo floor pattern.",
+          "architectural_cues": [
+            "fluted marble desk",
+            "custom mural",
+            "terrazzo floor",
+            "globe pendant lights"
+          ]
         }
       ],
       "views": [
@@ -2871,10 +4875,10 @@
     {
       "id": "hero_zinnia_jewelry",
       "name": "Zinnia Jewelry \u00b7 1300 Mass Ave (Standalone GSD Hero)",
-      "rank": 23,
+      "rank": 25,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797668085",
+      "build_rev": "20261219050250-1797668085",
       "tris": 234124,
       "replaces": [],
       "url": "assets/hero_studio/zinnia_jewelry.glb",
@@ -2887,30 +4891,102 @@
         "WARM SUNLIT BOUTIQUE INTERIOR: Honey-oak plank floor, exposed interior brick wall, acoustic T-bar drop ceiling w/ suspended track spots, 3 curved cherry-wood-capped glass vitrine towers w/ LED puck downlights & draped linen jewelry table!",
         "SCULPTED JEWELRY & MERCH: 36-seg anatomical linen necklace busts w/ V-curve metallic necklaces, earring racks, copper scrolled carousel, hand-woven 3D wicker baskets, wooden crates, A-frame hat ladder & cherry-blossom vase!"
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 3,
+        "interior": 3,
+        "valid": 6,
+        "flagged": 0
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_zinnia_jewelry/01_ext_front.jpg",
-          "label": "Real 1300 Mass Ave Illuminated Storefront"
+          "label": "Real 1300 Mass Ave Illuminated Storefront",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear exterior view of the Zinnia Jewelry storefront at 1300 Mass Ave showing the illuminated windows, signage, and entrance.",
+          "architectural_cues": [
+            "seafoam patina sign plaque",
+            "black painted trim",
+            "1300 address numbers on glass",
+            "illuminated display windows"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnia_jewelry/02_ext_34_streetview.jpg",
-          "label": "Real Linden St Corner, Copper Bay & Zinnia Blade Sign"
+          "label": "Real Linden St Corner, Copper Bay & Zinnia Blade Sign",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Street view showing the corner location of Zinnia Jewelry with its blade sign, black trim, and brick facade context.",
+          "architectural_cues": [
+            "red brick facade",
+            "Zinnia blade sign",
+            "black storefront trim",
+            "copper bay window above"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnia_jewelry/03_signage_doorway.jpg",
-          "label": "Real Seafoam Patina Zinnia Plaque & Doorway"
+          "label": "Real Seafoam Patina Zinnia Plaque & Doorway",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Close-up of the entrance showing the distinctive seafoam patina Zinnia plaque and the 1300 address on the glass door.",
+          "architectural_cues": [
+            "seafoam patina plaque",
+            "glass door with address",
+            "black columns",
+            "gooseneck lighting"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnia_jewelry/04_int_main.jpg",
-          "label": "Real Interior Vitrines, Wood Tables & Wicker Baskets"
+          "label": "Real Interior Vitrines, Wood Tables & Wicker Baskets",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Interior view showing the shop's layout with curved glass vitrines, wood display tables, and wicker storage baskets.",
+          "architectural_cues": [
+            "curved glass vitrine",
+            "wood display tables",
+            "wicker baskets",
+            "track lighting"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnia_jewelry/05_int_table_detail.jpg",
-          "label": "Real Jewelry Display Table Close-Up"
+          "label": "Real Jewelry Display Table Close-Up",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Close-up of a jewelry display table showing linen busts and wooden elements used for merchandising.",
+          "architectural_cues": [
+            "linen busts",
+            "wood display table",
+            "grey fabric mat"
+          ]
         },
         {
           "url": "assets/refs/hero_zinnia_jewelry/06_int_glass_case.jpg",
-          "label": "Real Illuminated Curved Glass Jewelry Case"
+          "label": "Real Illuminated Curved Glass Jewelry Case",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2020\u20132023 Recent",
+          "annotation_note": "Close-up of an illuminated curved glass jewelry case displaying various items on glass shelves.",
+          "architectural_cues": [
+            "curved glass case",
+            "interior spot lighting",
+            "glass shelves",
+            "jewelry display busts"
+          ]
         }
       ],
       "views": [
@@ -3024,10 +5100,10 @@
     {
       "id": "hero_hokkaido_ramen_santouka",
       "name": "Hokkaido Ramen Santouka \u00b7 1 Bow St (Standalone GSD Hero)",
-      "rank": 24,
+      "rank": 26,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797667775",
+      "build_rev": "20261219050250-1797667775",
       "tris": 125196,
       "replaces": [],
       "url": "assets/hero_studio/hokkaido_ramen_santouka.glb",
@@ -3040,30 +5116,100 @@
         "INDUSTRIAL RAMEN HALL: 3D relief horizontal slate-tile back wall, flared mushroom concrete column, acoustic ceiling clouds, spiral HVAC duct, articulated matte-black spider-arm chandelier, beverage cooler & framed Japanese posters!",
         "COMMUNAL DINING & OPEN KITCHEN: Open pass-through w/ KDS screen, hanging ladles, rice warmer & nested bowl stacks; white/black communal tables w/ upright compound herb planters & served tonkotsu ramen bowls on trays!"
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 2,
+        "interior": 4,
+        "valid": 3,
+        "flagged": 3
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/01_ext_front.jpg",
-          "label": "Real 1 Bow St Front Storefront, Signage & Calligraphy"
+          "label": "Real 1 Bow St Front Storefront, Signage & Calligraphy",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear front view of the storefront showing the raised silver signage, frosted calligraphy, and food display window.",
+          "architectural_cues": [
+            "raised silver signage",
+            "frosted window calligraphy",
+            "black awning",
+            "food display window"
+          ]
         },
         {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/02_ext_34_angle.jpg",
-          "label": "Real Daytime 3/4 Angle, Pilasters & Awning"
+          "label": "Real Daytime 3/4 Angle, Pilasters & Awning",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Daytime 3/4 angle showing the black awning, pilasters, and side entrance.",
+          "architectural_cues": [
+            "black awning",
+            "raised silver signage",
+            "frosted window calligraphy",
+            "pilasters"
+          ]
         },
         {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/03_int_main.jpg",
-          "label": "Real Main Dining Hall, Spider Chandelier & Slate Wall"
+          "label": "Real Main Dining Hall, Spider Chandelier & Slate Wall",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear interior view showing the main dining hall, spider chandelier, and slate wall.",
+          "architectural_cues": [
+            "spider chandelier",
+            "slate wall",
+            "round concrete column",
+            "communal table"
+          ]
         },
         {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/04_int_booths_kitchen.jpg",
-          "label": "Real Booths, Round Columns & Open Kitchen"
+          "label": "Real Booths, Round Columns & Open Kitchen",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "Unknown",
+          "annotation_note": "Google Image Search screenshot showing various interior angles, requiring manual review or cleaner crops.",
+          "architectural_cues": [
+            "spider chandelier",
+            "round concrete columns",
+            "booth seating"
+          ]
         },
         {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/05_int_dining_angle.jpg",
-          "label": "Real Dining Room Additional Angle"
+          "label": "Real Dining Room Additional Angle",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "Unknown",
+          "annotation_note": "Google Image Search screenshot showing the dining room, heavily UI-occluded.",
+          "architectural_cues": [
+            "spider chandelier",
+            "round concrete columns",
+            "dining tables"
+          ]
         },
         {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/06_int_wide.jpg",
-          "label": "Real Wide Interior Layout"
+          "label": "Real Wide Interior Layout",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "Unknown",
+          "annotation_note": "Google Image Search screenshot showing a wide interior layout, heavily UI-occluded.",
+          "architectural_cues": [
+            "slate wall",
+            "round concrete columns",
+            "dining tables"
+          ]
         }
       ],
       "views": [
@@ -3177,10 +5323,10 @@
     {
       "id": "hero_the_friendly_toast",
       "name": "The Friendly Toast \u00b7 1230 Mass Ave (Standalone GSD Hero)",
-      "rank": 25,
+      "rank": 27,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797669946",
+      "build_rev": "20261219050250-1797669946",
       "tris": 236336,
       "replaces": [],
       "url": "assets/hero_studio/the_friendly_toast.glb",
@@ -3193,30 +5339,99 @@
         "VIBRANT RETRO BRUNCH INTERIOR: Emerald green paneled walls w/ 26-piece vintage art collage, glossy orange subway-tile back wall, bold toast-patterned column w/ inverted orange cone capital, glowing cyan/crimson 'BRUNCH BAR' neon & galvanized spiral HVAC ducts!",
         "DINER BOOTHS & CHERRY-RED BAR: Tufted green-and-white plaid vinyl booths, atomic boomerang Formica tables, pillowed yellow/purple/blue swivel chairs, ruby-red glass Mondrian divider, cherry-red back-bar stocked w/ 33 sculpted liquor bottles & hanging wine glasses!"
       ],
+      "ref_summary": {
+        "total": 6,
+        "exterior": 2,
+        "interior": 4,
+        "valid": 3,
+        "flagged": 3
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_the_friendly_toast/01_ext_34_angle.jpg",
-          "label": "Real 1230 Mass Ave Exterior, Orange Door & Patio Chairs"
+          "label": "Real 1230 Mass Ave Exterior, Orange Door & Patio Chairs",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Clear street-level view of the restaurant's facade featuring the 3D logo, black awning, and signature orange door.",
+          "architectural_cues": [
+            "3D logo sign",
+            "black awning",
+            "orange door",
+            "brick sidewalk"
+          ]
         },
         {
           "url": "assets/refs/hero_the_friendly_toast/02_signage_closeup.jpg",
-          "label": "Real Multicolored 'the Friendly Toast' Sign Close-Up"
+          "label": "Real Multicolored 'the Friendly Toast' Sign Close-Up",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Google Image search screenshot displaying multiple exterior and interior thumbnails that requires a cleaner crop for reference.",
+          "architectural_cues": [
+            "search grid UI",
+            "facade thumbnail",
+            "interior thumbnails"
+          ]
         },
         {
           "url": "assets/refs/hero_the_friendly_toast/03_int_main_bar.jpg",
-          "label": "Real Wide Dining Room, Toast Column & Brunch Bar"
+          "label": "Real Wide Dining Room, Toast Column & Brunch Bar",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Comprehensive interior shot capturing the emerald green walls, plaid booths, and the illuminated 'Brunch Bar' neon sign.",
+          "architectural_cues": [
+            "emerald green walls",
+            "plaid booths",
+            "Brunch Bar neon",
+            "toast column"
+          ]
         },
         {
           "url": "assets/refs/hero_the_friendly_toast/04_menu_logo.jpg",
-          "label": "Real Retro Menu Cover & Boomerang Table"
+          "label": "Real Retro Menu Cover & Boomerang Table",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2023\u20132024 Recent",
+          "annotation_note": "Close-up view of the restaurant's colorful retro menu cover placed on a classic boomerang-patterned table.",
+          "architectural_cues": [
+            "retro menu cover",
+            "boomerang table pattern",
+            "red menu binding"
+          ]
         },
         {
           "url": "assets/refs/hero_the_friendly_toast/05_int_red_bar.jpg",
-          "label": "Real Cherry-Red Retro Bar Counter & Shelving"
+          "label": "Real Cherry-Red Retro Bar Counter & Shelving",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Search results collage highlighting the cherry-red retro bar counter and shelving, which needs to be cropped for proper use.",
+          "architectural_cues": [
+            "search grid UI",
+            "cherry-red bar",
+            "bar stools"
+          ]
         },
         {
           "url": "assets/refs/hero_the_friendly_toast/06_int_booths_art.jpg",
-          "label": "Real Booths, Blue Diner Chairs & Vintage Wall Art"
+          "label": "Real Booths, Blue Diner Chairs & Vintage Wall Art",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024\u20132026 Current",
+          "annotation_note": "Image search grid showing the dining area with blue retro diner chairs and vintage wall art, requiring manual cropping.",
+          "architectural_cues": [
+            "search grid UI",
+            "blue diner chairs",
+            "vintage wall art"
+          ]
         }
       ],
       "views": [
@@ -3330,10 +5545,10 @@
     {
       "id": "hero_blue_bottle_coffee",
       "name": "Blue Bottle Coffee \u00b7 40 Bow St (Standalone GSD Hero)",
-      "rank": 26,
+      "rank": 28,
       "category": "building",
       "status": "ACTIVE",
-      "build_rev": "20261219035947-1797670536",
+      "build_rev": "20261219050250-1797670536",
       "tris": 77012,
       "replaces": [],
       "url": "assets/hero_studio/blue_bottle_coffee.glb",
@@ -3346,34 +5561,111 @@
         "AIRY MINIMALIST CAF\u00c9: Clearcoated honed concrete floor, ceiling-flush blond oak cabinetry w/ 3D cyan bottle logo & 3 white slatted menu boards, brushed stainless bar top, recessed cold cooler (NOLA cartons, oat milk & yogurt) & frameless glass pastry case!",
         "ESPRESSO, POUR-OVER & RETAIL: Sculpted La Marzocco Linea PB, twin Mazzer grinders, Acaia scale pour-over dripper & gooseneck kettles, long oak standing bar, 3 white floating retail shelves w/ coffee pouches/tins & Tom Dixon Beat-inspired white/gold teardrop pendants!"
       ],
+      "ref_summary": {
+        "total": 7,
+        "exterior": 4,
+        "interior": 3,
+        "valid": 0,
+        "flagged": 7
+      },
       "ref_photos": [
         {
           "url": "assets/refs/hero_blue_bottle_coffee/01_ext_34_pra.jpg",
-          "label": "Real 40 Bow St 4-Story Corner Building & Shingles"
+          "label": "Real 40 Bow St 4-Story Corner Building & Shingles",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2020\u20132024 Recent",
+          "annotation_note": "This is a screenshot of a Google Image search grid showing the correct 4-story exterior, but it requires a cleaner crop to remove the UI.",
+          "architectural_cues": [
+            "4-story facade",
+            "scalloped shingles",
+            "dark storefront trim"
+          ]
         },
         {
           "url": "assets/refs/hero_blue_bottle_coffee/02_ext_entrance.jpg",
-          "label": "Real Arched Bow St Entrance & Dark Charcoal Trim"
+          "label": "Real Arched Bow St Entrance & Dark Charcoal Trim",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2020\u20132024 Recent",
+          "annotation_note": "This search grid screenshot highlights the arched Bow St entrance of the target location but needs to be cropped for proper reference use.",
+          "architectural_cues": [
+            "arched entrance",
+            "dark charcoal trim",
+            "glass storefront"
+          ]
         },
         {
           "url": "assets/refs/hero_blue_bottle_coffee/03_signage_blade.jpg",
-          "label": "Real Projecting Cyan-Bottle Blade Sign"
+          "label": "Real Projecting Cyan-Bottle Blade Sign",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2020\u20132024 Recent",
+          "annotation_note": "The image is a UI-heavy search results screenshot featuring the correct Blue Bottle blade sign, requiring a manual crop.",
+          "architectural_cues": [
+            "projecting blade sign",
+            "cyan bottle logo",
+            "dark sign casing"
+          ]
         },
         {
           "url": "assets/refs/hero_blue_bottle_coffee/04_int_counter.jpg",
-          "label": "Real Blond Oak Counter, Seating & Pendants"
+          "label": "Real Blond Oak Counter, Seating & Pendants",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2021 Recent",
+          "annotation_note": "This is an uncropped Google Maps screenshot showing the correct interior blond oak counter, flagged for UI and large black borders.",
+          "architectural_cues": [
+            "blond oak counter",
+            "white chairs",
+            "pendant lights"
+          ]
         },
         {
           "url": "assets/refs/hero_blue_bottle_coffee/05_int_bar_straight.jpg",
-          "label": "Real Straight-On Espresso Bar & Menu Boards"
+          "label": "Real Straight-On Espresso Bar & Menu Boards",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2024 Current",
+          "annotation_note": "This Google Maps screenshot displays the correct straight-on view of the espresso bar but needs cropping to remove UI elements and black margins.",
+          "architectural_cues": [
+            "espresso machine",
+            "menu boards",
+            "blond oak cabinetry"
+          ]
         },
         {
           "url": "assets/refs/hero_blue_bottle_coffee/06_int_retail_wide.jpg",
-          "label": "Real Standing Oak Bar & White Retail Shelves"
+          "label": "Real Standing Oak Bar & White Retail Shelves",
+          "view_type": "interior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2020\u20132024 Recent",
+          "annotation_note": "This search grid screenshot shows the correct interior layout with the standing oak bar, but is heavily cluttered with UI and other images.",
+          "architectural_cues": [
+            "standing oak bar",
+            "white retail shelves",
+            "concrete floor"
+          ]
         },
         {
           "url": "assets/refs/hero_blue_bottle_coffee/07_ext_official_corner.jpg",
-          "label": "Real Official Blue Bottle Corner Exterior"
+          "label": "Real Official Blue Bottle Corner Exterior",
+          "view_type": "exterior",
+          "validity_status": "COLLAGE_REVIEW",
+          "matches_target": true,
+          "estimated_era": "2020\u20132024 Recent",
+          "annotation_note": "This is a screenshot of image search results showing the correct corner exterior of the target building, needing a cleaner crop.",
+          "architectural_cues": [
+            "corner building",
+            "scalloped shingles",
+            "arched doorway"
+          ]
         }
       ],
       "views": [
