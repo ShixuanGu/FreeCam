@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219182809",
+  "build_rev": "20261219224946",
   "hero_assets": [
     {
       "id": "hero_harvard_sec",
@@ -8,7 +8,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797584414",
+      "build_rev": "20261219224946-1797584414",
       "tris": 921812,
       "replaces": [],
       "url": "assets/hero_studio/harvard_sec.glb",
@@ -233,7 +233,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797662193",
+      "build_rev": "20261219224946-1797662193",
       "tris": 42920,
       "replaces": [],
       "url": "assets/hero_studio/harvard_mbta_plaza.glb",
@@ -413,7 +413,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797712128",
+      "build_rev": "20261219224946-1797712128",
       "tris": 136010,
       "replaces": [],
       "url": "assets/hero_studio/le_macaron_pastries.glb",
@@ -1499,7 +1499,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797712116",
+      "build_rev": "20261219224946-1797712116",
       "tris": 102784,
       "replaces": [],
       "url": "assets/hero_studio/blank_street_coffee.glb",
@@ -2572,7 +2572,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797712094",
+      "build_rev": "20261219224946-1797712094",
       "tris": 224754,
       "replaces": [],
       "url": "assets/hero_studio/leavitt_peirce.glb",
@@ -3953,7 +3953,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797711648",
+      "build_rev": "20261219224946-1797711648",
       "tris": 248584,
       "replaces": [],
       "url": "assets/hero_studio/jp_licks.glb",
@@ -5337,7 +5337,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797662189",
+      "build_rev": "20261219224946-1797662189",
       "tris": 88600,
       "replaces": [],
       "url": "assets/hero_studio/harvard_lampoon.glb",
@@ -5576,7 +5576,7 @@
       "category": "block",
       "status": "LOCKED_GOLD",
       "review_state": "FINALIZED",
-      "build_rev": "20261219182809-1797574710",
+      "build_rev": "20261219224946-1797574710",
       "tris": 848782,
       "replaces": [],
       "url": "assets/hero_studio/abbot_coop_block.glb",
@@ -5774,7 +5774,7 @@
       "category": "block",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797711521",
+      "build_rev": "20261219224946-1797711521",
       "tris": 107892,
       "replaces": [],
       "url": "assets/hero_studio/brattle_block.glb",
@@ -6003,7 +6003,7 @@
       "category": "block",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797722709",
+      "build_rev": "20261219224946-1797722709",
       "tris": 208484,
       "replaces": [],
       "url": "assets/hero_studio/arrow_st_block.glb",
@@ -6201,7 +6201,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797670288",
+      "build_rev": "20261219224946-1797670288",
       "tris": 63216,
       "replaces": [],
       "url": "assets/hero_studio/zinnekens_1154.glb",
@@ -7325,7 +7325,7 @@
       "category": "building",
       "status": "LOCKED_GOLD",
       "review_state": "FINALIZED",
-      "build_rev": "20261219182809-1797661971",
+      "build_rev": "20261219224946-1797661971",
       "tris": 79502,
       "replaces": [],
       "url": "assets/hero_studio/tatte_bakery.glb",
@@ -7603,7 +7603,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797583525",
+      "build_rev": "20261219224946-1797583525",
       "tris": 34112,
       "replaces": [
         "bldg_0890"
@@ -7910,7 +7910,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797662188",
+      "build_rev": "20261219224946-1797662188",
       "tris": 24018,
       "replaces": [
         "bldg_0720"
@@ -8108,7 +8108,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797451322",
+      "build_rev": "20261219224946-1797451322",
       "tris": 42956,
       "replaces": [],
       "url": "assets/hero_studio/weeks_footbridge.glb",
@@ -8276,7 +8276,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797450391",
+      "build_rev": "20261219224946-1797450391",
       "tris": 33316,
       "replaces": [],
       "url": "assets/hero_studio/anderson_bridge.glb",
@@ -8472,7 +8472,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797451329",
+      "build_rev": "20261219224946-1797451329",
       "tris": 37808,
       "replaces": [],
       "url": "assets/hero_studio/weld_boathouse.glb",
@@ -8687,7 +8687,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797662047",
+      "build_rev": "20261219224946-1797662047",
       "tris": 235472,
       "replaces": [
         "john_harvard_statue",
@@ -8872,7 +8872,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797450252",
+      "build_rev": "20261219224946-1797450252",
       "tris": 147300,
       "replaces": [
         "widener_library"
@@ -9042,7 +9042,7 @@
       "category": "landmark",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797662059",
+      "build_rev": "20261219224946-1797662059",
       "tris": 84352,
       "replaces": [
         "memorial_church"
@@ -9211,7 +9211,7 @@
       "category": "building",
       "status": "LOCKED_GOLD",
       "review_state": "FINALIZED",
-      "build_rev": "20261219182809-1797658740",
+      "build_rev": "20261219224946-1797658740",
       "tris": 139037,
       "replaces": [],
       "url": "assets/hero_studio/brattle_square_florist.glb",
@@ -9437,7 +9437,7 @@
       "category": "building",
       "status": "LOCKED_GOLD",
       "review_state": "FINALIZED",
-      "build_rev": "20261219182809-1797662173",
+      "build_rev": "20261219224946-1797662173",
       "tris": 85940,
       "replaces": [],
       "url": "assets/hero_studio/van_leeuwen_ice_cream.glb",
@@ -9663,7 +9663,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "FRESH_REVIEW",
-      "build_rev": "20261219182809-1797716170",
+      "build_rev": "20261219224946-1797716170",
       "tris": 220178,
       "replaces": [],
       "url": "assets/hero_studio/petali_flowers.glb",
@@ -10748,7 +10748,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "FRESH_REVIEW",
-      "build_rev": "20261219182809-1797716074",
+      "build_rev": "20261219224946-1797716074",
       "tris": 213108,
       "replaces": [],
       "url": "assets/hero_studio/warby_parker.glb",
@@ -11886,7 +11886,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797712188",
+      "build_rev": "20261219224946-1797712188",
       "tris": 146296,
       "replaces": [],
       "url": "assets/hero_studio/zinnia_jewelry.glb",
@@ -13008,7 +13008,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "FRESH_REVIEW",
-      "build_rev": "20261219182809-1797722575",
+      "build_rev": "20261219224946-1797722575",
       "tris": 108846,
       "replaces": [],
       "url": "assets/hero_studio/hokkaido_ramen_santouka.glb",
@@ -13743,31 +13743,6 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
         },
         {
-          "url": "assets/refs/hero_hokkaido_ramen_santouka/hs_v5_int_01.jpg",
-          "label": "Interior Hs V5 Int 01",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2023-2026",
-          "annotation_note": "Interior anniversary balloons and service counter view.",
-          "camera_pose": {
-            "azimuth_deg": -15.0,
-            "elevation_deg": 20.0,
-            "dist_factor": 0.85,
-            "target_norm": [
-              -0.1,
-              0.5,
-              -0.1
-            ],
-            "fov_deg": 52.0,
-            "region": "Service counter with balloons",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "source_url": "https://www.yelp.com/biz_photos/hokkaido-ramen-santouka-harvard-square-cambridge?select=Vk8c9n71dphhYHYuBdcvRQ",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
-        },
-        {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/hs_v5_int_03.jpg",
           "label": "Interior Hs V5 Int 03",
           "view_type": "interior",
@@ -13943,31 +13918,6 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
         },
         {
-          "url": "assets/refs/hero_hokkaido_ramen_santouka/hs_v5_int_11.jpg",
-          "label": "Interior Hs V5 Int 11",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "pre-2018",
-          "annotation_note": "Interior architectural rendering or early conceptual layout.",
-          "camera_pose": {
-            "azimuth_deg": 0.0,
-            "elevation_deg": 10.0,
-            "dist_factor": 1.3,
-            "target_norm": [
-              0.0,
-              0.35,
-              -0.2
-            ],
-            "fov_deg": 55.0,
-            "region": "interior design render",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "source_url": "https://www.yelp.com/biz_photos/hokkaido-ramen-santouka-harvard-square-cambridge?select=96LgJH7myIrfnFxzlLx0Eg",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
-        },
-        {
           "url": "assets/refs/hero_hokkaido_ramen_santouka/hs_v5_int_12.jpg",
           "label": "Interior Hs V5 Int 12",
           "view_type": "interior",
@@ -14040,6 +13990,56 @@
           },
           "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
           "source_url": "https://www.yelp.com/biz_photos/hokkaido-ramen-santouka-harvard-square-cambridge?select=aJQZDKRRDlTJfYJ9UFm3ug",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/hs_v5_int_15.jpg",
+          "label": "Interior Hs V5 Int 15",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Crowded dining room with unique spider light fixtures.",
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.1,
+              0.4,
+              -0.2
+            ],
+            "fov_deg": 50.0,
+            "region": "interior dining area center",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/hokkaido-ramen-santouka-harvard-square-cambridge?select=RBkHDYCBJ-0LTJwxRu77dw",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_hokkaido_ramen_santouka/hs_v5_int_16.jpg",
+          "label": "Interior Hs V5 Int 16",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing hanging plants and structural concrete column.",
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 18.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.2,
+              0.45,
+              -0.1
+            ],
+            "fov_deg": 48.0,
+            "region": "interior dining room seating",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/hokkaido-ramen-santouka-harvard-square-cambridge?select=XPfW8geT6wpj5pVsYIYTyg",
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
         }
       ],
@@ -14158,7 +14158,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797712152",
+      "build_rev": "20261219224946-1797712152",
       "tris": 236288,
       "replaces": [],
       "url": "assets/hero_studio/the_friendly_toast.glb",
@@ -15202,7 +15202,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "FRESH_REVIEW",
-      "build_rev": "20261219182809-1797722205",
+      "build_rev": "20261219224946-1797738240",
       "tris": 89316,
       "replaces": [],
       "url": "assets/hero_studio/blue_bottle_coffee.glb",
@@ -15219,97 +15219,10 @@
         "total": 40,
         "exterior": 20,
         "interior": 20,
-        "valid": 33,
-        "flagged": 7
+        "valid": 38,
+        "flagged": 2
       },
       "ref_photos": [
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/01_ext_34_pra.jpg",
-          "label": "Real 40 Bow St 4-Story Corner Building & Shingles",
-          "view_type": "exterior",
-          "validity_status": "COLLAGE_REVIEW",
-          "matches_target": true,
-          "estimated_era": "2020\u20132024 Recent",
-          "annotation_note": "This is a screenshot of a Google Image search grid showing the correct 4-story exterior, but it requires a cleaner crop to remove the UI.",
-          "architectural_cues": [
-            "4-story facade",
-            "scalloped shingles",
-            "dark storefront trim"
-          ],
-          "camera_pose": {
-            "azimuth_deg": 15.0,
-            "elevation_deg": 12.0,
-            "dist_factor": 1.4,
-            "target_norm": [
-              0.1,
-              0.3,
-              -0.2
-            ],
-            "fov_deg": 48.0,
-            "region": "Google search interface exterior results",
-            "source": "gemini_vlm"
-          },
-          "source_url": "assets/refs/hero_blue_bottle_coffee/01_ext_34_pra.jpg",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/02_ext_entrance.jpg",
-          "label": "Real Arched Bow St Entrance & Dark Charcoal Trim",
-          "view_type": "exterior",
-          "validity_status": "COLLAGE_REVIEW",
-          "matches_target": true,
-          "estimated_era": "2020\u20132024 Recent",
-          "annotation_note": "This search grid screenshot highlights the arched Bow St entrance of the target location but needs to be cropped for proper reference use.",
-          "architectural_cues": [
-            "arched entrance",
-            "dark charcoal trim",
-            "glass storefront"
-          ],
-          "camera_pose": {
-            "azimuth_deg": 10.0,
-            "elevation_deg": 8.0,
-            "dist_factor": 1.2,
-            "target_norm": [
-              0.05,
-              0.25,
-              -0.3
-            ],
-            "fov_deg": 45.0,
-            "region": "Main entrance facade view",
-            "source": "gemini_vlm"
-          },
-          "source_url": "assets/refs/hero_blue_bottle_coffee/02_ext_entrance.jpg",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/03_signage_blade.jpg",
-          "label": "Real Projecting Cyan-Bottle Blade Sign",
-          "view_type": "exterior",
-          "validity_status": "COLLAGE_REVIEW",
-          "matches_target": true,
-          "estimated_era": "2020\u20132024 Recent",
-          "annotation_note": "The image is a UI-heavy search results screenshot featuring the correct Blue Bottle blade sign, requiring a manual crop.",
-          "architectural_cues": [
-            "projecting blade sign",
-            "cyan bottle logo",
-            "dark sign casing"
-          ],
-          "camera_pose": {
-            "azimuth_deg": -5.0,
-            "elevation_deg": 15.0,
-            "dist_factor": 1.3,
-            "target_norm": [
-              -0.05,
-              0.3,
-              -0.2
-            ],
-            "fov_deg": 50.0,
-            "region": "Exterior signage and interior grid",
-            "source": "gemini_vlm"
-          },
-          "source_url": "assets/refs/hero_blue_bottle_coffee/03_signage_blade.jpg",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
         {
           "url": "assets/refs/hero_blue_bottle_coffee/04_int_counter.jpg",
           "label": "Real Blond Oak Counter, Seating & Pendants",
@@ -15371,83 +15284,54 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
         },
         {
-          "url": "assets/refs/hero_blue_bottle_coffee/06_int_retail_wide.jpg",
-          "label": "Real Standing Oak Bar & White Retail Shelves",
-          "view_type": "interior",
-          "validity_status": "COLLAGE_REVIEW",
-          "matches_target": true,
-          "estimated_era": "2020\u20132024 Recent",
-          "annotation_note": "This search grid screenshot shows the correct interior layout with the standing oak bar, but is heavily cluttered with UI and other images.",
-          "architectural_cues": [
-            "standing oak bar",
-            "white retail shelves",
-            "concrete floor"
-          ],
-          "camera_pose": {
-            "azimuth_deg": 35.0,
-            "elevation_deg": 10.0,
-            "dist_factor": 1.0,
-            "target_norm": [
-              0.3,
-              0.25,
-              -0.3
-            ],
-            "fov_deg": 62.0,
-            "region": "Wide interior retail layout",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
-          "source_url": "assets/refs/hero_blue_bottle_coffee/06_int_retail_wide.jpg",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/07_ext_official_corner.jpg",
-          "label": "Real Official Blue Bottle Corner Exterior",
-          "view_type": "exterior",
-          "validity_status": "COLLAGE_REVIEW",
-          "matches_target": true,
-          "estimated_era": "2020\u20132024 Recent",
-          "annotation_note": "This is a screenshot of image search results showing the correct corner exterior of the target building, needing a cleaner crop.",
-          "architectural_cues": [
-            "corner building",
-            "scalloped shingles",
-            "arched doorway"
-          ],
-          "camera_pose": {
-            "azimuth_deg": 25.0,
-            "elevation_deg": 18.0,
-            "dist_factor": 1.5,
-            "target_norm": [
-              0.2,
-              0.35,
-              -0.25
-            ],
-            "fov_deg": 52.0,
-            "region": "Full corner exterior view",
-            "source": "gemini_vlm"
-          },
-          "source_url": "assets/refs/hero_blue_bottle_coffee/07_ext_official_corner.jpg",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_88_shot_1_p3a_bb_ext_05.jpg",
-          "label": "Exterior P3A Step 88 Shot 1 P3A Bb Ext 05",
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_ext_01.jpg",
+          "label": "Exterior Bb V6 Ext 01",
           "view_type": "exterior",
           "validity_status": "VALID_CURRENT",
           "matches_target": true,
           "estimated_era": "2024-2026",
-          "annotation_note": "Street intersection looking toward Blue Bottle Coffee corner.",
+          "annotation_note": "Exterior street corner view of Blue Bottle Coffee storefront.",
           "camera_pose": {
-            "azimuth_deg": -40.0,
-            "elevation_deg": 10.0,
-            "dist_factor": 1.3,
+            "azimuth_deg": -35.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.4,
             "target_norm": [
-              -0.2,
-              0.4,
-              0.15
+              -0.15,
+              0.35,
+              0.25
             ],
-            "fov_deg": 50.0,
-            "region": "Intersection looking at store corner",
+            "fov_deg": 48.0,
+            "region": "street corner exterior view",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "entrance_door",
+            "front_window",
+            "brick_sidewalk"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=nfgM1cK62mQQok5DSZ5csQ",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_ext_03.jpg",
+          "label": "Exterior Bb V6 Ext 03",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Closer exterior street level view of windows.",
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.1,
+              0.3,
+              0.3
+            ],
+            "fov_deg": 52.0,
+            "region": "closer storefront windows exterior",
             "source": "gemini_vlm_v3"
           },
           "registration_tier": "EXTERIOR",
@@ -15455,6 +15339,36 @@
             "front_window",
             "brick_sidewalk"
           ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=Sg_69iZQ93i7HAoUCaD7KA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_ext_06.jpg",
+          "label": "Exterior Bb V6 Ext 06",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "View looking inside through front window glass with hours text.",
+          "camera_pose": {
+            "azimuth_deg": 5.0,
+            "elevation_deg": 6.0,
+            "dist_factor": 0.8,
+            "target_norm": [
+              0.02,
+              0.22,
+              0.36
+            ],
+            "fov_deg": 55.0,
+            "region": "peering through front window glass",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "window_logo"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=L118h7MpHW69hyItsqGwfw",
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
         },
         {
@@ -15481,6 +15395,92 @@
           "registration_tier": "EXTERIOR",
           "exterior_anchors": [
             "front_window",
+            "brick_sidewalk"
+          ],
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_ext_04.jpg",
+          "label": "Exterior Bb V6 Ext 04",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Exterior close-up of Blue Bottle Coffee wall sign.",
+          "camera_pose": {
+            "azimuth_deg": -10.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 0.6,
+            "target_norm": [
+              -0.05,
+              0.2,
+              0.38
+            ],
+            "fov_deg": 45.0,
+            "region": "building exterior wall sign",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "window_logo"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=Y9GK8XSqGyWyE4nHWrhWqw",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_ext_05.jpg",
+          "label": "Exterior Bb V6 Ext 05",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Blue Bottle sidewalk sandwich board sign outdoors.",
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 0.55,
+            "target_norm": [
+              -0.08,
+              0.25,
+              0.35
+            ],
+            "fov_deg": 50.0,
+            "region": "sidewalk sandwich board sign",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "brick_sidewalk"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=jDzfshL3R74IRWgvUT0K8A",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_70_shot_4_p3a_bb_int_09.jpg",
+          "label": "Interior P3A Step 70 Shot 4 P3A Bb Int 09",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Exterior corner view showing arched entrance and windows.",
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              0.0,
+              0.4,
+              -0.2
+            ],
+            "fov_deg": 58.0,
+            "region": "Bow Street exterior storefront facade",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "entrance_door",
+            "front_window",
+            "window_logo",
             "brick_sidewalk"
           ],
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
@@ -15540,6 +15540,34 @@
           "exterior_anchors": [
             "front_window",
             "window_logo",
+            "brick_sidewalk"
+          ],
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_88_shot_1_p3a_bb_ext_05.jpg",
+          "label": "Exterior P3A Step 88 Shot 1 P3A Bb Ext 05",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Street intersection looking toward Blue Bottle Coffee corner.",
+          "camera_pose": {
+            "azimuth_deg": -40.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.3,
+            "target_norm": [
+              -0.2,
+              0.4,
+              0.15
+            ],
+            "fov_deg": 50.0,
+            "region": "Intersection looking at store corner",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
             "brick_sidewalk"
           ],
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
@@ -15811,49 +15839,116 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
         },
         {
-          "url": "assets/refs/hero_blue_bottle_coffee/s5_ext_03.jpg",
-          "label": "Exterior S5 Ext 03",
-          "view_type": "exterior",
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_03.jpg",
+          "label": "Interior Bb V6 Int 03",
+          "view_type": "interior",
           "validity_status": "VALID_CURRENT",
           "matches_target": true,
           "estimated_era": "2024-2026",
-          "annotation_note": "Exterior street corner showing adjacent brick building and crosswalk",
+          "annotation_note": "Interior view showing ordering counter and wooden paneling.",
           "camera_pose": {
-            "azimuth_deg": 45.0,
-            "elevation_deg": 8.0,
-            "dist_factor": 1.3,
+            "azimuth_deg": -15.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.25,
             "target_norm": [
-              0.3,
-              0.25,
-              0.48
+              -0.1,
+              0.45,
+              -0.1
             ],
             "fov_deg": 55.0,
-            "region": "Corner street view",
-            "source": "gemini_vlm"
+            "region": "interior order counter view",
+            "source": "gemini_vlm_v3"
           },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=9lfmthmcTuxe4EBhncQF-A",
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
         },
         {
-          "url": "assets/refs/hero_blue_bottle_coffee/s5_ext_04.jpg",
-          "label": "Exterior S5 Ext 04",
-          "view_type": "exterior",
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_07.jpg",
+          "label": "Interior Bb V6 Int 07",
+          "view_type": "interior",
           "validity_status": "VALID_CURRENT",
           "matches_target": true,
           "estimated_era": "2024-2026",
-          "annotation_note": "Close-up facade wall showing windows and traffic signs",
+          "annotation_note": "Seating area near front windows and exit door.",
           "camera_pose": {
-            "azimuth_deg": 20.0,
-            "elevation_deg": 3.0,
-            "dist_factor": 0.85,
+            "azimuth_deg": 45.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.4,
             "target_norm": [
-              0.12,
-              0.15,
-              0.48
+              0.3,
+              0.3,
+              -0.2
             ],
-            "fov_deg": 45.0,
-            "region": "Street level facade detail",
-            "source": "gemini_vlm"
+            "fov_deg": 60.0,
+            "region": "window seating and exit door",
+            "source": "gemini_vlm_v3"
           },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "entrance_door",
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=Sl7fny3QorVoBw0vCKh25g",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_08.jpg",
+          "label": "Interior Bb V6 Int 08",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Wide interior perspective from seating area looking toward counter.",
+          "camera_pose": {
+            "azimuth_deg": 30.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.6,
+            "target_norm": [
+              0.2,
+              0.35,
+              -0.15
+            ],
+            "fov_deg": 62.0,
+            "region": "wide interior seating perspective",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=vZxln5XXMYcp3OrxQJXNuw",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_20.jpg",
+          "label": "Interior Bb V6 Int 20",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "View looking out window across Bow Street toward Winthrop Park",
+          "camera_pose": {
+            "azimuth_deg": -45.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              -0.25,
+              0.2,
+              0.3
+            ],
+            "fov_deg": 48.0,
+            "region": "looking out front window",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=nTLiftWbnlFO0ZQ8xPctJg",
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
         },
         {
@@ -15940,6 +16035,156 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
         },
         {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_01.jpg",
+          "label": "Interior Bb V6 Int 01",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Wide interior shot showing seating area and coffee counter.",
+          "camera_pose": {
+            "azimuth_deg": 45.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.2,
+              0.4,
+              0.2
+            ],
+            "fov_deg": 62.0,
+            "region": "wide interior seating and counter",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=PE-Kc1Nl0yhlAirtTRY8Dg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_02.jpg",
+          "label": "Interior Bb V6 Int 02",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Interior view focusing on the ordering counter and menu board.",
+          "camera_pose": {
+            "azimuth_deg": 75.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.3,
+              0.35,
+              0.1
+            ],
+            "fov_deg": 60.0,
+            "region": "interior coffee bar and menu",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=fVi0gMlKBIUXLIkPczPbHA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_04.jpg",
+          "label": "Interior Bb V6 Int 04",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Medium shot of wooden menu boards and pastry case.",
+          "camera_pose": {
+            "azimuth_deg": -5.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              -0.05,
+              0.4,
+              -0.05
+            ],
+            "fov_deg": 48.0,
+            "region": "interior menu board detail",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=XGTtHZ5pbeoj28qiJl2hMg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_05.jpg",
+          "label": "Interior Bb V6 Int 05",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Barista workspace with espresso machine and coffee grinders.",
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 14.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.15,
+              0.42,
+              -0.1
+            ],
+            "fov_deg": 52.0,
+            "region": "barista espresso bar area",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=UDCLolsPMJk1HIM5ciKkVA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_17.jpg",
+          "label": "Interior Bb V6 Int 17",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Pour-over coffee station with drippers on digital scales.",
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 25.0,
+            "dist_factor": 0.7,
+            "target_norm": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "fov_deg": 48.0,
+            "region": "interior pour over station counter",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=B8jXt6qsJt_m2iX1A94iMQ",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_blue_bottle_coffee/bb_v6_int_19.jpg",
+          "label": "Interior Bb V6 Int 19",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing ordering counter and customers waiting inside",
+          "camera_pose": {
+            "azimuth_deg": 15.5,
+            "elevation_deg": 10.2,
+            "dist_factor": 1.25,
+            "target_norm": [
+              0.15,
+              0.35,
+              -0.25
+            ],
+            "fov_deg": 52.0,
+            "region": "interior ordering counter area",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/blue-bottle-coffee-harvard-square-cambridge?select=4dcgpHXwxVK03TQoIGwX0Q",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
+        },
+        {
           "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_121_shot_1_p3a_bb_int_12.jpg",
           "label": "Interior P3A Step 121 Shot 1 P3A Bb Int 12",
           "view_type": "interior",
@@ -15982,54 +16227,6 @@
             ],
             "fov_deg": 50.0,
             "region": "merchandise table view",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_121_shot_5_p3a_bb_int_16.jpg",
-          "label": "Interior P3A Step 121 Shot 5 P3A Bb Int 16",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2024-2026",
-          "annotation_note": "Host stand, retail clothing rack, and tiled entryway flooring.",
-          "camera_pose": {
-            "azimuth_deg": 65.0,
-            "elevation_deg": -5.0,
-            "dist_factor": 1.0,
-            "target_norm": [
-              0.35,
-              0.1,
-              0.3
-            ],
-            "fov_deg": 58.0,
-            "region": "entryway and host stand",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_121_shot_6_p3a_bb_int_17.jpg",
-          "label": "Interior P3A Step 121 Shot 6 P3A Bb Int 17",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2024-2026",
-          "annotation_note": "Wide interior shot of green tile counter and seating hall.",
-          "camera_pose": {
-            "azimuth_deg": 35.0,
-            "elevation_deg": 12.0,
-            "dist_factor": 1.3,
-            "target_norm": [
-              0.25,
-              0.35,
-              0.35
-            ],
-            "fov_deg": 60.0,
-            "region": "green tile counter hall",
             "source": "gemini_vlm_v3"
           },
           "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
@@ -16103,174 +16300,6 @@
             "fov_deg": 58.0,
             "region": "Seating area and counter overview",
             "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_68_shot_4_p3a_bb_int_04.jpg",
-          "label": "Interior P3A Step 68 Shot 4 P3A Bb Int 04",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2024-2026",
-          "annotation_note": "Interior counter view with staff and customer walking.",
-          "camera_pose": {
-            "azimuth_deg": 10.0,
-            "elevation_deg": 12.0,
-            "dist_factor": 1.1,
-            "target_norm": [
-              0.1,
-              0.4,
-              0.2
-            ],
-            "fov_deg": 50.0,
-            "region": "Interior wooden service counter area",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_68_shot_5_p3a_bb_int_05.jpg",
-          "label": "Interior P3A Step 68 Shot 5 P3A Bb Int 05",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2024-2026",
-          "annotation_note": "Straight view of wooden order counter and menu wall.",
-          "camera_pose": {
-            "azimuth_deg": 0.0,
-            "elevation_deg": 10.0,
-            "dist_factor": 1.0,
-            "target_norm": [
-              0.0,
-              0.5,
-              0.1
-            ],
-            "fov_deg": 55.0,
-            "region": "Main interior ordering and pastry counter",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_70_shot_1_p3a_bb_int_06.jpg",
-          "label": "Interior P3A Step 70 Shot 1 P3A Bb Int 06",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2024-2026",
-          "annotation_note": "Mobile pickup shelf on counter with coffee setup.",
-          "camera_pose": {
-            "azimuth_deg": 15.0,
-            "elevation_deg": 8.0,
-            "dist_factor": 0.8,
-            "target_norm": [
-              0.1,
-              0.3,
-              0.1
-            ],
-            "fov_deg": 48.0,
-            "region": "Interior mobile order pickup station",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/p3a_step_70_shot_2_p3a_bb_int_07.jpg",
-          "label": "Interior P3A Step 70 Shot 2 P3A Bb Int 07",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2024-2026",
-          "annotation_note": "Close-up of espresso machine, grinders, and pastry display.",
-          "camera_pose": {
-            "azimuth_deg": -10.0,
-            "elevation_deg": 10.0,
-            "dist_factor": 0.75,
-            "target_norm": [
-              -0.1,
-              0.4,
-              0.1
-            ],
-            "fov_deg": 52.0,
-            "region": "Interior barista workspace and grinders",
-            "source": "gemini_vlm_v3"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/s4_int_05.jpg",
-          "label": "Interior S4 Int 05",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2024-2026",
-          "annotation_note": "Wide interior cafe overview showing counter and seating area",
-          "camera_pose": {
-            "azimuth_deg": -25.0,
-            "elevation_deg": 15.0,
-            "dist_factor": 1.2,
-            "target_norm": [
-              -0.2,
-              0.5,
-              0.48
-            ],
-            "fov_deg": 62.0,
-            "region": "Main interior cafe space",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/s4_int_07.jpg",
-          "label": "Interior S4 Int 07",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Barista working behind espresso machine and bean grinders.",
-          "camera_pose": {
-            "azimuth_deg": 15.0,
-            "elevation_deg": 12.0,
-            "dist_factor": 0.8,
-            "target_norm": [
-              0.1,
-              0.4,
-              -0.2
-            ],
-            "fov_deg": 50.0,
-            "region": "Main interior counter and coffee setup",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_blue_bottle_coffee/s4_int_08.jpg",
-          "label": "Interior S4 Int 08",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Wide view of wooden counter, merchandise table, and menu.",
-          "camera_pose": {
-            "azimuth_deg": -25.0,
-            "elevation_deg": 15.0,
-            "dist_factor": 1.1,
-            "target_norm": [
-              -0.2,
-              0.5,
-              -0.1
-            ],
-            "fov_deg": 55.0,
-            "region": "Interior seating and service counter",
-            "source": "gemini_vlm"
           },
           "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
           "maps_url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20Cambridge%20MA"

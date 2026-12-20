@@ -1,5 +1,5 @@
 {
-  "build_rev": "20261219182809",
+  "build_rev": "20261219224946",
   "component_assets": [
     {
       "id": "hero_the_garage_tasty_burger",
@@ -8,22 +8,22 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "FRESH_REVIEW",
-      "build_rev": "20261219182809-1797712146",
-      "tris": 138838,
+      "build_rev": "20261219224946-1797738532",
+      "tris": 139114,
       "replaces": [],
       "url": "assets/hero_studio/components/the_garage_tasty_burger.glb",
       "filename": "the_garage_tasty_burger.glb",
-      "kb": 8329.2,
+      "kb": 8345.8,
       "subtitle": "Sep 2026 Standalone Block3 South Hero \u00b7 Vertical Crimson Marquee, 2F Studio Interior, Bar Downstairs & Diner Booths",
       "default_slice_y": 4.2,
       "highlights": [
         "Recessed 2F\u20134F sandstone-trimmed windows, sunlit Barre & Soul oak/mirror studio & neon-rimmed Tasty Burger diner."
       ],
       "ref_summary": {
-        "total": 15,
-        "exterior": 2,
-        "interior": 13,
-        "valid": 15,
+        "total": 30,
+        "exterior": 10,
+        "interior": 20,
+        "valid": 30,
         "flagged": 0
       },
       "ref_photos": [
@@ -153,6 +153,243 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_01.jpg",
+          "label": "Exterior Tb V6 Ext 01",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Corner view of Tasty Burger at The Garage Mall exterior",
+          "camera_pose": {
+            "azimuth_deg": -35.5,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.45,
+            "target_norm": [
+              -0.25,
+              0.45,
+              0.25
+            ],
+            "fov_deg": 48.0,
+            "region": "Street corner facade view",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "brick_sidewalk",
+            "entrance_door"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=5FSatvTf-bfgFztzAN30BA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_02.jpg",
+          "label": "Exterior Tb V6 Ext 02",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Street-level view of Tasty Burger facade and signage",
+          "camera_pose": {
+            "azimuth_deg": -15.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 1.3,
+            "target_norm": [
+              -0.1,
+              0.3,
+              0.35
+            ],
+            "fov_deg": 50.0,
+            "region": "Street level storefront facade",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "window_logo",
+            "brick_sidewalk"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=oWTWAROCPEXg42GJst2j5g",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_03.jpg",
+          "label": "Exterior Tb V6 Ext 03",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Close-up of Tasty Burger hanging blade sign",
+          "camera_pose": {
+            "azimuth_deg": -20.0,
+            "elevation_deg": 25.0,
+            "dist_factor": 0.85,
+            "target_norm": [
+              -0.15,
+              0.6,
+              0.2
+            ],
+            "fov_deg": 45.0,
+            "region": "Hanging blade sign close-up",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "window_logo"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=NA0kOjLwymqN2bvOHBaDLA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_04.jpg",
+          "label": "Exterior Tb V6 Ext 04",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Sidewalk seating and brick exterior facade perspective",
+          "camera_pose": {
+            "azimuth_deg": -45.0,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              -0.3,
+              0.35,
+              0.3
+            ],
+            "fov_deg": 55.0,
+            "region": "Sidewalk outdoor seating perspective",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "entrance_door",
+            "brick_sidewalk"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=fuGNmlIBq1p3-7RXhm3mYA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_05.jpg",
+          "label": "Exterior Tb V6 Ext 05",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "The Garage mall entrance and Tasty Burger corner",
+          "camera_pose": {
+            "azimuth_deg": -28.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.35,
+            "target_norm": [
+              -0.2,
+              0.4,
+              0.28
+            ],
+            "fov_deg": 46.0,
+            "region": "The Garage mall corner exterior",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "entrance_door",
+            "brick_sidewalk"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=i0fwDJmnRMwh9-jYLsecgw",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_06.jpg",
+          "label": "Exterior Tb V6 Ext 06",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Slightly closer corner facade view with pedestrians",
+          "camera_pose": {
+            "azimuth_deg": -30.0,
+            "elevation_deg": 9.0,
+            "dist_factor": 1.25,
+            "target_norm": [
+              -0.22,
+              0.38,
+              0.28
+            ],
+            "fov_deg": 45.0,
+            "region": "Corner storefront pedestrian view",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "entrance_door",
+            "brick_sidewalk"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=1igNXn4pCEKnk81tT3UHMg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_07.jpg",
+          "label": "Exterior Tb V6 Ext 07",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Direct frontal exterior shot of Tasty Burger entrance and signage",
+          "camera_pose": {
+            "azimuth_deg": 0.0,
+            "elevation_deg": 6.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.25,
+              0.4
+            ],
+            "fov_deg": 42.0,
+            "region": "Direct storefront entrance view",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "entrance_door",
+            "window_logo"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=X4KOQ0I3pqEG2a8ZNTIbzQ",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_ext_08.jpg",
+          "label": "Exterior Tb V6 Ext 08",
+          "view_type": "exterior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Storefront glass window showing hours and Coca-Cola signage",
+          "camera_pose": {
+            "azimuth_deg": 5.0,
+            "elevation_deg": 2.0,
+            "dist_factor": 0.75,
+            "target_norm": [
+              0.05,
+              0.2,
+              0.45
+            ],
+            "fov_deg": 40.0,
+            "region": "Store window hours decal close-up",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "EXTERIOR",
+          "exterior_anchors": [
+            "front_window",
+            "window_logo"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=lF0khekj1M8veRw6BvhCJA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_02.jpg",
           "label": "Interior S2 Tb 02",
           "view_type": "interior",
@@ -209,6 +446,177 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_01.jpg",
+          "label": "Interior Tb V6 Int 01",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Interior view facing service counter and pick-up area with customers.",
+          "camera_pose": {
+            "azimuth_deg": 15.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.1,
+              0.4,
+              -0.2
+            ],
+            "fov_deg": 50.0,
+            "region": "Interior dining and counter area",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "entrance_door",
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=jeGyCraOiLemZytWBTxZkQ",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_02.jpg",
+          "label": "Interior Tb V6 Int 02",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Interior wide shot of seating and counter with patrons.",
+          "camera_pose": {
+            "azimuth_deg": 5.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.05,
+              0.45,
+              -0.25
+            ],
+            "fov_deg": 52.0,
+            "region": "Interior seating looking toward counter",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=9Q-XstFOTnDSRXY3_4154A",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_04.jpg",
+          "label": "Interior Tb V6 Int 04",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Interior perspective down the main aisle past window seating.",
+          "camera_pose": {
+            "azimuth_deg": -25.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              -0.15,
+              0.35,
+              -0.15
+            ],
+            "fov_deg": 55.0,
+            "region": "Interior aisle view",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=IEMO-QJJVUoZwYZRURQBnQ",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_07.jpg",
+          "label": "Interior Tb V6 Int 07",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Condiment station and exit door near brick column.",
+          "camera_pose": {
+            "azimuth_deg": -55.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.3,
+            "target_norm": [
+              -0.35,
+              0.35,
+              -0.1
+            ],
+            "fov_deg": 50.0,
+            "region": "Condiment station and exit area",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "entrance_door",
+            "brick_sidewalk"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=arMP5kZWph1tZvJpcFsrhw",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_10.jpg",
+          "label": "Interior Tb V6 Int 10",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior seating area near large front windows facing Harvard Square street.",
+          "camera_pose": {
+            "azimuth_deg": 25.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.1,
+              0.35,
+              0.2
+            ],
+            "fov_deg": 52.0,
+            "region": "interior seating by front window",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window",
+            "window_logo"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=0HBpGny3b6hzA1ud3rNuOw",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_17.jpg",
+          "label": "Interior Tb V6 Int 17",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Wide interior view showing ordering counter and seating area",
+          "camera_pose": {
+            "azimuth_deg": 12.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.4,
+            "target_norm": [
+              0.1,
+              0.45,
+              -0.1
+            ],
+            "fov_deg": 55.0,
+            "region": "interior ordering counter and seating",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_1_EXTERIOR_ANCHORED",
+          "exterior_anchors": [
+            "front_window"
+          ],
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=Ocdx17T1hy-GNl8nitNYrg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
           "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_01.jpg",
           "label": "Interior S2 Tb 01",
           "view_type": "interior",
@@ -227,78 +635,6 @@
             ],
             "fov_deg": 50.0,
             "region": "Main order counter and kitchen",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_03.jpg",
-          "label": "Interior S2 Tb 03",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Interior view showing the bar area with draft beer tap system.",
-          "camera_pose": {
-            "azimuth_deg": -15.0,
-            "elevation_deg": 8.0,
-            "dist_factor": 1.3,
-            "target_norm": [
-              -0.1,
-              0.3,
-              0.48
-            ],
-            "fov_deg": 48.0,
-            "region": "Bar counter and beverage station",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_04.jpg",
-          "label": "Interior S2 Tb 04",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Interior view showing seating area with patrons and TVs.",
-          "camera_pose": {
-            "azimuth_deg": -5.0,
-            "elevation_deg": 5.0,
-            "dist_factor": 1.4,
-            "target_norm": [
-              0.0,
-              0.25,
-              0.48
-            ],
-            "fov_deg": 45.0,
-            "region": "Dining room seating section",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_05.jpg",
-          "label": "Interior S2 Tb 05",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Interior view showing back dining area with pool table and artwork.",
-          "camera_pose": {
-            "azimuth_deg": -20.0,
-            "elevation_deg": 5.0,
-            "dist_factor": 1.5,
-            "target_norm": [
-              -0.15,
-              0.25,
-              0.48
-            ],
-            "fov_deg": 46.0,
-            "region": "Rear dining and pool table area",
             "source": "gemini_vlm"
           },
           "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
@@ -329,108 +665,203 @@
           "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         },
         {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_09.jpg",
-          "label": "Interior S2 Tb 09",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Pool table and seating area in the basement bar lounge.",
-          "camera_pose": {
-            "azimuth_deg": 10.0,
-            "elevation_deg": 12.0,
-            "dist_factor": 0.8,
-            "target_norm": [
-              0.0,
-              0.35,
-              0.2
-            ],
-            "fov_deg": 55.0,
-            "region": "Basement game and lounge area",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_10.jpg",
-          "label": "Interior S2 Tb 10",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Condiments table with pool table and basement booth visible.",
-          "camera_pose": {
-            "azimuth_deg": -35.0,
-            "elevation_deg": 8.0,
-            "dist_factor": 0.9,
-            "target_norm": [
-              -0.15,
-              0.3,
-              0.3
-            ],
-            "fov_deg": 50.0,
-            "region": "Basement seating and condiment station",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "TIER_3_CLOSEUP_DETAIL",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_08.jpg",
-          "label": "Interior S2 Tb 08",
-          "view_type": "interior",
-          "validity_status": "VALID_CURRENT",
-          "matches_target": true,
-          "estimated_era": "2018-2023",
-          "annotation_note": "Exterior facade view showing Tasty Burger signage and Barre & Soul windows above.",
-          "camera_pose": {
-            "azimuth_deg": 0.0,
-            "elevation_deg": 25.0,
-            "dist_factor": 0.9,
-            "target_norm": [
-              0.0,
-              0.6,
-              0.48
-            ],
-            "fov_deg": 42.0,
-            "region": "Exterior storefront facade",
-            "source": "gemini_vlm"
-          },
-          "registration_tier": "EXTERIOR",
-          "exterior_anchors": [
-            "front_window",
-            "window_logo",
-            "brick_sidewalk"
-          ],
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
-        },
-        {
-          "url": "assets/refs/hero_the_garage_tasty_burger/s2_tb_11.jpg",
-          "label": "Interior S2 Tb 11",
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_03.jpg",
+          "label": "Interior Tb V6 Int 03",
           "view_type": "interior",
           "validity_status": "VALID_CURRENT",
           "matches_target": true,
           "estimated_era": "2024-2026",
-          "annotation_note": "Second floor windows featuring Barre & Soul and pride flag.",
+          "annotation_note": "Medium shot of order counter with kids seated in foreground.",
           "camera_pose": {
             "azimuth_deg": 0.0,
-            "elevation_deg": 35.0,
-            "dist_factor": 1.2,
+            "elevation_deg": 8.0,
+            "dist_factor": 1.0,
             "target_norm": [
               0.0,
-              0.7,
+              0.5,
+              -0.3
+            ],
+            "fov_deg": 48.0,
+            "region": "Order counter close-up",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=trPqqDchOku3BVvboYmvKA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_05.jpg",
+          "label": "Interior Tb V6 Int 05",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Merchandise display case and downstairs entrance sign.",
+          "camera_pose": {
+            "azimuth_deg": -45.0,
+            "elevation_deg": 5.0,
+            "dist_factor": 0.9,
+            "target_norm": [
+              -0.3,
+              0.3,
               -0.1
             ],
             "fov_deg": 45.0,
-            "region": "Second floor exterior windows",
-            "source": "gemini_vlm"
+            "region": "Merchandise case and downstairs sign",
+            "source": "gemini_vlm_v3"
           },
-          "registration_tier": "EXTERIOR",
-          "exterior_anchors": [
-            "front_window",
-            "window_logo"
-          ],
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=9B0rcGYAPnMchnnzjZLkgA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_06.jpg",
+          "label": "Interior Tb V6 Int 06",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2024-2026",
+          "annotation_note": "Counter view with delivery pickup sign and chalkboard specials.",
+          "camera_pose": {
+            "azimuth_deg": 10.0,
+            "elevation_deg": 10.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.05,
+              0.45,
+              -0.25
+            ],
+            "fov_deg": 50.0,
+            "region": "Service counter and delivery station",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=85aa4ZLahLBrTGECUEtrqg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_09.jpg",
+          "label": "Interior Tb V6 Int 09",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view showing order counter and kitchen area with customers.",
+          "camera_pose": {
+            "azimuth_deg": 45.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.2,
+              0.4,
+              0.1
+            ],
+            "fov_deg": 50.0,
+            "region": "interior counter view facing kitchen",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=7y1PT6_v7A-FnazdIyLOXA",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_11.jpg",
+          "label": "Interior Tb V6 Int 11",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Interior view of service counter, ductwork, and tables.",
+          "camera_pose": {
+            "azimuth_deg": 35.0,
+            "elevation_deg": 15.0,
+            "dist_factor": 1.3,
+            "target_norm": [
+              0.15,
+              0.45,
+              0.15
+            ],
+            "fov_deg": 48.0,
+            "region": "interior counter and dining tables",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=PPVVDN9KlAdukjMwp1mqJg",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_12.jpg",
+          "label": "Interior Tb V6 Int 12",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Chalkboard sign above kitchen area with Underground Tasty text.",
+          "camera_pose": {
+            "azimuth_deg": 10.0,
+            "elevation_deg": 20.0,
+            "dist_factor": 1.0,
+            "target_norm": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "fov_deg": 45.0,
+            "region": "interior kitchen sign close-up",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=h0mDs8RjSfcrcFcMR37OWQ",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_13.jpg",
+          "label": "Interior Tb V6 Int 13",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Countertop and kitchen pass-through with chalkboard graphics overhead.",
+          "camera_pose": {
+            "azimuth_deg": 20.0,
+            "elevation_deg": 14.0,
+            "dist_factor": 1.1,
+            "target_norm": [
+              0.1,
+              0.4,
+              0.1
+            ],
+            "fov_deg": 50.0,
+            "region": "interior counter and kitchen pass-through",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=Ra6rlec9gage2wuduwswMQ",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
+        },
+        {
+          "url": "assets/refs/hero_the_garage_tasty_burger/tb_v6_int_14.jpg",
+          "label": "Interior Tb V6 Int 14",
+          "view_type": "interior",
+          "validity_status": "VALID_CURRENT",
+          "matches_target": true,
+          "estimated_era": "2018-2023",
+          "annotation_note": "Tiled support column and order counter interior angle.",
+          "camera_pose": {
+            "azimuth_deg": 55.0,
+            "elevation_deg": 12.0,
+            "dist_factor": 1.2,
+            "target_norm": [
+              0.25,
+              0.35,
+              0.05
+            ],
+            "fov_deg": 48.0,
+            "region": "interior tiled column and counter",
+            "source": "gemini_vlm_v3"
+          },
+          "registration_tier": "TIER_2_STRUCTURAL_OVERLAP",
+          "source_url": "https://www.yelp.com/biz_photos/tasty-burger-cambridge?select=9MqHkikMcxsiflrvNaedDg",
           "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Garage%20Mall%2C%202F%20Barre%20%26%20Soul%20%26%20Tasty%20Burger%20Cambridge%20MA"
         }
       ],
@@ -474,7 +905,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797654046",
+      "build_rev": "20261219224946-1797654046",
       "tris": 54276,
       "replaces": [],
       "url": "assets/hero_studio/components/ben_jerrys_37jfk.glb",
@@ -578,7 +1009,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797654197",
+      "build_rev": "20261219224946-1797654197",
       "tris": 38952,
       "replaces": [],
       "url": "assets/hero_studio/components/garage_annex_30jfk.glb",
@@ -682,7 +1113,7 @@
       "category": "building",
       "status": "LOCKED_GOLD",
       "review_state": "FINALIZED",
-      "build_rev": "20261219182809-1797662101",
+      "build_rev": "20261219224946-1797662101",
       "tris": 119728,
       "replaces": [],
       "url": "assets/hero_studio/components/russell_house_tavern.glb",
@@ -954,7 +1385,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797653861",
+      "build_rev": "20261219224946-1797653861",
       "tris": 42804,
       "replaces": [],
       "url": "assets/hero_studio/components/capital_one_cafe.glb",
@@ -1263,7 +1694,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797662137",
+      "build_rev": "20261219224946-1797662137",
       "tris": 168853,
       "replaces": [],
       "url": "assets/hero_studio/components/harvard_triangle_corner.glb",
@@ -1669,7 +2100,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797451337",
+      "build_rev": "20261219224946-1797451337",
       "tris": 89992,
       "replaces": [],
       "url": "assets/hero_studio/components/faro_cafe.glb",
@@ -1920,7 +2351,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797422883",
+      "build_rev": "20261219224946-1797422883",
       "tris": 25076,
       "replaces": [],
       "url": "assets/hero_studio/components/alden_harlow.glb",
@@ -2132,7 +2563,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797423660",
+      "build_rev": "20261219224946-1797423660",
       "tris": 39332,
       "replaces": [
         "bldg_0805"
@@ -2319,7 +2750,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797437767",
+      "build_rev": "20261219224946-1797437767",
       "tris": 38890,
       "replaces": [],
       "url": "assets/hero_studio/components/charles_schwab_1426.glb",
@@ -2502,7 +2933,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797419098",
+      "build_rev": "20261219224946-1797419098",
       "tris": 32180,
       "replaces": [],
       "url": "assets/hero_studio/components/one_brattle_optical.glb",
@@ -2638,7 +3069,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797423738",
+      "build_rev": "20261219224946-1797423738",
       "tris": 54528,
       "replaces": [],
       "url": "assets/hero_studio/components/topdrawer.glb",
@@ -2915,7 +3346,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797451319",
+      "build_rev": "20261219224946-1797451319",
       "tris": 80492,
       "replaces": [],
       "url": "assets/hero_studio/components/cardullos.glb",
@@ -3189,7 +3620,7 @@
       "category": "building",
       "status": "LOCKED_GOLD",
       "review_state": "FINALIZED",
-      "build_rev": "20261219182809-1797573797",
+      "build_rev": "20261219224946-1797573797",
       "tris": 125842,
       "replaces": [
         "bldg_0804",
@@ -3481,7 +3912,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797448820",
+      "build_rev": "20261219224946-1797448820",
       "tris": 33566,
       "replaces": [],
       "url": "assets/hero_studio/components/berryline.glb",
@@ -3786,7 +4217,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "PENDING",
-      "build_rev": "20261219182809-1797662212",
+      "build_rev": "20261219224946-1797662212",
       "tris": 109400,
       "replaces": [],
       "url": "assets/hero_studio/components/cvs_pharmacy.glb",
@@ -4056,7 +4487,7 @@
       "category": "building",
       "status": "ACTIVE",
       "review_state": "FRESH_REVIEW",
-      "build_rev": "20261219182809-1797711489",
+      "build_rev": "20261219224946-1797711489",
       "tris": 100628,
       "replaces": [
         "bldg_0839"
